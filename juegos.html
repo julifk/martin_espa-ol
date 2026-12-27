@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¡Hola, mamá de Martinš!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f1b2d;--y:#ffd23f;--r:#d7263d;--b:#2a7fff;--g:#1b8a4b;--card:#fff;--mut:#6b6580;--line:#e6e0f0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--y);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;padding:14px;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+[hidden]{display:none!important}
+h1,.q,.btn,nav button,.em{font-family:Fredoka,system-ui,sans-serif;font-weight:700}
+.wrap{max-width:760px;margin:0 auto}
+a.home{color:var(--ink);font-weight:700}
+.hero{background:var(--ink);color:#fff;border-radius:20px;padding:18px;text-align:center;margin:10px 0 12px}
+.hero h1{margin:0;font-size:clamp(30px,8vw,48px);color:var(--y);line-height:1.1}
+.hero p{margin:4px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+nav button,.btn{font-size:17px;border:3px solid var(--ink);border-radius:26px;padding:7px 14px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+nav button.on{background:var(--r);color:#fff}
+.btn{background:var(--r);color:#fff;font-size:19px;padding:10px 22px;margin-top:10px}
+button:active{transform:translateY(2px)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+section{display:none;background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:18px;text-align:center}
+section.on{display:block}
+.in{color:var(--mut);margin:0 0 8px}
+.hud{display:flex;justify-content:space-between;font:700 19px Fredoka,sans-serif}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--g)}
+.em{font-size:58px;line-height:1.15}
+.q{font-size:25px;margin:6px 0}
+.lv{font:400 15px Nunito,sans-serif;color:var(--mut)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.opts button{font:700 19px Fredoka,sans-serif;padding:12px 6px;border-radius:14px;border:3px solid var(--ink);background:var(--b);color:#fff;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.opts button.ok{background:var(--g)}.opts button.no{background:var(--r)}
+.note{min-height:2.8em;margin-top:8px}
+.card{background:#fffbe9;border:3px dashed var(--y);border-radius:16px;padding:12px;margin-top:12px;text-align:left}
+.fc{display:block;width:100%;margin:8px 0;text-align:left;font:700 20px Fredoka,sans-serif;padding:14px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.fc.f{background:var(--y)}
+label{display:block;text-align:left;margin:8px 0 2px;font-weight:700}
+input,select{font:inherit;color:var(--ink);background:#faf8ff;border:3px solid var(--line);border-radius:10px;padding:6px 10px;width:100%}
+.tip{background:#fff4c2;border-radius:12px;padding:8px 12px;font-size:16px;text-align:left;margin-top:10px}
+.cr{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.cr button{font:700 16px Fredoka,sans-serif;border:3px solid var(--ink);border-radius:20px;padding:5px 12px;background:#fff;color:var(--ink);cursor:pointer}
+.cr .sel{background:var(--y)}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:8px}
+.mc{min-height:84px;font:700 17px Fredoka,sans-serif;border:3px solid var(--ink);border-radius:12px;background:var(--b);color:#fff;cursor:pointer;padding:4px}
+.mc.up{background:#fff;color:var(--ink)}.mc.done{background:#b9f3d3;color:var(--ink)}
+@media(max-width:420px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="hero"><h1>🌍 Unidad 1: ¡Encantado!</h1><p>Sveicieni · valstis · profesijas · tú / usted</p>
+  <div style="margin-top:10px"><input id="nm" placeholder="Tu nombre / Tavs vārds" autocomplete="off" aria-label="Nombre" style="max-width:230px"> <button class="btn" id="nmB" style="margin:0">¡Hola!</button></div><p id="nmM">¡Bienvenida, mamá de Martinš! 👋</p></div>
+ <nav>
+  <button class="on" data-t="s1">👋 Saludos</button>
+  <button data-t="s2">🌍 Países</button>
+  <button data-t="s3">👩‍🍳 Profesiones</button>
+  <button data-t="s4">🎩 Tú o usted</button>
+  <button data-t="s5">⚙️ Verbos</button>
+  <button data-t="s8">🃏 Memoria</button>
+  <button data-t="s9">✍️ Escribe</button>
+  <button data-t="s10">🧩 Ordena</button>
+  <button data-t="s11">✅ V o F</button>
+  <button data-t="s12">🔎 Detective</button>
+  <button data-t="s13">🔁 Traduce</button>
+  <button data-t="s14">🎰 Ruleta</button>
+  <button data-t="s6">🪪 Mi tarjeta</button>
+  <button data-t="s7">🗣️ Para la clase</button>
+ </nav>
+
+ <section id="s1" class="on"></section>
+ <section id="s2"></section>
+ <section id="s3"></section>
+ <section id="s4"></section>
+ <section id="s5"></section>
+
+ <section id="s8"></section>
+ <section id="s9"></section>
+ <section id="s10"></section>
+ <section id="s11"></section>
+ <section id="s12"></section>
+ <section id="s13"></section>
+ <section id="s14"></section>
+
+ <section id="s6">
+  <p class="in">Izdomā personāžu un iepazīsties ar skolotāju! Tad uztaisi savu kartīti.</p>
+  <button class="btn" id="idB">🎭 ¡Nuevo personaje!</button>
+  <div class="card" id="idC" hidden></div>
+  <div class="tip" id="idQ" hidden>🎤 Skolotāja jautā: ¿Cómo te llamas? · ¿De dónde eres? · ¿A qué te dedicas? · ¿Cuántos años tienes?<br>Tu atbildi kā šis personāžs: «Me llamo… Soy… de… Soy…»</div>
+  <hr style="border:0;border-top:3px solid var(--line);margin:18px 0">
+  <div class="q">🪪 Mi tarjeta</div>
+  <label for="mn">Nombre</label><input id="mn" value="" autocomplete="off">
+  <label for="mg">Chico o chica</label><select id="mg"><option value="m">Chico 👦</option><option value="f">Chica 👧</option></select>
+  <label for="mc">País</label><select id="mc"></select>
+  <label for="ma">Edad</label><input id="ma" type="number" min="5" max="99" value="">
+  <div class="card" id="mo"></div>
+ </section>
+
+ <section id="s7">
+  <p class="in">Nospied kartīti, lai redzētu tulkojumu. Šīs frāzes noderēs katrā stundā!</p>
+  <div id="fl"></div>
+ </section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),pick=a=>a[Math.random()*a.length|0],shuf=a=>[...a].sort(()=>Math.random()-.5);
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t))});
+
+let NAME="";const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const setName=()=>{NAME=$("#nm").value.trim();$("#nmM").textContent=NAME?"¡Mucho gusto, "+NAME+"! 😊":"¡Bienvenida, mamá de Martinš! 👋";$("#mn").value=NAME;mk()};
+$("#nmB").onclick=setName;$("#nm").onkeydown=e=>{if(e.key==="Enter")setName()};
+/* generic quiz engine */
+function quiz(id,gen,intro,tip){const el=$("#"+id);let qs,i,s,lock;
+ const start=()=>{qs=gen();i=0;s=0;draw()};
+ const draw=()=>{lock=false;
+  if(i>=qs.length){const p=s/qs.length;
+   el.innerHTML=`<div class="em">${p>.8?"🏆":p>.5?"🎉":"💪"}</div><div class="q">${s} / ${qs.length}</div><p>${p>.8?"¡Fantástico, "+esc(NAME||"mamá de Martinš")+"! Lieliski padarīts! 🌟":p>.5?"¡Muy bien! Pamēģināsim vēlreiz?":"Nekas! Kļūdas palīdz mācīties. ¡Otra vez!"}</p><button class="btn" id="${id}r">Spēlēt vēlreiz</button>`;
+   $("#"+id+"r").onclick=start;return}
+  const q=qs[i];
+  el.innerHTML=`<p class="in">${intro}</p><div class="hud"><span>⭐ ${s}</span><span>${i+1}/${qs.length}</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div><div class="em">${q.e}</div><div class="q">${q.q}</div><div class="opts">${(q.f?q.o:shuf(q.o)).map(o=>`<button>${o}</button>`).join("")}</div><div class="note"></div><button class="btn nx" hidden>Tālāk →</button>${tip?`<div class="tip">${tip}</div>`:""}`;
+  const bs=el.querySelectorAll(".opts button");
+  bs.forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const ok=b.textContent===q.a;if(ok)s++;b.classList.add(ok?"ok":"no");
+   if(!ok)bs.forEach(x=>{if(x.textContent===q.a)x.classList.add("ok")});
+   el.querySelector(".note").innerHTML=(ok?"✅ ¡Muy bien! ":"❌ Pareizi: <b>"+q.a+"</b>. ")+(q.t||"");
+   const n=el.querySelector(".nx");n.hidden=false;n.onclick=()=>{i++;draw()}})};
+ start()}
+
+/* data */
+const C=[["🇪🇸","España","español","española"],["🇲🇽","México","mexicano","mexicana"],["🇦🇷","Argentina","argentino","argentina"],["🇨🇴","Colombia","colombiano","colombiana"],["🇵🇪","Perú","peruano","peruana"],["🇨🇺","Cuba","cubano","cubana"],["🇨🇱","Chile","chileno","chilena"],["🇧🇷","Brasil","brasileño","brasileña"],["🇮🇹","Italia","italiano","italiana"],["🇫🇷","Francia","francés","francesa"],["🇩🇪","Alemania","alemán","alemana"],["🇱🇻","Letonia","letón","letona"],["🇬🇧","Reino Unido","británico","británica"],["🇺🇸","Estados Unidos","estadounidense","estadounidense"],["🇲🇦","Marruecos","marroquí","marroquí"],["🇵🇱","Polonia","polaco","polaca"]];
+const J=[["👨‍⚕️","👩‍⚕️","médico","médica"],["👨‍🏫","👩‍🏫","profesor","profesora"],["👨‍🍳","👩‍🍳","cocinero","cocinera"],["💇‍♂️","💇‍♀️","peluquero","peluquera"],["👨‍⚖️","👩‍⚖️","abogado","abogada"],["👨‍🔧","👩‍🔧","mecánico","mecánica"],["👨‍🚒","👩‍🚒","bombero","bombera"],["👨‍🎤","👩‍🎤","cantante","cantante"],["⚽","⚽","futbolista","futbolista"],["🎭","🎭","actor","actriz"],["🚕","🚕","taxista","taxista"]];
+const BN=["Marcos","Pablo","Diego","Iván","Lucas"],GN=["Lucía","Carmen","Ana","Sofía","Elena"];
+
+/* 1 saludos */
+quiz("s1",()=>shuf([
+ ["🌅","8:00 no rīta. Tu saki…","Buenos días"],["🌆","16:00 pēcpusdienā. Tu saki…","Buenas tardes"],["🌙","23:00, ej gulēt. Tu saki…","Buenas noches"],
+ ["👋","Tu satiec draugu ielā. Tu saki…","¡Hola!"],["🏫","Tu ienāc darbā no rīta. Tu saki…","Buenos días"],["😴","Tu ej gulēt. Tu saki…","Buenas noches"],["☀️","15:00 pēc pusdienām. Tu saki…","Buenas tardes"],["🧒","Tu satiec jaunu paziņu. Tu saki…","¡Hola! ¿Cómo te llamas?"]
+]).slice(0,7).map(x=>({e:x[0],q:x[1],a:x[2],o:["Buenos días","Buenas tardes","Buenas noches",x[2]==="¡Hola!"||x[2].includes("Cómo")?x[2]:"¡Hola!"].filter((v,k,A)=>A.indexOf(v)===k),t:"🎤 Pasaki skaļi!"})),
+ "Izvēlies pareizo sveicienu.");
+
+/* 2 países */
+quiz("s2",()=>shuf(C).slice(0,8).map(c=>{const f=Math.random()<.5,n=pick(f?GN:BN),a=c[f?3:2],o=new Set([a,c[f?2:3]]);while(o.size<4)o.add(pick(C)[f?3:2]);
+ return{e:(f?"👧 ":"👦 ")+c[0],q:`${n} es de ${c[1]}.<br>${n} es…`,o:[...o],a,t:c[2]===c[3]?"¡Šis vārds nemainās! 🌟 ":"🎤 Pasaki: «Soy de "+c[1]+"»."}}),
+ "Kāda ir šīs personas tautība? Uzmanies: zēns vai meitene!","💡 -o → -a (italiano → italiana). Dažiem vārdiem tā nemainās: estadounidense, marroquí.");
+
+/* 3 profesiones */
+quiz("s3",()=>shuf(J).slice(0,8).map(j=>{const f=Math.random()<.5,k=f?3:2,a=j[k],o=new Set([a,j[f?2:3]]);while(o.size<4)o.add(pick(J)[k]);
+ return{e:f?j[1]:j[0],q:`${f?"Ella":"Él"} es…`,o:[...o],a,t:j[2]===j[3]?"¡Šis vārds nemainās! 🌟 ":"🎤 Pasaki: «"+(f?"Yo soy ":"Yo soy ")+a+"»."}}),
+ "Kas viņš vai viņa ir pēc profesijas?","💡 -o → -a (cocinero → cocinera). Bet: cantante, futbolista, taxista nemainās!");
+
+/* 4 tú o usted */
+quiz("s4",()=>shuf([
+ ["👦","Tu runā ar savu kolēģi.","¿Cómo te llamas?","¿Cómo se llama usted?"],
+ ["👵","Tu runā ar drauga vecmāmiņu (señora Prado).","¿Cómo está usted?","¿Cómo estás?"],
+ ["👨‍💼","Tu runā ar uzņēmuma direktoru.","¿De dónde es usted?","¿De dónde eres?"],
+ ["🧒","Tu runā ar jaunu draugu.","¿Dónde vives?","¿Dónde vive usted?"],
+ ["👩‍🏫","Tu runā ar svešu sievieti (señora).","¿A qué se dedica usted?","¿A qué te dedicas?"],
+ ["👧","Tu runā ar draudzeni.","¿Tienes hermanos?","¿Tiene usted hermanos?"],
+ ["🧓","Tu sveicini kaimiņu (señor Rodríguez).","Buenos días, señor Rodríguez, ¿cómo está usted?","¡Hola! ¿Qué tal?"],
+ ["🧑","Tu sveicini savu labāko draugu.","¡Hola! ¿Qué tal?","Buenos días, ¿cómo está usted?"]
+]).map(x=>({e:x[0],q:x[1],a:x[2],o:[x[2],x[3]],t:"🎤 Pasaki jautājumu skaļi!"})),
+ "Ko tu jautā? Izvēlies tú vai usted.","💡 <b>tú</b> = draugi, bērni, ģimene. <b>usted</b> = pieaugušie, svešinieki, cieņa.");
+
+/* 5 verbos */
+const VF={ser:["soy","eres","es","somos","sois","son"],tener:["tengo","tienes","tiene","tenemos","tenéis","tienen"],vivir:["vivo","vives","vive","vivimos","vivís","viven"],trabajar:["trabajo","trabajas","trabaja","trabajamos","trabajáis","trabajan"],comer:["como","comes","come","comemos","coméis","comen"],estudiar:["estudio","estudias","estudia","estudiamos","estudiáis","estudian"]};
+const VS=[["🇱🇻","Yo ___ de Letonia.","ser",0],["🧑‍⚕️","Marta ___ médica.","ser",2],["🐶","Nosotros ___ un perro.","tener",3],["👦","Yo ___ un hijo.","tener",0],["🏠","Tú ___ en Madrid.","vivir",1],["🍕","Mis amigos ___ pizza.","comer",5],["🏥","Mi madre ___ en un hospital.","trabajar",2],["🌍","Vosotros ___ de Francia.","ser",4],["🏫","Nosotros ___ en el colegio.","estudiar",3],["🍎","Tú ___ una manzana.","comer",1]];
+quiz("s5",()=>shuf(VS).slice(0,8).map(([e,t,v,k])=>{const f=VF[v],a=f[k];
+ return{e,q:t.replace("___","<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>")+` <span class="lv">(${v})</span>`,a,o:[a,...shuf(f.filter(x=>x!==a)).slice(0,3)],t:"🎤 Atkārto visu teikumu."}}),
+ "Izvēlies pareizo darbības vārda formu.","💡 Beigas: -o, -as, -a, -amos, -áis, -an. ser un tener ir īpaši!");
+
+/* 6 tarjeta */
+const NM=[["Carmen","f"],["Lucía","f"],["Elena","f"],["Pablo","m"],["Diego","m"],["Marcos","m"]],AP=["García","Ruiz","Prado","Vega","Soto"];
+$("#idB").onclick=()=>{const[n,g]=pick(NM),c=pick(C),j=pick(J),f=g==="f";
+ $("#idC").hidden=false;$("#idQ").hidden=false;
+ $("#idC").innerHTML=`<div class="em" style="text-align:center">${f?"👩":"👨"}</div><b>Nombre:</b> ${n}<br><b>Apellido:</b> ${pick(AP)}<br><b>Nacionalidad:</b> ${c[0]} ${c[f?3:2]}<br><b>Profesión:</b> ${j[f?3:2]}<br><b>Edad:</b> ${20+Math.random()*40|0}`};
+const co=$("#mc");co.innerHTML=C.map((c,i)=>`<option value="${i}">${c[0]} ${c[1]}</option>`).join("");co.value=11;
+const mk=()=>{const f=$("#mg").value==="f",c=C[co.value],n=($("#mn").value||"…").replace(/</g,"&lt;");
+ $("#mo").innerHTML=`Me llamo <b>${n}</b>. Soy <b>${c[f?3:2]}</b>, de ${c[1]}. Tengo <b>${$("#ma").value||"…"}</b> años.`};
+["mn","mg","mc","ma"].forEach(i=>$("#"+i).oninput=mk);mk();
+
+/* 8 memoria */
+(function(){const el=$("#s8");let mode="p",n=6,cs,op,mv,fd,lk;
+ const go=()=>{const src=shuf(mode==="p"?C:J).slice(0,n);
+  cs=shuf(src.flatMap((x,i)=>{const f=Math.random()<.5;return mode==="p"?[{i,t:`${x[0]}<br>${x[1]}`},{i,t:`${f?"👩":"👨"}<br>${x[f?3:2]}`}]:[{i,t:x[f?1:0]},{i,t:x[f?3:2]}]}));
+  op=[];mv=0;fd=0;lk=false;draw()};
+ const draw=()=>{el.innerHTML=`<p class="in">Atrodi pārus! Valsts ↔ tautība, profesija ↔ vārds.</p><div class="cr"><button class="${mode==="p"?"sel":""}" data-m="p">🌍 Países</button><button class="${mode==="j"?"sel":""}" data-m="j">👩‍🍳 Profesiones</button><button class="${n===6?"sel":""}" data-n="6">Fácil</button><button class="${n===10?"sel":""}" data-n="10">Difícil</button></div><div class="hud"><span>👣 ${mv}</span><span>✅ ${fd}/${n}</span></div><div class="mg">${cs.map((c,k)=>`<button class="mc ${c.s||""}" data-k="${k}">${c.s?c.t:"❓"}</button>`).join("")}</div><div class="note">${fd===n?"🏆 ¡Fantástico! "+mv+" mēģinājumi. 🎤 Pasaki trīs pārus skaļi!":""}</div>`};
+ el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.m){mode=b.dataset.m;return go()}
+  if(b.dataset.n){n=+b.dataset.n;return go()}
+  if(lk||b.dataset.k===undefined)return;const c=cs[b.dataset.k];if(c.s)return;
+  c.s="up";op.push(c);draw();
+  if(op.length===2){mv++;
+   if(op[0].i===op[1].i){op.forEach(x=>x.s="done");op=[];fd++;draw()}
+   else{lk=true;setTimeout(()=>{op.forEach(x=>x.s="");op=[];lk=false;draw()},1000)}}};
+ go()})();
+
+/* typing game */
+function typer(id,gen,intro){const el=$("#"+id);let qs,i,s;
+ const nz=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+ const start=()=>{qs=gen();i=0;s=0;draw()};
+ const draw=()=>{if(i>=qs.length){el.innerHTML=`<div class="em">${s>6?"🏆":"🎉"}</div><div class="q">${s} / ${qs.length}</div><p>¡Muy bien! Lieliski padarīts!</p><button class="btn" id="${id}r">Spēlēt vēlreiz</button>`;$("#"+id+"r").onclick=start;return}
+  const q=qs[i];el.innerHTML=`<p class="in">${intro}</p><div class="hud"><span>⭐ ${s}</span><span>${i+1}/${qs.length}</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div><div class="em">${q.e}</div><div class="q">${q.q}</div><input id="${id}i" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="atbilde" style="max-width:260px;text-align:center"><div class="note"></div><button class="btn" id="${id}c">Pārbaudīt</button>`;
+  const inp=$("#"+id+"i"),btn=$("#"+id+"c");inp.focus();let done=false;
+  const go=()=>{if(done){i++;return draw()}const v=inp.value;if(!v.trim())return;done=true;const ok=nz(v)===nz(q.a);if(ok)s++;
+   el.querySelector(".note").innerHTML=ok?(v.trim().toLowerCase()===q.a.toLowerCase()?"✅ ¡Muy bien!":"✅ ¡Casi! Ar akcentu: <b>"+q.a+"</b>"):"❌ Pareizi: <b>"+q.a+"</b>";inp.readOnly=true;btn.textContent="Tālāk →"};
+  btn.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()}};
+ start()}
+typer("s9",()=>shuf([...shuf(J.filter(j=>j[2]!==j[3])).slice(0,4).map(j=>({e:j[0]+" ➜ "+j[1],q:`él es ${j[2]}<br>ella es ___`,a:j[3]})),...shuf(C).slice(0,4).map(c=>({e:c[0],q:`Ella es de ${c[1]}.<br>Ella es ___`,a:c[3]}))]),
+ "Uzraksti vārdu. Akcenti nav obligāti, bet labāk ar tiem!");
+
+/* word order */
+const OS=["Me llamo Ana","Soy de Letonia","¿De dónde eres?","Mi hijo es estudiante","¿Cómo se llama usted?","Vivo en Riga","Ella es médica","Tengo un hijo","¿A qué te dedicas?","Buenos días señor Prado"];
+(function(){const el=$("#s10");let qs,i,s,pl,words,tgt;
+ const start=()=>{qs=shuf(OS).slice(0,8);i=0;s=0;next()};
+ const next=()=>{if(i>=qs.length){el.innerHTML=`<div class="em">🏆</div><div class="q">${s} / ${qs.length}</div><p>¡Fantástico!</p><button class="btn" id="o_r">Spēlēt vēlreiz</button>`;$("#o_r").onclick=start;return}
+  tgt=qs[i];words=shuf(tgt.split(" ").map(w=>({w})));pl=[];draw()};
+ const draw=()=>{const left=words.filter(x=>!pl.includes(x));
+  el.innerHTML=`<p class="in">Saliec vārdus pareizā secībā: spied uz tiem.</p><div class="hud"><span>⭐ ${s}</span><span>${i+1}/${qs.length}</span></div><div class="q" style="min-height:2.4em">${pl.map(x=>x.w).join(" ")||"…"}</div><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(90px,1fr))">${left.map(x=>`<button data-k="${words.indexOf(x)}">${x.w}</button>`).join("")}</div><button class="btn" id="o_u">↩ Atpakaļ</button>`;
+  el.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{pl.push(words[+b.dataset.k]);if(pl.length<words.length)return draw();
+   const ok=pl.map(x=>x.w).join(" ")===tgt;if(ok)s++;
+   el.innerHTML=`<div class="em">${ok?"✅":"❌"}</div><div class="q">${tgt}</div><p>${ok?"¡Muy bien!":"Pareizā frāze ir šī."} 🎤 Pasaki skaļi!</p><button class="btn" id="o_n">Tālāk →</button>`;
+   $("#o_n").onclick=()=>{i++;next()}});
+  $("#o_u").onclick=()=>{pl.pop();draw()}};
+ start()})();
+
+/* verdadero o falso */
+quiz("s11",()=>Array.from({length:8},()=>{const f=Math.random()<.5,n=pick(f?GN:BN),c=pick(C),j=pick(J),k=f?3:2,nat=c[k],job=j[k],truth=Math.random()<.5,useNat=Math.random()<.5;
+ const st=useNat?`${n} es ${truth?nat:pick(C.filter(x=>x[k]!==nat))[k]}.`:`${n} es ${truth?job:pick(J.filter(x=>x[k]!==job))[k]}.`;
+ return{e:(f?"👩 ":"👨 ")+c[0]+" "+(f?j[1]:j[0]),q:`<span class="lv">${n} · ${c[1]} · ${job}</span><br>«${st}»`,o:["Verdadero","Falso"],f:1,a:truth?"Verdadero":"Falso",t:truth?"":`→ «${n} es ${useNat?nat:job}.»`}}),
+ "Apskati kartīti. Vai teikums ir patiess?");
+
+/* detective */
+quiz("s12",()=>shuf([
+["Yo soy de Letonia.","Yo es de Letonia.","Yo eres de Letonia."],["Ella es italiana.","Ella es italiano.","Ella son italiana."],["Mi padre es cocinero.","Mi padre es cocinera.","Mi padre son cocinero."],["Nosotros vivimos en Riga.","Nosotros vive en Riga.","Nosotros vives en Riga."],["Usted trabaja en un hospital.","Usted trabajas en un hospital.","Usted trabajo en un hospital."],["Tú tienes un hijo.","Tú tengo un hijo.","Tú tiene un hijo."],["¿Cómo se llama usted?","¿Cómo te llama usted?","¿Cómo se llamas usted?"],["Mi madre es profesora.","Mi madre es profesor.","Mi madre es profesoro."],["Ellos comen pizza.","Ellos come pizza.","Ellos comes pizza."]
+]).slice(0,8).map(x=>({e:"🔎",q:"¿Qué frase es correcta?",a:x[0],o:x,t:"🎤 Pasaki pareizo frāzi."})),
+ "Atrodi pareizo teikumu.");
+
+/* traduce */
+const TR=[["Sveiki!","¡Hola!"],["Labrīt!","Buenos días"],["Kā tevi sauc?","¿Cómo te llamas?"],["Mani sauc…","Me llamo…"],["No kurienes tu esi?","¿De dónde eres?"],["Esmu no Latvijas.","Soy de Letonia."],["Priecājos iepazīties!","Mucho gusto"],["Kā jums klājas?","¿Cómo está usted?"],["Man ir dēls.","Tengo un hijo."],["Es dzīvoju Rīgā.","Vivo en Riga."],["Ar ko jūs nodarbojaties?","¿A qué se dedica usted?"],["Uz redzēšanos!","Adiós"]];
+quiz("s13",()=>shuf(TR).slice(0,8).map(x=>({e:"🇱🇻",q:x[0],a:x[1],o:[x[1],...shuf(TR.filter(y=>y[1]!==x[1])).slice(0,3).map(y=>y[1])],t:"🎤 Pasaki spāniski!"})),
+ "Kā to pasaka spāniski?");
+
+/* ruleta */
+const RQ=[["🪪","¿Cómo te llamas?","¿Cómo se llama usted?","Me llamo…","Kā tevi sauc?"],["🌍","¿De dónde eres?","¿De dónde es usted?","Soy de…","No kurienes tu esi?"],["💼","¿A qué te dedicas?","¿A qué se dedica usted?","Soy…","Ar ko tu nodarbojies?"],["🏠","¿Dónde vives?","¿Dónde vive usted?","Vivo en…","Kur tu dzīvo?"],["🏢","¿Dónde trabajas?","¿Dónde trabaja usted?","Trabajo en…","Kur tu strādā?"],["👨‍👩‍👦","¿Tienes hijos?","¿Tiene usted hijos?","Tengo… / No tengo…","Vai tev ir bērni?"],["👵","¿De dónde es tu madre?","¿De dónde es su madre?","Mi madre es…","No kurienes ir tava mamma?"],["👋","¿Qué tal?","¿Cómo está usted?","Bien, gracias, ¿y tú? / ¿y usted?","Kā klājas?"],["🍽️","¿Qué comes por la mañana?","¿Qué come usted por la mañana?","Como…","Ko tu ēd no rīta?"]];
+(function(){const el=$("#s14");let fm=false,k=0,q=null;
+ const draw=()=>{el.innerHTML=`<p class="in">Atbildi spāniski pilnā teikumā! Ja vajag, izmanto sākumu.</p><div class="cr"><button class="${fm?"":"sel"}" data-f="0">tú 👋</button><button class="${fm?"sel":""}" data-f="1">usted 🎩</button></div><div class="hud"><span>🔥 ${k}</span></div>${q?`<div class="em">${q[0]}</div><div class="q">${fm?q[2]:q[1]}</div><div class="tip">✍️ ${q[3]}<br><span class="lv">${q[4]}</span></div>`:'<div class="em">🎰</div>'}<button class="btn" id="rb">${q?"¡Otra!":"¡Girar!"}</button>`};
+ el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.f!==undefined){fm=b.dataset.f==="1";return draw()}
+  if(b.id==="rb"){let n;do{n=pick(RQ)}while(n===q);if(q)k++;q=n;draw()}};
+ draw()})();
+
+/* 7 para la clase */
+const PC=[["¿Puede repetir, por favor?","Vai varat atkārtot, lūdzu?"],["¿Cómo se dice «orange»?","Kā spāniski sakāms «orange»?"],["¿Cómo se escribe?","Kā to raksta?"],["Perdone, no entiendo.","Atvainojiet, es nesaprotu."],["¿Qué significa «arroz»?","Ko nozīmē «arroz»?"],["Más despacio, por favor.","Lēnāk, lūdzu."],["Pues… / A ver…","Nu… / Lūkosim… (kamēr domā)"]];
+$("#fl").innerHTML=PC.map(p=>`<button class="fc" data-a="${p[0]}" data-b="${p[1]}">${p[0]}</button>`).join("");
+$("#fl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const f=b.classList.toggle("f");b.textContent=f?b.dataset.b:b.dataset.a};
+</script>
+</body>
+</html>

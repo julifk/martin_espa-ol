@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misión Madrid – 60 min Spanish lesson</title>
+<style>
+:root{--bg:#0f1530;--card:#1a2350;--ink:#f4f6ff;--mute:#a9b3e0;--acc:#ffd23f;--acc2:#3ddc97;--pink:#ff5d8f;--line:#2f3b7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hud{position:sticky;top:0;z-index:5;background:#0b1026;border-bottom:3px solid var(--line);padding:.5rem 1rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;font-weight:800}
+#xpbar{flex:1;height:14px;background:var(--line);border-radius:9px;overflow:hidden}#xpfill{height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .4s}
+main{max-width:760px;margin:0 auto;padding:1rem}
+h1{font-size:clamp(2rem,7vw,3rem);margin:.5rem 0;color:var(--acc);line-height:1.1}
+h2{margin:0 0 .3rem;font-size:1.5rem}
+.blk{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:1rem 1.2rem;margin:1.2rem 0}
+.tag{display:inline-block;background:var(--pink);color:#fff;font-weight:800;border-radius:99px;padding:.1rem .8rem;font-size:.85rem}
+.prof{background:#0b1026;border-left:6px solid var(--acc2);border-radius:8px;padding:.6rem .9rem;margin:.7rem 0;font-size:.92rem;color:var(--mute)}
+.prof b{color:var(--acc2)}
+.v{background:#0b1026;border-radius:10px;padding:.5rem .9rem;margin:.6rem 0;font-size:.95rem}
+.v b{color:var(--acc)}
+button{font:inherit;cursor:pointer}
+.b{background:var(--acc);color:#1a1a1a;border:0;border-radius:12px;padding:.6rem 1.1rem;font-weight:800}
+.b.g{background:var(--acc2)}.b.o{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.timer{float:right;display:flex;align-items:center;gap:.5rem}.timer span{font-variant-numeric:tabular-nums;font-size:1.4rem;font-weight:800;min-width:3.4rem;text-align:right}
+.card{text-align:center;background:#0b1026;border:3px dashed var(--line);border-radius:16px;padding:1rem;margin:.8rem 0;min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4rem}
+.card .big{font-size:3.6rem;line-height:1.1}.card .w{font-size:1.8rem;font-weight:800}.card .s{color:var(--mute);font-size:.95rem}
+.sw{width:100%;border-radius:12px;padding:1.3rem 0;font-size:2rem;font-weight:800}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin:.4rem 0}
+.row button.e{background:#0b1026;border:2px solid var(--line);color:var(--ink);border-radius:12px;padding:.4rem .7rem;font-size:1rem}
+.opts{display:flex;gap:.6rem;justify-content:center;margin:.6rem 0}
+.opts button{font-size:1.5rem;font-weight:800;padding:.6rem 1.2rem;border-radius:12px;border:3px solid var(--line);background:#0b1026;color:var(--ink)}
+.opts .ok{border-color:var(--acc2);background:#144a37}.opts .bad{border-color:var(--pink);opacity:.5}
+.pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-size:2.4rem;font-weight:800;background:var(--acc);color:#111;padding:1rem 1.6rem;border-radius:20px;z-index:9;animation:up 1.4s forwards;pointer-events:none;text-align:center}
+@keyframes up{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%)}}
+@media(prefers-reduced-motion:reduce){.pop{animation-duration:.01s;animation-fill-mode:none;opacity:1}}
+details{margin:.5rem 0}summary{cursor:pointer;font-weight:800;color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{border-bottom:1px solid var(--line);padding:.35rem;text-align:left}
+</style>
+</head>
+<body>
+<div id="hud"><span>⭐ <span id="xp">0</span> XP</span><div id="xpbar"><div id="xpfill"></div></div><span id="lvl">Nivel 1</span></div>
+<main>
+<h1>🚀 Misión Madrid</h1>
+<p>A 60-minute Spanish lesson for an 11-year-old Latvian speaker (A1). Built from the worksheets: <b>gustos</b>, <b>acuerdo/desacuerdo</b>, <b>ropa y colores</b>, <b>transporte</b> and the <b>Madrid</b> text. Story: he is a secret agent travelling to Madrid, and every game earns XP.</p>
+
+<details class="blk" open><summary>Plan at a glance + why it suits a restless learner</summary>
+<table>
+<tr><th>Min</th><th>Block</th><th>Mode</th></tr>
+<tr><td>0–5</td><td>1 Cazador de colores</td><td>moving</td></tr>
+<tr><td>5–15</td><td>2 Me gusta / Me encanta</td><td>speaking + emoji</td></tr>
+<tr><td>15–23</td><td>3 Charadas del transporte</td><td>acting</td></tr>
+<tr><td>23–26</td><td>4 Brain break: count to 20</td><td>jumping</td></tr>
+<tr><td>26–36</td><td>5 Moda de espía</td><td>speaking + drawing</td></tr>
+<tr><td>36–44</td><td>6 Sílabas de Madrid</td><td>quick quiz</td></tr>
+<tr><td>44–56</td><td>7 Jefe final: el viaje</td><td>role-play</td></tr>
+<tr><td>56–60</td><td>8 Misión cumplida</td><td>recap + reward</td></tr>
+</table>
+<div class="prof"><b>Tips:</b> max 10 min per task · a visible timer and XP bar give him a goal he can see · let him <i>choose</i> the card order or the next game · standing, acting and drawing count as Spanish · praise effort immediately ("¡Muy bien!") · if attention drops, skip ahead to the next block rather than pushing · keep a small prize (sticker, choice of last game) for the end. Latvian is fine for instructions; Spanish for the answers.</div>
+</details>
+
+<section class="blk" id="b1"><span class="tag">1 · 5 min</span><div class="timer"><button class="b g" data-t="300">▶ Start</button><span>5:00</span></div>
+<h2>🎨 Cazador de colores</h2>
+<p>Redzi krāsu? Atrodi to istabā un pieskaries! Atrodi kaut ko <b>rojo</b>!</p>
+<div class="prof"><b>Profe:</b> Card appears → he runs to find that colour and says "Es rojo" / "Es una camiseta roja". Race you: you also find one. Third time, ask "¿De qué color es?".</div>
+<div class="deck" data-k="colors"></div></section>
+
+<section class="blk" id="b2"><span class="tag">2 · 10 min</span><div class="timer"><button class="b g" data-t="600">▶ Start</button><span>10:00</span></div>
+<h2>❤️ Me gusta · Me encanta</h2>
+<div class="v"><b>Me gusta</b> el chocolate / bailar · <b>Me gustan</b> los gatos (plural!)<br><b>Me encanta</b> (= me gusta muchísimo) · <b>No me gusta nada</b></div>
+<p>Pieskaries emocijai – Spānijas aģents saka teikumu!</p>
+<div class="deck" data-k="likes"></div>
+<div class="prof"><b>Profe:</b> After his sentence, you answer so he must agree or disagree: <b>A mí también</b> (both like) · <b>A mí no</b> (I like, he doesn't) · <b>A mí tampoco</b> (neither likes) · <b>A mí sí</b> (he likes, I don't). Use hand signals: thumbs up/down. Then swap: he invents sentences, you react. Finish with Isabel: "A Isabel le gusta el chocolate, y a mí también".</div></section>
+
+<section class="blk" id="b3"><span class="tag">3 · 8 min</span><div class="timer"><button class="b g" data-t="480">▶ Start</button><span>8:00</span></div>
+<h2>🎭 Charadas del transporte</h2>
+<p>Parādi bez vārdiem! Profe jautā: <b>¿Vas en tren?</b> Tu atbildi: <b>Sí</b> / <b>No</b> / <b>Voy en tren</b>.</p>
+<div class="deck" data-k="trans"></div>
+<div class="prof"><b>Profe:</b> He sees the card (hide it from yourself!) and mimes. You guess in Spanish. Swap roles after 4 cards. Rule to model: <b>a pie</b>, <b>a caballo</b> but <b>en</b> tren/avión/coche/bicicleta/moto/barco/monopatín.</div></section>
+
+<section class="blk" id="b4"><span class="tag">4 · 3 min</span><div class="timer"><button class="b g" data-t="180">▶ Start</button><span>3:00</span></div>
+<h2>🤸 Brain break</h2>
+<p>Stand up! Jump and count together: <b>uno, dos, tres … veinte</b>. Then backwards. Then only the even numbers: dos, cuatro, seis…</p>
+<div class="v">11 once · 12 doce · 13 trece · 14 catorce · 15 quince · 16 dieciséis · 17 diecisiete · 18 dieciocho · 19 diecinueve · 20 veinte</div>
+<button class="b" data-xp="2">✓ Done! +2 XP</button></section>
+
+<section class="blk" id="b5"><span class="tag">5 · 10 min</span><div class="timer"><button class="b g" data-t="600">▶ Start</button><span>10:00</span></div>
+<h2>🕵️ Moda de espía</h2>
+<p>Tev jāpārģērbjas! Pasaki, ko tu <b>llevas</b>, un profe uzzīmē tavu aģentu.</p>
+<div class="v"><b>una</b> gorra · <b>una</b> camiseta · <b>unos</b> pantalones · <b>unas</b> zapatillas — krāsa mainās: una gorra roja, unos pantalones rojos.</div>
+<div class="deck" data-k="ropa"></div>
+<div class="prof"><b>Profe:</b> He says "Llevo unos pantalones verdes" → you draw it on paper/whiteboard. If you draw it wrong on purpose, he corrects you ("No, ¡son amarillos!"). Round 2: describe your own outfit; Round 3: he describes yours ("Llevas una camiseta azul").</div></section>
+
+<section class="blk" id="b6"><span class="tag">6 · 8 min</span><div class="timer"><button class="b g" data-t="480">▶ Start</button><span>8:00</span></div>
+<h2>🏛️ Sílabas de Madrid</h2>
+<p>Madrid es la <b>capital</b> de España. Pietrūkst zilbes! Izvēlies pareizo.</p>
+<div id="syl"></div>
+<div class="prof"><b>Profe:</b> After each word say it together and clap the syllables (pa-la-cio = 3 claps). Then read the first 2 lines of the worksheet text aloud, taking turns sentence by sentence. Ask: "¿Te gusta Madrid?" "¿Te gustan las tapas?"</div></section>
+
+<section class="blk" id="b7"><span class="tag">7 · 12 min</span><div class="timer"><button class="b g" data-t="720">▶ Start</button><span>12:00</span></div>
+<h2>🎲 Jefe final: el viaje a Madrid</h2>
+<p>Tu esi aģents. Profe ir lidostas darbinieks. Atbildi uz jautājumiem, lai nokļūtu Madridē!</p>
+<div class="deck" data-k="quest"></div>
+<div class="prof"><b>Profe:</b> Role-play: you are the airport officer / hotel receptionist / waiter. He answers with the frames on the card. After 6 correct cards he "arrives in Madrid" – let him choose a tapa (tortilla, paella, jamón, chorizo, gambas al ajillo) and order it: "Quiero…". Keep it silly: give him a secret agent name.</div></section>
+
+<section class="blk" id="b8"><span class="tag">8 · 4 min</span>
+<h2>🏆 Misión cumplida</h2>
+<p>Pasaki 3 lietas, ko tu šodien iemācījies spāniski!</p>
+<div class="v">1. Me gusta… / Me encanta… &nbsp; 2. Llevo una camiseta… &nbsp; 3. Voy en… / Voy a pie</div>
+<div class="prof"><b>Profe:</b> Ask 3 exit questions: "¿Qué color te gusta?" · "¿Cómo vas al colegio?" · "¿Qué llevas hoy?" Give the reward. Homework (tiny): say three <i>me gusta</i> sentences to someone at home.</div>
+<button class="b" id="fin">🎖️ Reclamar medalla</button></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pick=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="es-ES";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+let xp=0;const MSG=["¡Muy bien!","¡Genial!","¡Increíble!","¡Fantástico!","¡Eres un crack!","¡Excelente!"];
+function pop(t){const d=document.createElement("div");d.className="pop";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}
+function add(n){xp+=n;$("#xp").textContent=xp;$("#xpfill").style.width=Math.min(100,xp%10*10+(xp&&xp%10==0?100:0))+"%";const l=Math.floor(xp/10)+1;
+if($("#lvl").textContent!="Nivel "+l){$("#lvl").textContent="Nivel "+l;pop("🚀 ¡Nivel "+l+"!")}else pop(pick(MSG)+" +"+n)}
+$$("[data-xp]").forEach(b=>b.onclick=()=>{add(+b.dataset.xp);b.disabled=true});
+$("#fin").onclick=()=>{pop("🏅 ¡Misión cumplida!");say("¡Misión cumplida! Muy bien.")};
+/* timers */
+$$("[data-t]").forEach(b=>{const out=b.nextElementSibling;let id,left=+b.dataset.t;const f=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+b.onclick=()=>{if(id){clearInterval(id);id=0;b.textContent="▶ Start";return}b.textContent="⏸ Pausa";
+id=setInterval(()=>{left--;out.textContent=f(left);if(left==5)pop("⏰ ¡5 segundos!");if(left<=0){clearInterval(id);id=0;b.textContent="▶ Start";left=+b.dataset.t;out.textContent=f(left);pop("⏰ ¡Tiempo!");try{navigator.vibrate(300)}catch(e){}}},1000)}});
+/* cards */
+const COL=[["rojo","roja","rojos","rojas","#e53935"],["azul","azul","azules","azules","#1e88e5"],["verde","verde","verdes","verdes","#43a047"],["amarillo","amarilla","amarillos","amarillas","#fdd835","#222"],["negro","negra","negros","negras","#212121"],["blanco","blanca","blancos","blancas","#f5f5f5","#222"],["marrón","marrón","marrones","marrones","#795548"],["rosa","rosa","rosas","rosas","#f48fb1","#222"],["naranja","naranja","naranjas","naranjas","#fb8c00"],["morado","morada","morados","moradas","#8e24aa"],["gris","gris","grises","grises","#9e9e9e","#222"]];
+const LIKES=[["el chocolate","🍫",0],["las Matemáticas","➗",1],["la piscina","🏊",0],["el queso","🧀",0],["bailar","💃",0],["Sevilla","🏙️",0],["los gatos","🐱",1],["los días de lluvia","🌧️",1],["el fútbol","⚽",0]];
+const TRANS=[["a pie","🚶"],["en avión","✈️"],["en tren","🚆"],["en coche","🚗"],["en bicicleta","🚲"],["a caballo","🐴"],["en monopatín","🛹"],["en barco","🚢"],["en moto","🏍️"]];
+const ROPA=[["gorra","🧢","una",0],["camiseta","👕","una",0],["pantalones","👖","unos",2],["zapatillas","👟","unas",3],["chaqueta","🧥","una",0],["gafas","👓","unas",3],["falda","👗","una",0],["camisa","👔","una",0]];
+const QUEST=[["✈️ Aeropuerto: ¿Cómo vas a Madrid?","Voy en avión."],["🛂 ¿Cómo te llamas, agente?","Me llamo ___."],["🧳 ¿Qué llevas?","Llevo una chaqueta negra y unos pantalones azules."],["🏨 Hotel: ¿Cuántos años tienes?","Tengo ___ años."],["⚽ ¿Te gusta el fútbol?","Sí, me gusta / me encanta. / No, no me gusta."],["🍽️ ¿Te gustan las tapas?","Sí, me gustan mucho. / No, no me gustan nada."],["🎨 ¿De qué color es tu mochila?","Es ___."],["🚇 ¿Cómo vas del hotel al estadio?","Voy en metro / a pie / en taxi."],["🧑‍🤝‍🧑 Me gusta el chocolate. ¿Y a ti?","A mí también. / A mí no."],["🌧️ No me gustan los días de lluvia. ¿Y a ti?","A mí tampoco. / A mí sí."]];
+const DECKS={
+colors(){const c=pick(COL);return{h:'<div class="sw" style="background:'+c[4]+';color:'+(c[5]||"#fff")+'">'+c[0]+'</div><div class="s">Busca algo '+c[0]+' → «Es '+c[0]+'» / «Es una camiseta '+c[1]+'»</div>',s:"Es "+c[0]}},
+likes(){const l=pick(LIKES),v=l[2]?"gustan":"gusta",e=l[2]?"encantan":"encanta";
+return{h:'<div class="big">'+l[1]+'</div><div class="w">'+l[0]+'</div><div class="row">'+[["😍","Me "+e+" "+l[0]],["🙂","Me "+v+" "+l[0]],["😐","No me "+v+" mucho "+l[0]],["😡","No me "+v+" nada "+l[0]]].map(x=>'<button class="e" data-say="'+x[1]+'">'+x[0]+' '+x[1].split(" ").slice(0,-l[0].split(" ").length).join(" ")+'</button>').join("")+'</div>',s:"¿"+l[0]+"?"}},
+trans(){const t=pick(TRANS);return{h:'<div class="big" id="te">❓</div><div class="s">Mímica! Profe: «¿Vas '+'…?»</div><button class="b o" onclick="this.previousSibling.previousSibling.textContent=\''+t[1]+'\';this.outerHTML=\'<div class=w>Voy '+t[0]+'</div>\';say(\'Voy '+t[0]+'\')">👀 Ver respuesta</button>',s:"Voy "+t[0]}},
+ropa(){const r=pick(ROPA),c=pick(COL),f=r[3]==0?c[1]:r[3]==2?c[2]:c[3],t=r[2]+" "+r[0]+" "+f;
+return{h:'<div class="big">'+r[1]+'</div><div class="sw" style="background:'+c[4]+';color:'+(c[5]||"#fff")+'">'+t+'</div><div class="s">Di: «Llevo '+t+'»</div>',s:"Llevo "+t}},
+quest(){const q=pick(QUEST);return{h:'<div class="w">'+q[0]+'</div><div class="s">Respuesta posible:</div><div class="v">'+q[1]+'</div>',s:q[0].replace(/^\S+\s/,"")}}};
+$$(".deck").forEach(d=>{const k=d.dataset.k;let cur;
+d.innerHTML='<div class="card"></div><div class="row"><button class="b o">🔊 Escuchar</button><button class="b">🎴 Nueva carta</button><button class="b g">✓ ¡Lo dije! +1</button></div>';
+const card=d.querySelector(".card"),bs=d.querySelectorAll(".row .b");
+const draw=()=>{cur=DECKS[k]();card.innerHTML=cur.h;card.querySelectorAll("[data-say]").forEach(x=>x.onclick=()=>{say(x.dataset.say);add(1)});say(cur.s)};
+bs[0].onclick=()=>say(cur.s);bs[1].onclick=draw;bs[2].onclick=()=>{add(1);draw()};draw()});
+/* syllables */
+const SY=[["capital",["ca","pi","tal"],0,["ca","co","ci"]],["centro",["cen","tro"],0,["cen","con","can"]],["parque",["par","que"],1,["que","qui","ca"]],["palacio",["pa","la","cio"],1,["la","le","lo"]],["paella",["pa","e","lla"],2,["lla","ya","ja"]],["jamón",["ja","món"],1,["món","mun","men"]],["chorizo",["cho","ri","zo"],1,["ri","re","ra"]]];
+let si=0,ss=0;function syl(){const el=$("#syl");if(si>=SY.length){el.innerHTML='<div class="card"><div class="big">🏛️</div><div class="w">'+ss+' / '+SY.length+'</div><button class="b">Otra vez</button></div>';el.querySelector("button").onclick=()=>{si=0;ss=0;syl()};if(ss>=5)add(3);return}
+const w=SY[si],p=w[1].map((x,i)=>i==w[2]?"___":x).join(" · ");
+el.innerHTML='<div class="card"><div class="s">'+(si+1)+' / '+SY.length+'</div><div class="w">'+p+'</div><div class="opts"></div></div>';
+const o=el.querySelector(".opts");shuf(w[3]).forEach(x=>{const b=document.createElement("button");b.textContent=x;b.onclick=()=>{if(o.dataset.d)return;o.dataset.d=1;const ok=x==w[1][w[2]];b.className=ok?"ok":"bad";if(ok){ss++;add(1)}else[...o.children].find(y=>y.textContent==w[1][w[2]]).className="ok";say(w[0]);setTimeout(()=>{si++;syl()},1500)};o.appendChild(b)})}
+syl();
+</script>
+</body>
+</html>

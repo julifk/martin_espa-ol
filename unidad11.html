@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7dd3fc">
+<title>Unidad 11 · ¡A la motonieve!</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#7dd3fc;--ink:#10243a;--orange:#c2410c;--card:#fff;--ok:#15803d;--bad:#b91c1c;--line:#cfe8f7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--sky);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:19px;line-height:1.5;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:700px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(2rem,8vw,3rem);line-height:1.05;margin:8px 0;font-weight:900}
+h2{margin:0 0 8px;font-size:1.5rem}
+.back{color:var(--ink);font-weight:700}
+.sub{font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.tab{border:3px solid var(--ink);background:var(--card);color:var(--ink);border-radius:16px;padding:8px 2px;font:inherit;font-weight:900;font-size:.8rem;cursor:pointer;min-height:56px}
+.tab b{display:block;font-size:1.25rem}
+.tab.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+.tab.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+section{display:none;background:var(--card);border-radius:26px;padding:22px 18px;margin-bottom:16px}
+section.show{display:block}
+.task{border-left:6px solid var(--orange);background:#e8f5fd;border-radius:0 12px 12px 0;padding:8px 12px;margin:14px 0}
+.b{font:inherit;font-weight:900;border:0;border-radius:999px;padding:12px 24px;background:var(--orange);color:#fff;cursor:pointer;min-height:48px}
+.b.alt{background:#fff;color:var(--ink);border:3px solid var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.timer{font-size:1.9rem;font-weight:900;font-variant-numeric:tabular-nums;min-width:90px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;margin:10px 0}
+.fc{border:3px solid var(--line);border-radius:18px;min-height:96px;padding:8px;background:#f5fbff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-align:center}
+.fc .e{font-size:2.1rem;display:block}
+.fc.flip{background:var(--orange);color:#fff;border-color:var(--orange)}
+.fc.gone{visibility:hidden}
+.q{border:3px solid var(--line);border-radius:16px;padding:10px;margin:10px 0}
+.q .t{font-weight:900;margin-bottom:6px}
+.res{font-weight:900;margin-top:6px;min-height:1.4em}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.box{background:#e8f5fd;border-radius:16px;padding:10px 14px;margin:10px 0}
+.video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;margin:12px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.score{font-size:1.3rem;font-weight:900}
+.big{font-size:clamp(1.6rem,7vw,2.4rem);font-weight:900;text-align:center;margin:10px 0;min-height:3.2rem}
+.nav{display:flex;justify-content:space-between;gap:8px}
+input[type=text]{font:inherit;padding:10px;border:3px solid var(--ink);border-radius:12px;flex:1;min-width:150px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Uz sākumu</a>
+<h1>🛷 Unidad 11 · ¡A la motonieve!</h1>
+<p class="sub">Blippi: sniega motocikls · 4 nodarbības · kopā 60 min · spēles, kustība, zvaigznes</p>
+<div class="tabs" id="tabs"></div>
+
+<section id="l1">
+<h2>1 · Pirms skatīšanās <small>(15 min)</small></h2>
+<div class="task">🃏 <b>Kartītes (3 min):</b> nospied kartīti: spāņu vārds → latviešu vārds. Pasaki vārdu skaļi!</div>
+<div class="vocab" id="vocab"></div>
+<div class="task">🧠 <b>Atmiņas spēle (5 min):</b> atrodi pārus: bilde + spāņu vārds. Cik gājienos tu to izdarīsi?</div>
+<div class="row"><button class="b" id="mnew">Jauna spēle</button><span class="score">Gājieni: <span id="mmoves">0</span></span></div>
+<div class="vocab" id="mem"></div>
+<div class="task">⚡ <b>¡Rápido! (30 sek):</b> redzi spāņu vārdu, ātri nospied pareizo bildi. Cik punktu?</div>
+<div class="row"><button class="b" id="rgo">Sākt</button><span class="score">⏱ <span id="rt">30</span> · ⭐ <span id="rs">0</span></span></div>
+<div class="big" id="rw"></div>
+<div class="vocab" id="ro"></div>
+<div class="row" style="margin-top:12px"><span class="timer" id="t0">15:00</span><button class="b" data-t="0" data-m="15">Sākt</button><button class="b alt" data-t="0" data-r="1">No jauna</button></div>
+</section>
+
+<section id="l2">
+<h2>2 · Skatīšanās laikā <small>(20 min)</small></h2>
+<div class="box">🎬 Video ir sadalīts <b>4 īsās daļās</b>. Pēc katras daļas video apstājas un seko īss uzdevums. Nospied ▶, skaties tikai šo daļu!</div>
+<div class="video"><iframe id="vf" src="https://www.youtube.com/embed/q9TFPGn2nzE?rel=0" title="Blippi: la motonieve" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<div class="row"><button class="b alt" id="sm">−</button><span class="score">⭐ <span id="stars">0</span></span><button class="b" id="sp">+1 ⭐</button></div>
+<div id="parts"></div>
+<div class="box">🏃 <b>Kustību pauze (2 min):</b> <b>Simón dice…</b> spied pogu un dari, ko dzirdi. Ja nav “Simón dice”, nekusties!</div>
+<div class="row"><button class="b" id="sd">¡Simón dice!</button></div>
+<div class="big" id="sdo"></div>
+<div class="row"><span class="timer" id="t1">20:00</span><button class="b" data-t="1" data-m="20">Sākt</button><button class="b alt" data-t="1" data-r="1">No jauna</button></div>
+</section>
+
+<section id="l3">
+<h2>3 · Pēc skatīšanās <small>(10 min)</small></h2>
+<div class="box"><b>Svarīgi teikumi</b><br>
+<b>Es rojo / negro / blanco.</b> = tas ir sarkans / melns / balts<br>
+<b>Tiene orugas.</b> = tam ir kāpurķēdes<br>
+<b>No tiene neumáticos.</b> = tam nav riepu<br>
+<b>El motor está delante.</b> = dzinējs ir priekšā<br>
+<b>Está muy frío / caliente.</b> = ir ļoti auksts / karsts</div>
+<div class="task">🎨 <b>¿De qué color?</b></div>
+<div id="col"></div>
+<div class="task"><b>Papildini teikumu:</b></div>
+<div id="gaps"></div>
+<div class="task">🛠️ <b>¿Para qué sirve?</b> Ko dara šī detaļa?</div>
+<div id="fun"></div>
+<div class="row" style="margin-top:12px"><span class="timer" id="t2">10:00</span><button class="b" data-t="2" data-m="10">Sākt</button><button class="b alt" data-t="2" data-r="1">No jauna</button></div>
+</section>
+
+<section id="l4">
+<h2>4 · ¡Hablamos! <small>(15 min)</small></h2>
+<div class="task"><b>¡Soy Blippi!</b> Tu esi Blippi un rādi motonieve savam draugam (skolotājai). Izmanto 4 teikumus no šīs rindas:</div>
+<div class="box">“¡Hola! Soy yo, Blippi.”<br>“Esta es una motonieve.”<br>“La motonieve es roja y negra.”<br>“Tiene orugas. No tiene neumáticos.”<br>“El motor está delante. Está muy caliente.”<br>“¡Me encanta la nieve! Pero está fría.”</div>
+<div class="task">🎲 <b>Nejaušais vārds:</b> nospied un uzreiz izveido teikumu ar šo vārdu!</div>
+<div class="row"><button class="b" id="rnd">🎲 Vārds!</button></div>
+<div class="big" id="rnw"></div>
+<div class="box" id="spk"></div>
+<p>Grūtāk: “La motonieve es más rápida que el jeep.”</p>
+<div class="row"><span class="timer" id="t3">15:00</span><button class="b" data-t="3" data-m="15">Sākt</button><button class="b alt" data-t="3" data-r="1">No jauna</button></div>
+<div class="box" style="text-align:center"><div style="font-size:2rem">🏆</div><b>¡Muy bien! Tu runāji spāņu valodā!</b></div>
+</section>
+
+<div class="nav"><button class="b alt" id="prev">← Atpakaļ</button><button class="b" id="next">Tālāk →</button></div>
+</main>
+<script>
+const V=[["🛷","la motonieve","sniega motocikls"],["❄️","la nieve","sniegs"],["🔴","rojo","sarkans"],["⚫","negro","melns"],["⚪","blanco","balts"],["🟢","verde","zaļš"],["🟤","marrón","brūns"],["⚙️","el motor","dzinējs"],["⛓️","la oruga","kāpurķēde"],["🛑","el freno","bremze"],["⚡","el acelerador","gāzes rokturis"],["🔑","la llave","atslēga"],["🎛️","el tablero","paneļs"],["🏞️","el río","upe"],["🐟","el pez","zivs"],["🚙","el jeep","džips"],["🌲","el árbol","koks"],["🥶","frío","auksts"],["🔥","caliente","karsts"],["🛞","el neumático","riepa"]];
+const $=i=>document.getElementById(i);
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let cur=0,done={};
+const L=["Antes","Mientras","Después","Hablamos"];
+function show(n){cur=Math.max(0,Math.min(3,n));for(let i=0;i<4;i++)$("l"+(i+1)).classList.toggle("show",i===cur);draw();window.scrollTo(0,0);try{history.replaceState(null,"","#l"+(cur+1))}catch(e){}}
+function draw(){$("tabs").innerHTML=L.map((x,i)=>`<button class="tab${i===cur?" on":""}${done[i]?" done":""}" data-i="${i}"><b>${done[i]?"✓":i+1}</b>${x}</button>`).join("");
+ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(+b.dataset.i))}
+$("prev").onclick=()=>show(cur-1);
+$("next").onclick=()=>{done[cur]=true;show(cur+1)};
+/* flashcards */
+$("vocab").innerHTML=V.map(v=>`<button class="fc"><span class="e">${v[0]}</span><span class="w">${v[1]}</span></button>`).join("");
+document.querySelectorAll("#vocab .fc").forEach((b,i)=>{let f=false;b.onclick=()=>{f=!f;b.classList.toggle("flip",f);b.querySelector(".w").textContent=f?V[i][2]:V[i][1]}});
+/* memory */
+let open=[],moves=0,lock=false;
+function mem(){const p=sh(V.slice(0,10)).slice(0,6);moves=0;open=[];lock=false;$("mmoves").textContent=0;
+ const cards=sh(p.flatMap((v,i)=>[{i,t:"e",h:v[0]},{i,t:"w",h:v[1]}]));
+ $("mem").innerHTML=cards.map((c,k)=>`<button class="fc" data-k="${k}" style="min-height:80px"><span class="w">❔</span></button>`).join("");
+ document.querySelectorAll("#mem .fc").forEach((b,k)=>b.onclick=()=>{const c=cards[k];if(lock||b.classList.contains("flip")||b.classList.contains("gone"))return;
+  b.classList.add("flip");b.querySelector(".w").innerHTML=c.t==="e"?`<span class="e">${c.h}</span>`:c.h;open.push([b,c]);
+  if(open.length===2){moves++;$("mmoves").textContent=moves;lock=true;const [x,y]=open;
+   if(x[1].i===y[1].i&&x[1].t!==y[1].t){setTimeout(()=>{x[0].classList.add("gone");y[0].classList.add("gone");open=[];lock=false},500)}
+   else setTimeout(()=>{[x,y].forEach(z=>{z[0].classList.remove("flip");z[0].querySelector(".w").textContent="❔"});open=[];lock=false},900)}})}
+$("mnew").onclick=mem;mem();
+/* rapido */
+let rs=0,rt=0,rI=null,rAns=null;
+function rnext(){const o=sh(V).slice(0,3);rAns=o[0];$("rw").textContent=rAns[1];
+ $("ro").innerHTML=sh(o).map((v,i)=>`<button class="fc" data-w="${v[1]}"><span class="e">${v[0]}</span></button>`).join("");
+ document.querySelectorAll("#ro .fc").forEach(b=>b.onclick=()=>{if(!rI)return;if(b.dataset.w===rAns[1]){rs++;$("rs").textContent=rs}rnext()})}
+$("rgo").onclick=()=>{clearInterval(rI);rs=0;rt=30;$("rs").textContent=0;$("rt").textContent=30;rnext();
+ rI=setInterval(()=>{rt--;$("rt").textContent=rt;if(rt<=0){clearInterval(rI);rI=null;$("rw").textContent=`¡Tiempo! ⭐ ${rs}`;$("ro").innerHTML=""}},1000)};
+let st=0;$("sp").onclick=()=>{st++;$("stars").textContent=st};$("sm").onclick=()=>{st=Math.max(0,st-1);$("stars").textContent=st};
+/* simon */
+const SD=["¡Acelera!","¡Frena!","¡Tengo frío!","¡Gira la llave!","¡Salta como un pez!","¡Conduce la motonieve!","¡Cuidado, está caliente!","¡Mira el río!"];
+$("sd").onclick=()=>{const s=Math.random()<.7;$("sdo").innerHTML=(s?"<span class='ok'>Simón dice</span> ":"<span class='bad'>(sin Simón)</span> ")+SD[Math.floor(Math.random()*SD.length)]};
+/* quizzes */
+function quiz(id,items){const el=$(id);el.innerHTML=items.map((q,k)=>`<div class="q"><div class="t">${q.t}</div><div class="row">${q.o.map((o,j)=>`<button class="b alt" data-k="${k}" data-j="${j}">${o}</button>`).join("")}</div><div class="res"></div></div>`).join("");
+ el.querySelectorAll("button").forEach(b=>b.onclick=()=>{const q=items[b.dataset.k],r=b.closest(".q").querySelector(".res"),g=+b.dataset.j===q.a;r.className="res "+(g?"ok":"bad");r.textContent=g?"✅ ¡Muy bien!":"❌ Vēlreiz."})}
+/* video parts */
+const P=[
+{n:"Colores y nieve",s:0,e:70,w:[2,3,4,5,6,1,16,17],t:"Pieskaries bildei, kad dzirdi vārdu. Atrodi visus!",q:[["La nieve es blanca.",0],["La nieve es negra.",1],["El árbol parece congelado.",0]]},
+{n:"El motor",s:70,e:140,w:[7,18],t:"Kur ir motors? Kas ir ļoti karsts?",q:[["El motor está delante.",0],["El escape está muy frío.",1],["La motonieve tiene un motor potente.",0]]},
+{n:"Orugas y tablero",s:140,e:220,w:[8,12,11,9,10,19],t:"Nospied bildi, kad Blippi nosauc detaļu.",q:[["La motonieve tiene neumáticos.",1],["La motonieve tiene orugas.",0],["Para encender, giro la llave.",0]]},
+{n:"El río y el jeep",s:220,e:290,w:[13,14,15,17],t:"Ko Blippi atrod? Vai viņš grib peldēt?",q:[["Blippi encuentra un río.",0],["El jeep tiene neumáticos.",1],["Blippi quiere nadar en el agua fría.",1]]}];
+$("parts").innerHTML=P.map((p,i)=>`<div class="q"><div class="t">${i+1}. daļa · ${p.n}</div>
+<div class="row">Sākums <input type="number" id="ps${i}" value="${p.s}" style="width:80px;font:inherit;padding:6px"> sek · beigas <input type="number" id="pe${i}" value="${p.e}" style="width:80px;font:inherit;padding:6px"> sek <button class="b" data-pl="${i}">▶ Skatīties</button></div>
+<div class="task">${p.t}</div>
+<div class="vocab">${p.w.map(k=>`<button class="fc" style="min-height:64px"><span class="e" style="font-size:1.5rem">${V[k][0]}</span>${V[k][1]}</button>`).join("")}</div>
+<div id="pq${i}"></div></div>`).join("");
+document.querySelectorAll("#parts .fc").forEach(b=>b.onclick=()=>b.classList.toggle("flip"));
+document.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{const i=b.dataset.pl;
+ $("vf").src=`https://www.youtube.com/embed/q9TFPGn2nzE?rel=0&autoplay=1&start=${+$("ps"+i).value}&end=${+$("pe"+i).value}`;$("vf").scrollIntoView({block:"center"})});
+P.forEach((p,i)=>quiz("pq"+i,p.q.map(x=>({t:x[0],o:["Verdadero","Falso"],a:x[1]}))));
+const VF=["Verdadero","Falso"];
+const tf=(t,a)=>({t,o:VF,a});
+quiz("col",[{t:"La nieve es…",o:["blanca","negra"],a:0},{t:"El árbol es…",o:["verde","rojo"],a:0},{t:"La motonieve es roja y…",o:["negra","verde"],a:0},{t:"El jeep es…",o:["amarillo","azul"],a:0},{t:"Abajo hay un poco de color…",o:["plateado","rosa"],a:0}]);
+quiz("gaps",[{t:"La motonieve no tiene ______, tiene orugas.",o:["neumáticos","motor"],a:0},{t:"El motor está en el ______ de la motonieve.",o:["frente","río"],a:0},{t:"El agua del río está muy ______.",o:["fría","caliente"],a:0},{t:"El escape está muy ______. ¡No tocar!",o:["caliente","frío"],a:0},{t:"Giro la ______ para encender.",o:["llave","nieve"],a:0}]);
+quiz("fun",[{t:"El freno sirve para…",o:["parar","acelerar"],a:0},{t:"El acelerador sirve para…",o:["ir más rápido","encender las luces"],a:0},{t:"La oruga ayuda a…",o:["no patinar en la nieve","nadar"],a:0},{t:"El tablero dice cuán rápido vas.",o:VF,a:0}]);
+/* hablamos */
+const RW=["la motonieve","la nieve","el motor","la oruga","el freno","el acelerador","la llave","el río","el pez","el jeep","el árbol","frío","caliente","rojo","blanco"];
+$("rnd").onclick=()=>{$("rnw").textContent=RW[Math.floor(Math.random()*RW.length)]};
+$("spk").innerHTML=[1,2,3,4].map(n=>`<label><input type="checkbox"> Teikums ${n} pateikts spāņu valodā</label><br>`).join("")+`<label><input type="checkbox"> Mini prezentācija ierakstīta 🎥</label>`;
+/* timers */
+const T={},M=[15,20,10,15];
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const k=b.dataset.t;clearInterval(T[k]);const f=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+ if(b.dataset.r){$("t"+k).textContent=f(M[k]*60);return}
+ let s=+b.dataset.m*60;T[k]=setInterval(()=>{s--;$("t"+k).textContent=f(s);if(s<=0){clearInterval(T[k]);$("t"+k).textContent="⏰"}},1000)});
+const h=(location.hash||"").match(/^#l([1-4])$/);show(h?+h[1]-1:0);
+</script>
+<script src="seguimiento.js"></script>
+</body>
+</html>

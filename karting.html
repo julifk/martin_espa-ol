@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spāņu valoda kartingam</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Barlow+Condensed:ital,wght@1,800&display=swap">
+<style>
+:root{--bg:#ecebe7;--sf:#fff;--ink:#16181c;--mu:#5a5f67;--ln:#cfcbc3;--rd:#e2231a;--yl:#ffd400;--ok:#14803c;--bd:#c62222;--okb:#d9f2e2;--bdb:#fbdcdc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15171b;--sf:#23262c;--ink:#f3f1ed;--mu:#a6abb3;--ln:#3b3f47;--ok:#4cd17f;--bd:#ff6b61;--okb:#12361f;--bdb:#43201e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#15171b;--sf:#23262c;--ink:#f3f1ed;--mu:#a6abb3;--ln:#3b3f47;--ok:#4cd17f;--bd:#ff6b61;--okb:#12361f;--bdb:#43201e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1.08rem/1.45 Barlow,system-ui,sans-serif}
+.w{max-width:680px;margin:0 auto;padding:12px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font:italic 800 1.9rem/1 "Barlow Condensed",Impact,sans-serif;margin:6px 0}
+h2{font:italic 800 1.6rem/1.1 "Barlow Condensed",Impact,sans-serif;margin:.6rem 0 .2rem}
+h3{margin:1rem 0 .4rem;font-size:1.05rem}
+.kerb{position:relative;height:16px;background:var(--ln);border-radius:8px;margin:10px 0 4px;overflow:hidden}
+.kerb i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--rd) 0 16px,#fff 16px 32px);transition:width .5s}
+.sn{display:flex;justify-content:space-between;color:var(--mu);font-size:.95rem;margin-bottom:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tab{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--sf);color:var(--ink);font:800 1.2rem "Barlow Condensed",sans-serif;cursor:pointer}
+.tab.on{background:var(--yl);color:#16181c}
+.b{font:700 1.05rem Barlow,sans-serif;padding:.7rem 1.1rem;min-height:48px;border:2px solid var(--ink);background:var(--yl);color:#16181c;border-radius:10px;cursor:pointer}
+.b.s{background:var(--sf);color:var(--ink)}
+.b:disabled{opacity:.4}
+button:focus-visible{outline:3px solid var(--rd);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.mu{color:var(--mu);margin:.2rem 0}
+.card{background:var(--sf);border:2px solid var(--ink);border-radius:14px;padding:16px;text-align:center;margin:10px 0;border-left:14px solid var(--rd)}
+.em{font-size:5.5rem;line-height:1.1}
+.es{font:italic 800 1.9rem/1.1 "Barlow Condensed",Impact,sans-serif}
+.big{font-size:1.5rem;font-weight:700;margin:.4rem 0}
+.card .es.big{font-size:2.2rem}
+.lv{color:var(--mu);min-height:1.5em}
+.steps{margin:.4rem 0;padding-left:1.3rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.oe{font-size:2.6rem;line-height:1.1}.opt{text-align:center}.kw{position:relative;padding-top:26px}.kw .kerb{margin-top:0}#kt{position:absolute;top:0;font-size:1.7rem;line-height:1;transition:left .5s}.fl{position:absolute;right:0;top:0;font-size:1.5rem;line-height:1}.cf{position:relative;height:0;pointer-events:none}.cf span{position:absolute;top:-10px;font-size:1.8rem;animation:fall 2.4s ease-in forwards}@keyframes fall{to{transform:translateY(280px) rotate(40deg);opacity:0}}@media(prefers-reduced-motion:reduce){.cf{display:none}#kt{transition:none}}
+.opt{text-align:left}
+.opt.good,.tile.good{background:var(--okb);border-color:var(--ok);color:var(--ink)}
+.opt.bad{background:var(--bdb);border-color:var(--bd);color:var(--ink)}
+.fb{font-weight:700;min-height:1.5em}
+.fb.no{color:var(--bd)}.fb.yes{color:var(--ok)}
+.ans{min-height:64px;background:var(--sf);border:2px dashed var(--ln);border-radius:12px;padding:8px;display:flex;gap:6px;flex-wrap:wrap}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tile{font:800 1.3rem "Barlow Condensed",sans-serif;font-style:italic;padding:.5rem .9rem;border:2px solid var(--ink);background:var(--sf);color:var(--ink);border-radius:10px;cursor:pointer;min-height:48px}
+.bar{height:12px;background:var(--ln);border-radius:6px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--rd);animation:t 5s linear forwards}
+@keyframes t{from{width:100%}to{width:0}}
+@media(prefers-reduced-motion:reduce){.bar i{animation-duration:.01s}.kerb i{transition:none}}
+.ln{display:grid;grid-template-columns:1fr;gap:2px;padding:10px 12px;margin:6px 0;border:2px solid var(--ln);border-radius:10px;background:var(--sf);cursor:pointer}
+.ln b{font-size:.9rem;color:var(--mu)}
+.ln.me{border-color:var(--ink);border-left:12px solid var(--yl)}
+.ln.hid .es{filter:blur(7px)}
+.ln.dn{opacity:.6}
+.ln .es{font-size:1.5rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:.4rem .8rem;border:2px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:20px;cursor:pointer;font:700 1rem Barlow,sans-serif}
+.chip.on{background:var(--yl);color:#16181c;border-color:var(--ink)}
+.back{display:inline-block;margin:4px 0;font-weight:700;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:20px;padding:.2rem .8rem;background:var(--sf)}.stp{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}.stp .chip{padding:.3rem .65rem;font-size:.9rem}.nv{position:sticky;bottom:0;display:flex;gap:8px;padding:8px 0 4px;background:var(--bg);border-top:2px solid var(--ln);margin-top:14px;z-index:5}.nv .b{flex:1}.score{font:italic 800 3rem "Barlow Condensed",sans-serif;margin:0}
+</style>
+</head>
+<body>
+<div class="w">
+<a class="back" href="index.html">← Sākums</a>
+<header>
+<h1>Spāņu valoda kartingam 🏎️</h1>
+<div class="row" style="margin:0"><button class="b s" id="sd" aria-label="Skaņa">🔊</button><b id="pt" style="font-size:1.3rem">0 ⭐</b></div>
+</header>
+<div class="tabs" id="tabs"></div>
+<div class="kw"><span id="kt">🏎️</span><span class="fl">🏁</span><div class="kerb"><i id="pg"></i></div></div>
+<div class="sn"><span id="lt"></span><span id="sn"></span></div>
+<div class="stp" id="stp"></div>
+<main id="app"></main>
+<div class="nv"><button class="b s" id="bk">◀ Atpakaļ</button><button class="b" id="fw">Tālāk ▶</button></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),app=$("#app");
+let snd=true,li=0,st=0,pts=0;
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const R=a=>a.map(x=>{const p=x.split("|");return{es:p[0],lv:p[1],em:p[2]||"🏁",mv:p[3]||""}});
+function say(t){if(!snd)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[¡¿]/g,""));u.lang="es-ES";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const add=n=>{pts+=n;$("#pt").textContent=pts+" ⭐"};
+const MV=["3 lēcieni!","10 sekundes skrien uz vietas","Apgriezies apkārt","Plaukšķis pār galvu","Uzsit sev uz ceļiem 5 reizes","Rokas uz augšu un sauc: Vamos!"];
+const PR=["Super!","Čempions!","Precīzi!","Ātri kā raķete!","Tā tik turpināt!"];
+const L1=R(["¡Frena!|Bremzē!|🛑|Piespied kāju pie grīdas","¡Frena suave!|Bremzē maigi!|🐢|Lēni nolaid rokas","¡Acelera!|Paātrini!|🚀|Ātri grozi stūri gaisā","¡Gas a fondo!|Pilnu gāzi!|⚡|Ātri tupsti ar kājām","¡Suelta el gas!|Atlaid gāzi!|🖐️|Rokas uz augšu","¡Más rápido!|Ātrāk!|💨|Skrien uz vietas","¡Más despacio!|Lēnāk!|🐌|Kusties kā gliemezis","¡Mira hacia adelante!|Skaties uz priekšu!|👀|Pagriez galvu uz priekšu","¡Por dentro!|Pa iekšmalu!|↪️|Nolīgojies uz iekšu","¡Por fuera!|Pa ārmalu!|↩️|Nolīgojies uz āru","¡Entra en boxes!|Brauc boksos!|🔧|Ieskrien boksos","¡Otra vuelta!|Vēl vienu apli!|🔄|Apgriezies uz vietas","¡Ten cuidado!|Esi uzmanīgs!|⚠️|Pacel roku kā STOP"]);
+const L2=R(["El kart va bien.|Karts brauc labi.|✅|Īkšķis uz augšu","Patina un poco de atrás.|Aizmugure nedaudz slīd.|🌀|Pagriez gurnus","No tiene mucho agarre.|Nav lielas saķeres.|🧊|Slīdi uz vietas","Frena bien.|Bremzē labi.|🛑","El freno es muy sensible.|Bremze ir ļoti jutīga.|🪶|Pieskaries gaisam ar pirkstu","El volante está duro.|Stūre ir smaga.|💪|Rādi muskuļus","Los pedales están muy lejos.|Pedāļi ir pārāk tālu.|📏|Izstiep kājas tālu","Estoy cómodo.|Man ir ērti.|😌|Atslābini plecus","No estoy cómodo.|Man nav ērti.|😣|Sagrimsti ar seju","Me duele la mano.|Man sāp roka.|🤕|Notrīcini roku","Estoy cansado.|Esmu noguris.|😴|Nopūties un nokar rokas","Quiero descansar.|Gribu atpūsties.|🛋️|Apsēdies"]);
+const L3=R(["¿Qué tal mi vuelta?|Kāds bija mans aplis?|⏱️","¿Qué puedo mejorar?|Ko varu uzlabot?|📈","¿Dónde tengo que frenar?|Kur man jābremzē?|📍","¿Puedo ir más rápido?|Vai varu braukt ātrāk?|💨","¿Podemos mover el asiento?|Vai varam pārbīdīt sēdekli?|💺","¿Podemos moverlo hacia adelante?|Vai varam to pabīdīt uz priekšu?|⬆️","¿Puedo salir a pista?|Vai drīkstu izbraukt trasē?|🟢","¿Cuántas vueltas quedan?|Cik apļu vēl palikuši?|🔄","¿Cuánto tiempo queda?|Cik laika vēl atlicis?|⏳","¿Hay arena en la pista?|Vai uz trases ir smiltis?|🏖️","¡Necesito ayuda!|Man vajag palīdzību!|🆘","¡Para, por favor!|Apstājies, lūdzu!|✋","Hay un problema con el kart.|Kartam ir problēma.|🔧","El motor no arranca.|Motors neiedarbojas.|🔇","No puedo frenar bien.|Es nevaru labi nobremzēt.|⚠️","Me encuentro mal.|Es slikti jūtos.|🤢","Necesito hablar con mi padre.|Man jāparunā ar tēti.|🗣️","¿Dónde está mi padre?|Kur ir mans tētis?|🔎","¿Puedo beber agua?|Vai drīkstu padzerties ūdeni?|💧"]);
+const L4=R(["la pista|trase|🛣️","el kart|karts|🏎️","el karting|kartings (sports)|🏁","la curva|līkums|↪️","la recta|taisne|➡️","el vértice|līkuma virsotne (apex)|📍","el piano|apmale līkumā (kerb)|🔴","la trazada|braukšanas trajektorija|〰️","los boxes|boksi|🔧","la vuelta|aplis|🔄","el tiempo por vuelta|apļa laiks|⏱️","la carrera|sacensības|🏆","el entrenamiento|treniņš|💪","los neumáticos|riepas|⚫","la arena|smiltis|🏖️","el agarre|saķere|🧲","el volante|stūre|🎡","el freno|bremze|🛑","el acelerador|gāzes pedālis|⚡","los pedales|pedāļi|🦶","el asiento|sēdeklis|💺","el motor|motors|⚙️","la cadena|ķēde|⛓️","la dirección|stūres iekārta|🧭","la rueda|ritenis|🛞","el casco|ķivere|⛑️","los guantes|cimdi|🧤","el mono|kombinezons|🥋"]);
+const L5=R(["Hola, buenos días.|Sveiki, labrīt.|👋","Me llamo Mārtiņš.|Mani sauc Mārtiņš.|🙋","Tengo once años.|Man ir vienpadsmit gadi.|🎂","Soy de Letonia.|Esmu no Latvijas.|🇱🇻","Llevo dos años haciendo karting.|Ar kartingu nodarbojos divus gadus.|🏎️","No entiendo.|Es nesaprotu.|🤷","¿Puedes repetir, por favor?|Vai vari atkārtot, lūdzu?|🔁","Más despacio, por favor.|Lēnāk, lūdzu.|🐌","¿Cómo se dice esto en español?|Kā to saka spāniski?|❓","Gracias.|Paldies.|🙏","De nada.|Nav par ko.|😊","Hasta luego.|Uz redzēšanos.|👋","Hay arena en la pista.|Uz trases ir smiltis.|🏖️|Stāvi tagad","Puede haber arena.|Var būt smiltis.|🤔|Pasaki to ar jautājuma sejiņu","Ayer había mucha gente.|Vakar bija daudz cilvēku.|👥|Lēc atpakaļ uz AYER","Ayer hubo una carrera.|Vakar notika sacensības.|🏁|Lēc atpakaļ uz AYER","Mañana habrá entrenamiento.|Rīt būs treniņš.|📅|Lēc uz priekšu uz MAÑANA","No hay problema.|Nav problēmu.|👍|Īkšķis uz augšu"]);
+const ALL=[...L1,...L2,...L3,...L4,...L5];
+const mix=sh([...L1.slice(0,2),...L2.slice(0,2),...L3.slice(0,2),...L4.slice(0,2),...L5.slice(0,2)]);
+const LES0=[
+{t:"Entrenador",s:"Trenera norādījumi",it:L1,warm:()=>[1,2,8,3,17,21,25,0].map(i=>L4[i]),sc:"Tu esi treneris",
+dl:[["M","¡Acelera!","Paātrini!"],["T","Vale.","Labi."],["M","¡Más rápido!","Ātrāk!"],["T","Vale.","Labi."],["M","¡Por dentro!","Pa iekšmalu!"],["T","¡Voy por dentro!","Braucu pa iekšmalu!"],["M","¡Suelta el gas!","Atlaid gāzi!"],["M","¡Frena suave!","Bremzē maigi!"],["M","¡Entra en boxes!","Brauc boksos!"],["T","Gracias, entrenador.","Paldies, trener."]]},
+{t:"El kart",s:"Kā pastāstīt par kartu",it:L2,warm:()=>L1,sc:"Karts nav ideāls",
+dl:[["T","¿Cómo va el kart?","Kā brauc karts?"],["M","El kart va bien, pero patina un poco de atrás.","Karts brauc labi, bet aizmugure nedaudz slīd."],["T","¿Y el volante?","Un stūre?"],["M","El volante está duro. No estoy cómodo.","Stūre ir smaga. Man nav ērti."],["T","¿Y los pedales?","Un pedāļi?"],["M","Los pedales están muy lejos.","Pedāļi ir pārāk tālu."],["T","¿Cómo estás tú?","Kā tev iet?"],["M","Estoy cansado. Me duele la mano. Quiero descansar.","Esmu noguris. Man sāp roka. Gribu atpūsties."]]},
+{t:"Preguntas",s:"Jautājumi un drošība",it:L3,warm:()=>L2,sc:"Jautājumi un problēma",
+dl:[["M","¿Qué tal mi vuelta?","Kāds bija mans aplis?"],["T","Muy bien. Frena más tarde.","Ļoti labi. Bremzē vēlāk."],["M","¿Dónde tengo que frenar?","Kur man jābremzē?"],["T","Antes de la curva.","Pirms līkuma."],["M","¿Puedo ir más rápido?","Vai varu braukt ātrāk?"],["T","Sí, sal a pista.","Jā, brauc trasē."],["M","¡Para, por favor! Hay un problema con el kart.","Apstājies, lūdzu! Kartam ir problēma."],["T","¿Qué pasa?","Kas notiek?"],["M","No puedo frenar bien. ¡Necesito ayuda!","Es nevaru labi nobremzēt. Man vajag palīdzību!"]]},
+{t:"La pista",s:"Trase un karta daļas",it:L4,warm:()=>L3,sc:"Kas tas ir?",
+dl:[["T","¿Qué es esto?","Kas tas ir?"],["M","Es el casco.","Tā ir ķivere."],["T","¿Y esto?","Un šis?"],["M","Son los guantes.","Tie ir cimdi."],["T","¿Y esto?","Un šis?"],["M","Es el volante.","Tā ir stūre."],["T","¿Y esto?","Un šis?"],["M","Es la curva.","Tas ir līkums."],["T","¿Y esto?","Un šis?"],["M","Son los neumáticos.","Tās ir riepas."]]},
+{t:"Hola",s:"Ikdienas saziņa un hay / había / hubo / habrá",it:L5,warm:()=>L4,sc:"Iepazīšanās trasē",
+dl:[["T","Hola, buenos días.","Sveiki, labrīt."],["M","Hola, buenos días. Me llamo Mārtiņš.","Sveiki, labrīt. Mani sauc Mārtiņš."],["T","¿Cuántos años tienes?","Cik tev gadu?"],["M","Tengo once años.","Man ir vienpadsmit gadi."],["T","¿De dónde eres?","No kurienes tu esi?"],["M","Soy de Letonia. Llevo dos años haciendo karting.","Esmu no Latvijas. Ar kartingu nodarbojos divus gadus."],["T","Ayer hubo una carrera. ¿Y mañana?","Vakar notika sacensības. Un rīt?"],["M","Mañana habrá entrenamiento.","Rīt būs treniņš."],["M","No entiendo. ¿Puedes repetir, por favor?","Es nesaprotu. Vai vari atkārtot, lūdzu?"],["T","Claro. Hasta luego.","Protams. Uz redzēšanos."]]},
+{t:"Gran Premio",s:"Visa kursa atkārtojums",it:mix,pool:ALL,warm:()=>ALL,sc:"Pilns treniņš",
+dl:[["T","Hola, buenos días.","Sveiki, labrīt."],["M","Hola. ¿Puedo salir a pista?","Sveiki. Vai drīkstu izbraukt trasē?"],["T","Sí. ¡Ten cuidado!","Jā. Esi uzmanīgs!"],["M","¿Hay arena en la pista?","Vai uz trases ir smiltis?"],["T","Puede haber arena. ¡Frena suave!","Var būt smiltis. Bremzē maigi!"],["M","El kart patina un poco de atrás.","Aizmugure nedaudz slīd."],["T","¡Entra en boxes!","Brauc boksos!"],["M","¿Podemos mover el asiento hacia adelante?","Vai varam pārbīdīt sēdekli uz priekšu?"],["T","Vale. ¿Otra vuelta?","Labi. Vēl vienu apli?"],["M","¡Sí! Gracias.","Jā! Paldies."]]}
+];
+const D=i=>LES0[i].dl,P=(a,ix)=>ix.map(i=>a[i]),sl=(a,b,c)=>a.slice(b,c);
+const W1=[1,2,8,3,17,21,25,0].map(i=>L4[i]);
+const dd=(a)=>a;
+const S=[
+{s:"Trenera norādījumi A",it:sl(L1,0,7),dl:[["M","¡Frena!","Bremzē!"],["T","Vale.","Labi."],["M","¡Frena suave!","Bremzē maigi!"],["T","¿Y ahora?","Un tagad?"],["M","¡Acelera! ¡Gas a fondo!","Paātrini! Pilnu gāzi!"],["T","¡Voy!","Braucu!"],["M","¡Suelta el gas! ¡Más despacio!","Atlaid gāzi! Lēnāk!"],["T","Gracias, entrenador.","Paldies, trener."]]},
+{s:"Trenera norādījumi B",it:sl(L1,7,13),dl:[["M","¡Mira hacia adelante! ¡Ten cuidado!","Skaties uz priekšu! Esi uzmanīgs!"],["T","Vale. ¿Por dentro o por fuera?","Labi. Pa iekšmalu vai pa ārmalu?"],["M","¡Por fuera!","Pa ārmalu!"],["T","¿Así?","Tā?"],["M","¡Sí! ¡Por dentro ahora!","Jā! Tagad pa iekšmalu!"],["T","¿Y ahora?","Un tagad?"],["M","¡Entra en boxes! ¡Otra vuelta!","Brauc boksos! Vēl vienu apli!"]]},
+{s:"Drošība un palīdzība",it:sl(L3,10,19),dl:[["M","¡Para, por favor! Hay un problema con el kart.","Apstājies, lūdzu! Kartam ir problēma."],["T","¿Qué pasa?","Kas notiek?"],["M","El motor no arranca. No puedo frenar bien.","Motors neiedarbojas. Es nevaru labi nobremzēt."],["T","Tranquilo. ¡Entra en boxes!","Mierīgi. Brauc boksos!"],["M","Me encuentro mal. ¿Puedo beber agua?","Es slikti jūtos. Vai drīkstu padzerties ūdeni?"],["T","Claro. ¿Necesitas ayuda?","Protams. Vai tev vajag palīdzību?"],["M","¡Sí, necesito ayuda! Necesito hablar con mi padre.","Jā, man vajag palīdzību! Man jāparunā ar tēti."],["T","Vale, un momento.","Labi, mirklīti."],["M","¿Dónde está mi padre?","Kur ir mans tētis?"],["T","Ya viene.","Viņš jau nāk."]]},
+{s:"Kā pastāstīt par kartu",it:sl(L2,0,7),dl:P(D(1),[0,1,2,3,4,5])},
+{s:"Kā es jūtos + jautājumi trenerim",it:[...sl(L2,7,12),...sl(L3,0,3)],dl:[["T","¿Cómo estás tú?","Kā tev iet?"],["M","No estoy cómodo. Me duele la mano.","Man nav ērti. Man sāp roka."],["T","¿Y ahora?","Un tagad?"],["M","Estoy cansado. Quiero descansar.","Esmu noguris. Gribu atpūsties."],["T","Vale. Después, otra vuelta.","Labi. Pēc tam vēl aplis."],["M","¿Qué tal mi vuelta?","Kāds bija mans aplis?"],["T","Muy bien.","Ļoti labi."],["M","¿Qué puedo mejorar? ¿Dónde tengo que frenar?","Ko varu uzlabot? Kur man jābremzē?"],["T","Frena más tarde, antes de la curva.","Bremzē vēlāk, pirms līkuma."]]},
+{s:"Vairāk jautājumu trenerim",it:sl(L3,3,10),dl:[["M","¿Podemos mover el asiento? ¿Podemos moverlo hacia adelante?","Vai varam pārbīdīt sēdekli? Vai varam to pabīdīt uz priekšu?"],["T","Vale. Ya está.","Labi. Gatavs."],["M","¿Puedo salir a pista? ¿Hay arena en la pista?","Vai drīkstu izbraukt trasē? Vai uz trases ir smiltis?"],["T","Un poco. ¡Ten cuidado!","Mazliet. Esi uzmanīgs!"],["M","¿Cuántas vueltas quedan? ¿Cuánto tiempo queda?","Cik apļu vēl palikuši? Cik laika vēl atlicis?"],["T","Cinco vueltas. Diez minutos.","Pieci apļi. Desmit minūtes."],["M","¿Puedo ir más rápido?","Vai varu braukt ātrāk?"],["T","Sí, ¡gas a fondo!","Jā, pilnu gāzi!"]]},
+{s:"Trase",it:sl(L4,0,14),dl:[["T","¿Qué es esto?","Kas tas ir?"],["M","Es la pista.","Tā ir trase."],["T","¿Y esto?","Un šis?"],["M","Es la curva.","Tas ir līkums."],["T","¿Y esto?","Un šis?"],["M","Es la recta.","Tā ir taisne."],["T","¿Y esto?","Un šis?"],["M","Son los boxes.","Tie ir boksi."]]},
+{s:"Karta daļas un ekipējums",it:sl(L4,14,28),dl:D(3).slice(0,8)},
+{s:"Ikdienas saziņa",it:sl(L5,0,12),dl:P(D(4),[0,1,2,3,4,5,8,9])},
+{s:"hay / había / hubo / habrá",it:sl(L5,12,18),dl:[["T","Ayer hubo una carrera.","Vakar notika sacensības."],["M","Ayer había mucha gente.","Vakar bija daudz cilvēku."],["T","¿Y hoy?","Un šodien?"],["M","Hay arena en la pista. Puede haber arena.","Uz trases ir smiltis. Var būt smiltis."],["T","¿Y mañana?","Un rīt?"],["M","Mañana habrá entrenamiento.","Rīt būs treniņš."],["T","¿Hay problema?","Vai ir problēmas?"],["M","No hay problema.","Nav problēmu."]]},
+{s:"Mini Grand Prix",it:sh([...L1.slice(0,3),...L2.slice(0,3),...L3.slice(10,13)]),pool:[...L1,...L2,...L3],dl:D(5).slice(0,6)},
+{s:"Gran Premio finālā",it:mix,pool:ALL,dl:D(5)}
+];
+const CO=["#e2231a","#e8590c","#c99a00","#2f9e44","#0c8599","#1971c2","#5f3dc4","#ae3ec9","#d6336c","#2b8a3e","#e03131","#f08c00"];
+const LES=S.map((x,k)=>({...x,c:CO[k],g:k%2==0,sc:"Dialogs",warm:k==0?()=>W1:k==10?()=>[...L1,...L2]:k==11?()=>ALL:()=>S[k-1].it}));
+const CF=["🎉","🏁","⭐","🏆","🏎️","🎊","🏁","⭐"].map((e,k)=>`<span style="left:${k*12+2}%;animation-delay:${k*.25}s">${e}</span>`).join("");
+const ST=["Pit stop","Mācies","Bildes","Salikt frāzi","Karstais krēsls","Dialogs","Pjedestāls"];let tok=0;
+function go(){const l=LES[li],p=st/(ST.length-1)*100;document.documentElement.style.setProperty("--rd",l.c);$("#pg").style.width=p+"%";$("#kt").style.left=(p*.93)+"%";$("#pt").textContent=pts+" ⭐";$("#sn").textContent=ST[st]+" · "+(st+1)+"/"+ST.length;$("#lt").textContent="Slots "+(li+1)+" (15 min): "+l.s;document.querySelectorAll(".tab").forEach((b,k)=>b.classList.toggle("on",k==li));tok++;[warm,learn,listen,build,hot,dlg,pod][st](l);document.querySelectorAll("#stp .chip").forEach((b,k)=>b.classList.toggle("on",k==st));$("#bk").disabled=st==0;$("#fw").disabled=st==ST.length-1;scrollTo(0,0)}
+const nx=()=>{st++;go()};
+LES.forEach((l,k)=>{const b=document.createElement("button");b.className="tab";b.textContent=k+1;b.title=l.s;b.onclick=()=>{li=k;st=0;pts=0;go()};$("#tabs").append(b)});
+ST.forEach((n,k)=>{const b=document.createElement("button");b.className="chip";b.textContent=n;b.onclick=()=>{st=k;go()};$("#stp").append(b)});
+$("#bk").onclick=()=>{if(st>0){st--;go()}};$("#fw").onclick=()=>{if(st<ST.length-1){st++;go()}};
+$("#sd").onclick=()=>{snd=!snd;$("#sd").textContent=snd?"🔊":"🔇"};
+function quiz(pool,n,head,hint,done){
+const my=tok,qs=sh(pool).slice(0,n);let i=0,ok=0,sk=0;
+const show=()=>{
+if(i>=qs.length){app.innerHTML=`<h2>${ok} no ${qs.length} 🎉</h2><p>${ok==qs.length?"Perfekti! Pilns punktu skaits!":"Labi! Tas, kas nesanāca, būs vēlreiz."}</p><button class="b" id="n">Tālāk 🏁</button>`;$("#n").onclick=done;return}
+const q=qs[i],o=sh([q,...sh(ALL.filter(x=>x.lv!==q.lv)).slice(0,2)]);
+app.innerHTML=`<h2>${head}</h2><p class="mu">${hint} (${i+1}/${qs.length})</p><div class="row"><button class="b" id="pl">🔊 Klausies</button><button class="b s" id="ey">👁 Teksts</button></div><p class="es" id="tx" ${snd?"hidden":""}>${q.es}</p><div class="opts">${o.map((x,k)=>`<button class="b s opt" data-k="${k}"><span class="oe">${x.em}</span><br>${x.lv}</button>`).join("")}</div><p class="fb" id="fb"></p>`;
+say(q.es);$("#pl").onclick=()=>say(q.es);$("#ey").onclick=()=>{$("#tx").hidden=false};
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+const x=o[+b.dataset.k];document.querySelectorAll(".opt").forEach(c=>c.disabled=true);$("#tx").hidden=false;
+if(x===q){b.classList.add("good");ok++;sk++;add(10+(sk>2?5:0));$("#fb").className="fb yes";$("#fb").textContent=PR[i%PR.length]+(sk>2?" Sērija "+sk+"! +5":"");i++;setTimeout(()=>{if(my==tok)show()},1100)}
+else{b.classList.add("bad");sk=0;document.querySelectorAll(".opt").forEach((c,k)=>{if(o[k]===q)c.classList.add("good")});$("#fb").className="fb no";$("#fb").innerHTML=`Nē, „${q.es}” nozīmē: ${q.lv}. Pasaki skaļi!`;say(q.es);i++;const r=document.createElement("button");r.className="b";r.textContent="Tālāk";r.onclick=show;$("#fb").after(r)}
+})};
+show()}
+function game(l){l.g?hot(l):build(l)}
+function warm(l){quiz(l.warm(),4,"Pit stop 🔧","Klausies un izvēlies tulkojumu",nx)}
+function listen(l){quiz(l.pool||l.it,5,"Klausies un trāpi 🎧","Kas tas nozīmē latviski?",nx)}
+function learn(l){let i=0;const it=l.it;
+const show=()=>{const c=it[i];
+app.innerHTML=`<p class="mu">Kartīte ${i+1} / ${it.length}</p><div class="card"><div class="em">${c.em}</div><p class="es big">${c.es}</p><p class="lv" id="lv">···</p></div><ol class="steps"><li>Klausies</li><li>Atkārto skaļi divas reizes</li><li>Kustība: <b>${c.mv||MV[i%MV.length]}</b></li></ol><div class="row"><button class="b s" id="pl">🔊 Klausies</button><button class="b s" id="tr">Parādīt tulkojumu</button></div><div class="row"><button class="b s" id="pv" ${i?"":"disabled"}>◀</button><button class="b" id="nx">${i<it.length-1?"Nākamā ▶":"Uz spēlēm 🏁"}</button></div>`;
+say(c.es);$("#pl").onclick=()=>say(c.es);$("#tr").onclick=()=>{$("#lv").textContent=c.lv};$("#pv").onclick=()=>{i--;show()};$("#nx").onclick=()=>{add(3);if(i<it.length-1){i++;show()}else nx()}};
+show()}
+function build(l){const p=l.pool||l.it;let qs=sh(p.filter(x=>x.es.split(" ").length>2)).slice(0,3);if(qs.length<3)qs=[...qs,...sh(p.filter(x=>x.es.split(" ").length>1&&!qs.includes(x)))].slice(0,3);let i=0;const my=tok;
+const show=()=>{
+if(i>=qs.length){nx();return}
+const q=qs[i];let ans=[],tl=sh(q.es.split(" ").map((w,k)=>({w,k,u:false})));
+const draw=()=>{app.innerHTML=`<h2>Salikt frāzi 🧩</h2><p class="mu">Saliec spāniski: ${q.em} <b>${q.lv}</b> (${i+1}/${qs.length})</p><div class="ans" id="an">${ans.map((t,k)=>`<button class="tile" data-a="${k}">${t.w}</button>`).join("")}</div><div class="tiles">${tl.map((t,k)=>t.u?"":`<button class="tile" data-t="${k}">${t.w}</button>`).join("")}</div><p class="fb" id="fb"></p>`;
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const t=tl[+b.dataset.t];t.u=true;ans.push(t);chk()});
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const t=ans.splice(+b.dataset.a,1)[0];t.u=false;draw()})};
+const chk=()=>{draw();if(ans.length<tl.length)return;const s=ans.map(t=>t.w).join(" ");
+if(s===q.es){document.querySelectorAll("#an .tile").forEach(t=>t.classList.add("good"));$("#fb").className="fb yes";$("#fb").textContent=PR[i%PR.length]+" Pasaki to skaļi!";add(15);say(q.es);i++;setTimeout(()=>{if(my==tok)show()},2200)}
+else{$("#fb").className="fb no";$("#fb").innerHTML=`Gandrīz! Pareizi: <b>${q.es}</b>. Pasaki skaļi!`;say(q.es);i++;const r=document.createElement("button");r.className="b";r.textContent="Tālāk";r.onclick=show;$("#fb").after(r)}};
+draw()};
+show()}
+function hot(l){const qs=sh(l.pool||l.it).slice(0,4);let i=0;
+const show=()=>{
+if(i>=qs.length){nx();return}
+const q=qs[i];let done=false,t;
+app.innerHTML=`<h2>Karstais krēsls 🔥</h2><p class="mu">Pasaki spāniski skaļi, pirms laiks beidzies! (${i+1}/${qs.length})</p><div class="card"><div class="em">${q.em}</div><p class="big">${q.lv}</p><div class="bar"><i></i></div></div><div id="as"><button class="b" id="rv">Parādīt atbildi</button></div>`;
+const rev=()=>{if(done||!$("#as"))return;done=true;clearTimeout(t);$("#as").innerHTML=`<p class="es big">${q.es}</p><div class="row"><button class="b" id="y">✅ Pateicu pareizi</button><button class="b s" id="no">😅 Vēl ne</button></div>`;say(q.es);
+$("#y").onclick=()=>{add(20);i++;show()};
+$("#no").onclick=()=>{$("#as").innerHTML=`<p><b>Karts pārkarsa! 🔥</b> Izdari: <b>${MV[(i*2+1)%MV.length]}</b> un atkārto 2 reizes: <b>${q.es}</b></p><button class="b" id="d">Izdarīju</button>`;$("#d").onclick=()=>{i++;show()}}};
+$("#rv").onclick=rev;const my=tok;t=setTimeout(()=>{if(my==tok)rev()},5000)};
+show()}
+function dlg(l){let me="M",hide=false;
+const draw=()=>{app.innerHTML=`<h2>Dialogs: ${l.sc} 🎬</h2><p class="mu">Pieskaries rindai, lai to dzirdētu. Tavas rindas ir ar dzeltenu joslu. Pasaki tās skaļi!</p><div class="row"><button class="b s" id="sw">🔁 Mainīt lomas</button><button class="b s" id="hd">${hide?"👁 Rādīt manas rindas":"🙈 Slēpt manas rindas"}</button></div><div>${l.dl.map((r,k)=>`<div class="ln${r[0]==me?" me":""}${r[0]==me&&hide?" hid":""}" data-k="${k}"><b>${r[0]=="M"?"Mārtiņš":"Skolotāja"}</b><span class="es">${r[1]}</span><span class="lv">${r[2]}</span></div>`).join("")}</div><div class="row"><button class="b" id="n">Tālāk 🏆</button></div>`;
+$("#sw").onclick=()=>{me=me=="M"?"T":"M";draw()};$("#hd").onclick=()=>{hide=!hide;draw()};$("#n").onclick=nx;
+document.querySelectorAll(".ln").forEach(d=>d.onclick=()=>{say(l.dl[+d.dataset.k][1]);d.classList.remove("hid");if(d.classList.contains("me")&&!d.dataset.p){d.dataset.p=1;d.classList.add("dn");add(5)}})};
+draw()}
+function pod(l){let pk=[];const it=l.it;
+const medal=pts>=150?"🥇 Zelta kauss!":pts>=90?"🥈 Sudraba kauss!":"🥉 Bronzas kauss!";
+app.innerHTML=`<div class="cf" aria-hidden="true">${CF}</div><h2>Pjedestāls 🏆</h2><p class="score">${pts} ⭐</p><p><b>${medal}</b> Tu pārvarēji visus posmus!</p><h3>Izvēlies 3 frāzes, ko pateiksi nākamajā treniņā</h3><div class="chips">${it.map((x,k)=>`<button class="chip" data-k="${k}">${x.es}</button>`).join("")}</div><div id="pk"></div><div class="row"><button class="b s" id="re">🔁 Spēlēt vēlreiz</button></div>`;
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const x=it[+c.dataset.k];const j=pk.indexOf(x);if(j>=0){pk.splice(j,1);c.classList.remove("on")}else if(pk.length<3){pk.push(x);c.classList.add("on");say(x.es)}
+$("#pk").innerHTML=pk.length?`<h3>Mans treniņa uzdevums:</h3><ol>${pk.map(p=>`<li><b>${p.es}</b> (${p.lv})</li>`).join("")}</ol>${pk.length==3?"<p><b>Pēc treniņa pastāsti skolotājai, kuras frāzes izdevās!</b></p>":""}`:""});
+$("#re").onclick=()=>{st=0;pts=0;go()}}
+const hs=()=>{const x=/^#s(\d+)$/.exec(location.hash);if(x&&+x[1]>=1&&+x[1]<=LES.length){li=+x[1]-1;st=0;pts=0;return 1}};hs();addEventListener("hashchange",()=>{if(hs())go()});
+go();
+</script>
+</body>
+</html>

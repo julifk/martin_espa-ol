@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Llegamos a Alicante! – Martins</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☀️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0f6fa8;--sky:#d6eefb;--sun:#ffc93c;--rose:#f26fa0;--wall:#fffaf0;--ink:#16324a;--line:#bfd9e8;--card:#fff;--ok:#1d8a5a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sky:#10283b;--wall:#0c1b29;--ink:#e8f3fb;--line:#2b4a63;--card:#142e44;--sea:#5bb8ee}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 1.05rem/1.55 Nunito,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0}
+.hero{background:var(--sky);padding:2rem 1rem 2.5rem;border-bottom:6px solid var(--sun)}
+.wrap{max-width:60rem;margin:0 auto}
+.hero h1{font-size:clamp(2.2rem,7vw,4rem);color:var(--sea)}
+.hero p{max-width:40rem;margin:.6rem 0 1.2rem}
+.hero small{display:block;opacity:.8}
+video{width:100%;max-height:70vh;border-radius:18px;background:#000;border:4px solid var(--card);box-shadow:0 8px 0 var(--sea)}
+nav{position:sticky;top:0;z-index:5;background:var(--wall);border-bottom:2px solid var(--line);padding:.5rem 1rem;padding-top:calc(.5rem + env(safe-area-inset-top))}
+nav .wrap{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:800;padding:.35rem .9rem;border-radius:99px;background:var(--sky)}
+nav a:hover,nav a:focus-visible{background:var(--sun);color:#16324a}
+nav .sp{flex:1}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:12px;padding:.5rem 1rem;background:var(--sea);color:#fff}
+button.alt{background:var(--sun);color:#16324a}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+section{padding:2.5rem 1rem 1rem}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem);color:var(--sea)}
+.lead{margin:.3rem 0 1.4rem;opacity:.85}
+.q{background:var(--card);border:2px solid var(--line);border-left:10px solid var(--sea);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1.1rem}
+.q:nth-child(even){border-left-color:var(--rose)}
+.q h3{font-size:1.35rem}
+.q h3 span{font-family:Nunito;font-weight:600;font-size:1rem;opacity:.7}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}
+.chip{background:var(--sky);color:var(--ink);border:2px solid var(--line);padding:.25rem .7rem;border-radius:99px;font-weight:600}
+.chip b{font-weight:800}
+.chip i{font-style:normal;opacity:.7;font-size:.9em}
+.chip:hover{border-color:var(--sun);background:var(--sun);color:#16324a}
+.start{font-weight:800;color:var(--rose);margin:.3rem 0 .5rem}
+textarea,input[type=text]{width:100%;font:inherit;padding:.6rem .8rem;border:2px solid var(--line);border-radius:12px;background:var(--wall);color:var(--ink)}
+textarea{min-height:4.5rem;resize:vertical}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
+.w{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:.9rem 1rem}
+.w h3{font-size:1.25rem}
+.w p{margin:0 0 .5rem;opacity:.75}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.tabs button{background:var(--sky);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--sea);color:#fff}
+.panel[hidden]{display:none}
+canvas{width:100%;aspect-ratio:3/2;background:#fff;border:3px solid var(--line);border-radius:16px;touch-action:none;cursor:crosshair;display:block}
+.tools{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
+.sw{width:2.2rem;height:2.2rem;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line);padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+footer{padding:2rem 1rem 3rem;text-align:center;opacity:.7}
+#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ok);color:#fff;padding:.5rem 1.1rem;border-radius:99px;font-weight:800;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+@media print{nav,video,.tools,.tabs,button{display:none!important}.panel[hidden]{display:block}.hero{background:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <h1>¡Llegamos a Alicante!</h1>
+  <p>Mira el vídeo y responde con las palabras de ayuda.<small>Noskaties video un atbildi spāņu valodā. Izmanto vārdu krājumu un teikumu sākumus.</small></p>
+  <video controls playsinline preload="metadata" aria-label="Martins arrives in Alicante">
+    <source src="slowed_75.mp4" type="video/mp4">
+    Tavs pārlūks neatbalsta video.
+  </video>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="../">← Inicio</a>
+  <a href="#p1">1. Mira y responde</a><a href="#p2">2. Rotula</a><a href="#p3">3. Dibuja</a>
+  <span class="sp"></span>
+  <button class="alt" id="print">Imprimir</button>
+</div></nav>
+
+<main>
+<section id="p1"><div class="wrap">
+  <h2>1. Mira y responde <small style="font-size:.55em;opacity:.7">Skaties un atbildi</small></h2>
+  <p class="lead">Toca una palabra para escucharla. <small>(Pieskaries vārdam, lai to dzirdētu.)</small></p>
+  <div id="qs"></div>
+</div></section>
+
+<section id="p2"><div class="wrap">
+  <h2>2. Rotula lo que ves <small style="font-size:.55em;opacity:.7">Nosauc, ko redzi</small></h2>
+  <p class="lead">Pausa el vídeo. Escribe una frase para cada cosa: <b>Es ___.</b> / <b>Son ___.</b></p>
+  <div class="words" id="ws"></div>
+</div></section>
+
+<section id="p3"><div class="wrap">
+  <h2>3. Dibuja <small style="font-size:.55em;opacity:.7">Zimē</small></h2>
+  <p class="lead">Elige un dibujo o haz los cuatro. Escribe las palabras debajo. <small>(Izvēlies vienu zimējumu vai zimē visus. Pievieno vārdus zem zimējuma.)</small></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panels"></div>
+</div></section>
+</main>
+
+<footer>¡Buen trabajo, Martins!</footer>
+<div id="toast" role="status">Guardado</div>
+
+<script>
+const Q=[
+["¿Quién está en el vídeo?","Kas ir video?",["el niño|zēns","la mamá|mamma","el papá|tētis","la familia|ģimene"],"Hay un ___, una ___ y un ___."],
+["¿Dónde están?","Kur viņi ir?",["delante de|priekšā","la casa|māja","en España|Spānijā","en Alicante|Alikantē"],"Están delante de ___ en ___."],
+["¿Por qué están ahí?","Kāpēc viņi tur ir?",["llegar|ierasties","las maletas|koferi","vivir|dzīvot","nueva|jauna"],"Llegan con ___. Es su casa ___."],
+["¿Están contentos o tristes?","Vai viņi ir priecīgi vai skumji?",["contento|priecīgs","triste|skumjš","nervioso|nervozs","sonríe|smaida"],"Los padres están ___. El niño está ___."],
+["¿Qué tiempo hace?","Kāds ir laiks?",["hace sol|spīd saule","hace calor|ir karsts","el cielo|debesis","azul|zils","no hay nubes|nav mākoņu"],"Hace ___. El cielo es ___."]];
+const W=[["la maleta rosa","rozā kofers"],["la maleta azul","zils kofers"],["las flores","ziedi"],["la casa","māja"],["el cielo","debesis"],["el sol","saule"],["la camiseta azul","zils T-krekls"]];
+const D=[
+["A","El tiempo","Laiks",["el sol|saule","el cielo|debesis","azul|zils","amarillo|dzeltens","calor|karstums"],"Hace ___. El sol es ___. El cielo es ___."],
+["B","Mi maleta","Mans kofers",["la maleta|kofers","la camiseta|T-krekls","el libro|grāmata","el lápiz|zīmulis","el cuaderno|burtnīca"],"Mi maleta es ___. En mi maleta hay ___."],
+["C","Las caras","Sejas",["contento|priecīgs","triste|skumjš","nervioso|nervozs","la cara|seja","la mamá|mamma","el papá|tētis","yo|es"],"La mamá está ___. El papá está ___. Yo estoy ___."],
+["D","La casa","Māja",["la puerta|durvis","las ventanas|logi","las flores|ziedi","el tejado|jumts","rosa|rozā","grande|liela"],"Hay una ___. Hay ___ ventanas. Las flores son ___."]];
+
+const $=s=>document.querySelector(s), store={};
+try{Object.assign(store,JSON.parse(localStorage.getItem("martins-alicante")||"{}"))}catch(e){}
+let t;
+function save(){clearTimeout(t);t=setTimeout(()=>{try{localStorage.setItem("martins-alicante",JSON.stringify(store))}catch(e){}
+  const el=$("#toast");el.classList.add("on");setTimeout(()=>el.classList.remove("on"),900)},500)}
+function say(txt){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="es-ES";u.rate=.8;speechSynthesis.speak(u)}
+function chips(list){return `<div class="chips">`+list.map(c=>{const[a,b]=c.split("|");return `<button class="chip" data-say="${a}"><b>${a}</b> <i>(${b})</i></button>`}).join(" ")+`</div>`}
+function field(id,tag,ph){return `<${tag==="in"?'input type="text"':"textarea"} data-id="${id}" placeholder="${ph}" aria-label="${ph}">${tag==="in"?"":"</textarea>"}`}
+
+$("#qs").innerHTML=Q.map((q,i)=>`<div class="q"><h3>${q[0]} <span>${q[1]}</span></h3>${chips(q[2])}<div class="start">${q[3]}</div>${field("q"+i,"ta","Mi respuesta / Mana atbilde")}</div>`).join("");
+$("#ws").innerHTML=W.map((w,i)=>`<div class="w"><h3>${w[0]}</h3><p>${w[1]}</p>${field("w"+i,"in","Es ___. / Son ___.")}</div>`).join("");
+$("#tabs").innerHTML=D.map((d,i)=>`<button role="tab" aria-selected="${i==0}" data-tab="${i}">${d[0]}. ${d[1]}</button>`).join("");
+$("#panels").innerHTML=D.map((d,i)=>`<div class="panel" role="tabpanel" data-panel="${i}" ${i?"hidden":""}>
+ <h3>${d[1]} <span style="font-family:Nunito;font-weight:600;font-size:1rem;opacity:.7">${d[2]}</span></h3>${chips(d[3])}<div class="start">${d[4]}</div>
+ <canvas data-c="${i}" width="900" height="600" aria-label="Zīmēšanas laukums"></canvas>
+ <div class="tools"><span id="sw${i}"></span><button class="alt" data-clear="${i}">Borrar</button><button data-dl="${i}">Guardar dibujo</button></div>
+ ${field("d"+i,"ta","Escribe las palabras / Pieraksti vārdus")}</div>`).join("");
+
+document.body.addEventListener("click",e=>{
+  const c=e.target.closest("[data-say]");if(c)say(c.dataset.say);
+  const tb=e.target.closest("[data-tab]");if(tb){document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b===tb));
+    document.querySelectorAll(".panel").forEach(p=>p.hidden=p.dataset.panel!==tb.dataset.tab)}
+});
+document.querySelectorAll("[data-id]").forEach(f=>{f.value=store[f.dataset.id]||"";f.addEventListener("input",()=>{store[f.dataset.id]=f.value;save()})});
+$("#print").onclick=()=>print();
+
+const colors=["#16324a","#0f6fa8","#ffc93c","#f26fa0","#1d8a5a","#e0412f","#8a5a2b"];
+document.querySelectorAll("canvas").forEach(cv=>{
+  const i=cv.dataset.c,x=cv.getContext("2d");let col=colors[0],on=false;
+  x.fillStyle="#fff";x.fillRect(0,0,900,600);x.lineWidth=7;x.lineCap=x.lineJoin="round";
+  $("#sw"+i).innerHTML=colors.map((k,j)=>`<button class="sw" style="background:${k}" aria-label="Color ${j+1}" aria-pressed="${j==0}"></button>`).join("");
+  $("#sw"+i).addEventListener("click",e=>{const b=e.target.closest(".sw");if(!b)return;col=b.style.backgroundColor;
+    $("#sw"+i).querySelectorAll(".sw").forEach(s=>s.setAttribute("aria-pressed",s===b))});
+  const p=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*600/r.height]};
+  cv.onpointerdown=e=>{on=true;cv.setPointerCapture(e.pointerId);const[a,b]=p(e);x.strokeStyle=col;x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b+.1);x.stroke()};
+  cv.onpointermove=e=>{if(!on)return;const[a,b]=p(e);x.lineTo(a,b);x.stroke()};
+  cv.onpointerup=cv.onpointercancel=()=>on=false;
+  document.querySelector(`[data-clear="${i}"]`).onclick=()=>{x.fillStyle="#fff";x.fillRect(0,0,900,600)};
+  document.querySelector(`[data-dl="${i}"]`).onclick=()=>{const a=document.createElement("a");a.download="dibujo-"+D[i][0]+".png";a.href=cv.toDataURL("image/png");a.click()};
+});
+</script>
+</body>
+</html>

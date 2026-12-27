@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡Hola, español!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f1b2d;--y:#ffd23f;--r:#d7263d;--card:#fff;--ok:#1b8a4b;--okb:#e0f5e8;--no:#c0392b;--mut:#6b6580;--line:#e6e0f0;--tip:#fff4c2}
+*{box-sizing:border-box}body{margin:0;background:var(--y);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3,.big{font-family:Fredoka,system-ui,sans-serif;font-weight:700;margin:0;line-height:1.1}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);background:#fff;font:700 16px Fredoka,sans-serif;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--r);color:#fff}.chip.dn{background:var(--ink);color:var(--y)}
+.tb{font:inherit;font-size:14px;background:none;border:2px solid var(--ink);border-radius:20px;padding:5px 12px;cursor:pointer;color:var(--ink)}
+.hero{background:var(--ink);color:#fff;border-radius:22px;padding:26px;text-align:center;margin-bottom:16px}
+.big{font-size:clamp(56px,16vw,110px);color:var(--y);background:none;border:0;cursor:pointer}
+.hero p{margin:6px 0 0;font-size:19px}
+.card{background:var(--card);border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.card h3{font-size:25px}.in{color:var(--mut);margin:4px 0 12px}
+ol{list-style:none;padding:0;margin:0}ol li{padding:10px 0;border-top:2px solid var(--line)}
+.ln{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lv{color:var(--mut);font-size:15px}
+input,select{font:inherit;color:var(--ink);background:#faf8ff;border:3px solid var(--line);border-radius:10px;padding:5px 9px;max-width:100%}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--r);outline-offset:1px}
+li.ok input,li.ok select{border-color:var(--ok)}li.no input,li.no select{border-color:var(--no)}
+.fb{font-size:16px;margin-top:4px}li.ok .fb{color:var(--ok)}li.no .fb{color:var(--no)}li.md .fb{color:var(--r)}
+.bar{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.b1,.b2,.nx{font:700 18px Fredoka,sans-serif;border-radius:30px;padding:10px 24px;cursor:pointer;border:3px solid var(--ink)}
+.b1,.nx{background:var(--r);color:#fff}.b2{background:#fff;color:var(--ink)}
+.msg{display:none;margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--tip);font-weight:700}.msg.s{display:block}
+.tip{background:var(--tip);padding:10px 14px;border-radius:12px;margin:0 0 12px;font-size:16px}
+.sr{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:2px solid var(--line);font-size:21px}.sr:first-of-type{border:0}
+.sd{width:46px;height:46px;flex:none;border-radius:50%;border:3px solid var(--ink);background:var(--y);font-size:20px;cursor:pointer}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.nb{background:var(--y);border:3px solid var(--ink);border-radius:14px;padding:8px;font:700 20px Fredoka,sans-serif;cursor:pointer;color:var(--ink)}.nb small{display:block;font-size:26px}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.fin{font-size:46px;text-align:center}.em{font-size:40px;letter-spacing:6px}
+.ban{display:flex;align-items:center;gap:14px;font-size:30px;margin:0 0 14px;flex-wrap:wrap}.ban svg{border-radius:6px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.dz{display:inline-block;animation:sway 1.6s ease-in-out infinite}@keyframes sway{50%{transform:rotate(14deg) translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.dz{animation:none}}
+</style></head><body><div class="wrap"><div class="top"><div class="chips" id="chips"></div></div><div class="ban"><svg viewBox="0 0 60 40" width="60" height="40" role="img" aria-label="España"><rect width="60" height="40" fill="#c60b1e"/><rect y="10" width="60" height="20" fill="#ffc400"/></svg><span class="dz">💃</span><span>🎸</span><span>🥘</span><span>🍊</span><span>⚽</span><span>🪭</span></div><div id="aw"></div><div id="main"></div><div class="nav" id="nav"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const norm=s=>String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,?!¡¿]/g,'').replace(/\s+/g,' ').trim();
+let st=0,R={},V=[],AU=null;
+const ld=()=>{try{V=speechSynthesis.getVoices()||[]}catch(e){}};ld();try{speechSynthesis.addEventListener('voiceschanged',ld)}catch(e){}
+const esVoice=()=>{ld();const l=x=>x.lang.replace('_','-').toLowerCase();return V.find(x=>l(x)=='es-es')||V.find(x=>l(x).indexOf('es')==0)};
+const warn=()=>{const a=$('#aw');if(a)a.innerHTML='<div class="msg s">🔇 Skaņa nav atskaņota. Pārbaudi skaļumu un to, vai tālrunī nav izslēgts skaņas režīms, vai arī mēģini citu pārlūku.</div>'};
+const clr=()=>{const a=$('#aw');if(a)a.innerHTML=''};
+const tts=(t,v,fail)=>{try{if(!('speechSynthesis' in window))return fail();const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'es-ES';if(v)u.voice=v;u.rate=.8;u.onerror=fail;speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){fail()}};
+const online=(t,fail)=>{try{if(AU){AU.pause()}const a=new Audio('https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=es&q='+encodeURIComponent(t));AU=a;a.onerror=fail;const p=a.play();if(p&&p.catch)p.catch(fail)}catch(e){fail()}};
+const say=t=>{clr();const v=esVoice();
+if(v)return tts(t,v,()=>online(t,warn));
+online(t,()=>tts(t,null,warn))};
+const row=(es,lv,s)=>'<div class="sr"><button class="sd" data-say="'+(s||es)+'" aria-label="Klausīties">🔊</button><div><b>'+es+'</b><br><span class="lv">'+lv+'</span></div></div>';
+const cg=[['banana',['ābols','banāns','tomāts'],'banāns'],['chocolate',['sviests','siers','šokolāde'],'šokolāde'],['música',['mūzika','matemātika','sports'],'mūzika'],['familia',['draugs','ģimene','māja'],'ģimene'],['hotel',['skola','veikals','viesnīca'],'viesnīca'],['animal',['mašīna','dzīvnieks','grāmata'],'dzīvnieks']];
+const N=[['uno',1],['dos',2],['tres',3],['cuatro',4],['cinco',5],['seis',6],['siete',7],['ocho',8],['nueve',9],['diez',10]];
+const SEC={
+a0:{t:'Viens jautājums',i:'Atbildi godīgi, nekas nav slikti!',items:[{q:'Cik spāņu vārdu tu jau zini? ___',o:['Nevienu','Dažus','Daudz'],m:'Paldies! Tagad pārbaudīsim 🙂'}]},
+a1:{t:'Uzmini, ko nozīmē vārds',i:'Spāņu vārdi bieži ir līdzīgi latviešu vārdiem. Izvēlies atbildi.',items:cg.map(x=>({q:'<b>'+x[0]+'</b> = ___',o:x[1],a:[[x[2]]]}))},
+p1:{t:'Kas ir kas?',i:'Izvēlies pareizo tulkojumu.',items:[['Hola','Sveiki!'],['Gracias','Paldies'],['Adiós','Uz redzēšanos'],['Por favor','Lūdzu'],['Buenos días','Labrīt']].map(x=>({q:'<b>'+x[0]+'</b> = ___',o:['Sveiki!','Paldies','Uz redzēšanos','Lūdzu','Labrīt'],a:[[x[1]]]}))},
+p2:{t:'Pabeidz teikumu',i:'Izvēlies pareizo vārdu.',items:[['¡Hola! ¿Cómo te ___?',['llamas','llamo','gracias'],'llamas','Kā tevi sauc?'],['Me ___ Ana.',['adiós','llamo','llamas'],'llamo','Mani sauc Ana.'],['Muchas ___.',['hola','gracias','por favor'],'gracias','Liels paldies.']].map(x=>({q:x[0]+' <span class="lv">('+x[3]+')</span> ___',o:x[1],a:[[x[2]]]}))},
+p3:{t:'Kā tevi sauc?',i:'Uzraksti savu vārdu un pasaki skaļi!',items:[{q:'Me llamo ___.',w:'10em',m:'¡Mucho gusto! (Priecājos iepazīties!)'}]},
+n1:{t:'Skaitļu spēle',i:'Uzraksti ciparu.',items:[['tres',3],['siete',7],['diez',10],['dos',2],['ocho',8],['cuatro',4]].map(x=>({q:'<b>'+x[0]+'</b> = ___',w:'4em',a:[[String(x[1])]]}))},
+d1:{t:'Sarunas secība',i:'Saliec sarunu pareizā secībā: ieraksti 1, 2, 3 vai 4.',items:[['¡Adiós! <span class="lv">(Uz redzēšanos!)</span>',4],['Me llamo Jānis. ¿Y tú? <span class="lv">(Mani sauc Jānis. Un tevi?)</span>',2],['¡Hola! ¿Cómo te llamas? <span class="lv">(Sveiki! Kā tevi sauc?)</span>',1],['Me llamo Ana. ¡Mucho gusto! <span class="lv">(Mani sauc Ana. Priecājos!)</span>',3]].map(x=>({q:'___ '+x[0],o:[1,2,3,4],a:[[String(x[1])]]}))}};
+function sec(id){const s=SEC[id];let h='<section class="card" id="'+id+'"><h3>'+s.t+'</h3><p class="in">'+s.i+'</p><ol>';
+s.items.forEach((it,i)=>{h+='<li data-i="'+i+'"><div class="ln">';it.q.split('___').forEach((p,g,A)=>{h+=p;if(g<A.length-1)h+=it.o?'<select data-k="'+i+'_'+g+'" aria-label="atbilde"><option value="">…</option>'+it.o.map(o=>'<option>'+o+'</option>').join('')+'</select>':'<input data-k="'+i+'_'+g+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="atbilde" style="width:'+(it.w||'10em')+'">'});
+h+='</div><div class="fb"></div></li>'});
+return h+'</ol><div class="bar"><button class="b1" data-act="chk">Pārbaudīt</button><button class="b2" data-act="rst">Mēģināt vēlreiz</button></div><div class="msg"></div></section>'}
+function check(id){const s=SEC[id],el=document.getElementById(id);let ok=0,tot=0;
+el.querySelectorAll('li').forEach((li,i)=>{const it=s.items[i],fb=li.querySelector('.fb');
+if(it.m){li.className='md';fb.textContent=it.m;return}tot++;
+const g=it.a.every((acc,k)=>acc.some(a=>norm(a)==norm(li.querySelector('[data-k="'+i+'_'+k+'"]').value)));
+li.className=g?'ok':'no';if(g){ok++;fb.textContent='✓ ¡Muy bien!'}else fb.innerHTML='✗ Pareizi: <b>'+it.a.map(a=>a[0]).join(' … ')+'</b>'});
+const m=el.querySelector('.msg');m.className='msg s';
+if(tot){R[id]={ok,tot};m.textContent=ok==tot?'¡Fantástico! Viss pareizi! 🎉':ok/tot>=.5?ok+'/'+tot+'. ¡Muy bien! Pamēģini vēlreiz tās, kas ir sarkanas.':ok+'/'+tot+'. Nekas! Kļūdas palīdz mācīties. Nospied «Mēģināt vēlreiz».'}
+else m.textContent='¡Genial! 👏'}
+const STEPS=[
+{t:'Ko tu jau zini?',r:()=>'<div class="hero"><div class="em">💃 🎸 🥘</div><button class="big" data-say="Hola">¡Hola!</button><p>Nospied un klausies. Tā spāņi saka «Sveiki!»</p></div>'+sec('a0')+sec('a1')},
+{t:'Sasveicināšanās',r:()=>'<div class="card"><h3>Pirmie vārdi</h3><p class="in">Nospied 🔊 un atkārto skaļi!</p>'+row('Hola','Sveiki!')+row('Buenos días','Labrīt!')+row('Adiós','Uz redzēšanos!')+row('Gracias','Paldies!')+row('Por favor','Lūdzu')+row('¿Cómo te llamas?','Kā tevi sauc?')+row('Me llamo…','Mani sauc…','Me llamo')+'</div><p class="tip">💡 Spāņu valodā jautājuma un izsaukuma zīme ir <b>arī teikuma sākumā</b>: ¿ … ? un ¡ … !</p>'},
+{t:'Pamēģini pats',r:()=>sec('p1')+sec('p2')+sec('p3')},
+{t:'Skaitļi 1–10',r:()=>'<div class="card"><h3>Skaitām spāniski!</h3><p class="in">Nospied katru skaitli, lai to dzirdētu.</p><div class="nums">'+N.map(n=>'<button class="nb" data-say="'+n[0]+'"><small>'+n[1]+'</small>'+n[0]+' 🔊</button>').join('')+'</div></div>'+sec('n1')},
+{t:'Mazā saruna',r:()=>sec('d1')+'<div class="card"><h3>Spēlējam lomās!</h3><p class="in">Runā kopā ar skolotāju: viens ir Ana, otrs ir Jānis. Vari izdomāt arī savu spāņu vārdu!</p>'+row('¡Hola! ¿Cómo te llamas?','Sveiki! Kā tevi sauc?')+row('Me llamo Jānis. ¿Y tú?','Mani sauc Jānis. Un tevi?')+row('Me llamo Ana. ¡Mucho gusto!','Mani sauc Ana. Priecājos!')+row('¡Adiós!','Uz redzēšanos!')+'</div>'},
+{t:'¡Gatavs!',r:()=>{const k=Object.keys(R),ok=k.reduce((a,x)=>a+R[x].ok,0),tot=k.reduce((a,x)=>a+R[x].tot,0);
+return '<div class="hero"><div class="fin">💃 🎉 🎸</div><h2 class="big" style="font-size:54px">¡Felicidades!</h2><p>Tu šodien iemācījies pirmos spāņu vārdus, skaitļus un sarunu.'+(tot?'<br>Pareizas atbildes: <b>'+ok+' no '+tot+'</b>':'')+'</p></div><div class="card"><h3>Nākamreiz</h3><p class="in">Nākamajā stundā mācīsimies krāsas un dzīvniekus. ¡Hasta pronto! (Uz drīzu tikšanos!)</p><button class="b2" data-act="all">Sākt no jauna</button></div>'}}];
+function render(){$('#chips').innerHTML=STEPS.map((s,i)=>'<button class="chip'+(i==st?' on':i<st?' dn':'')+'" data-go="'+i+'" aria-label="'+s.t+'">'+(i+1)+'</button>').join('');
+$('#main').innerHTML='<h2 style="font-size:32px;margin:6px 0 14px">'+(st+1)+'. '+STEPS[st].t+'</h2>'+STEPS[st].r();
+$('#nav').innerHTML=(st?'<button class="b2" data-go="'+(st-1)+'">← Atpakaļ</button>':'<span></span>')+(st<STEPS.length-1?'<button class="nx" data-go="'+(st+1)+'">Tālāk →</button>':'');scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.say)return say(b.dataset.say);
+if(b.dataset.go){st=+b.dataset.go;return render()}
+if(b.dataset.act=='all'){R={};st=0;return render()}
+const c=b.closest('.card');if(!c)return;
+if(b.dataset.act=='chk')check(c.id);
+if(b.dataset.act=='rst'){delete R[c.id];c.outerHTML=sec(c.id)}});
+render();
+</script></body></html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verbos regulares</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f1b2d;--y:#ffd23f;--r:#d7263d;--card:#fff;--ok:#1b8a4b;--no:#c0392b;--mut:#6b6580;--line:#e6e0f0;--end:#d7263d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--y);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;padding:16px 12px 60px}
+h1,h2,h3,.b{font-family:Fredoka,system-ui,sans-serif;font-weight:700;margin:0;line-height:1.1}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:clamp(32px,8vw,52px);text-align:center;margin:6px 0 14px}
+.modes{display:flex;gap:10px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.b{border:3px solid var(--ink);border-radius:30px;padding:9px 22px;font-size:18px;cursor:pointer;background:#fff;color:var(--ink)}
+.b.on{background:var(--r);color:#fff}
+.b:focus-visible,input:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:16px;margin-bottom:18px;box-shadow:5px 5px 0 var(--ink)}
+.card h2{font-size:26px}
+.rule{color:var(--mut);margin:4px 0 12px;font-size:16px}
+.rule b{color:var(--end)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{padding:7px 8px;border-top:2px solid var(--line);text-align:left;white-space:nowrap}
+thead th{border-top:0;vertical-align:bottom}
+th.p{color:var(--mut);font-weight:700;font-size:16px}
+.vn{font-family:Fredoka,sans-serif;font-size:20px}
+.vl{display:block;font:400 14px Nunito,sans-serif;color:var(--mut)}
+.e{color:var(--end);font-weight:700}
+td input{font:inherit;width:100%;min-width:90px;border:3px solid var(--line);border-radius:10px;padding:4px 8px;background:#faf8ff;color:var(--ink)}
+td.ok input{border-color:var(--ok)}td.no input{border-color:var(--no)}
+.fix{display:block;font-size:13px;color:var(--no)}
+.bar{display:none;gap:10px;justify-content:center;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.practice .bar{display:flex}
+#sc{font-family:Fredoka,sans-serif;font-weight:700;font-size:20px}
+.tip{background:#fff4c2;border:3px solid var(--ink);border-radius:14px;padding:10px 14px;margin-bottom:18px;font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📝 Verbos regulares</h1>
+<div class="modes">
+ <button class="b on" id="mS">👀 Estudiar</button>
+ <button class="b" id="mP">✏️ Practicar</button>
+</div>
+<div class="bar"><button class="b on" id="chk">Comprobar</button><button class="b" id="clr">Borrar todo</button><span id="sc"></span></div>
+<div class="tip">💡 Quita la terminación del infinitivo (-ar, -er, -ir) y añade la terminación nueva. <b style="color:var(--end)">Rojo = terminación.</b> Para los verbos reflexivos añade <b>me, te, se, nos, os, se</b> delante.</div>
+<div id="out"></div>
+</div>
+<script>
+const PR=["yo","tú","él / ella","nosotros","vosotros","ellos / ellas"];
+const REF=["me","te","se","nos","os","se"];
+const END={ar:["o","as","a","amos","áis","an"],er:["o","es","e","emos","éis","en"],ir:["o","es","e","imos","ís","en"]};
+const G=[
+ {t:"-AR",e:"ar",r:"hablar → habl + <b>o, as, a, amos, áis, an</b>",v:[["hablar","runāt"],["trabajar","strādāt"],["estudiar","mācīties"],["cantar","dziedāt"],["bailar","dejot"],["caminar","iet kājām"]]},
+ {t:"-ER",e:"er",r:"comer → com + <b>o, es, e, emos, éis, en</b>",v:[["comer","ēst"],["beber","dzert"],["leer","lasīt"],["correr","skriet"],["aprender","mācīties (iemācīties)"],["vender","pārdot"]]},
+ {t:"-IR",e:"ir",r:"vivir → viv + <b>o, es, e, imos, ís, en</b>",v:[["vivir","dzīvot"],["escribir","rakstīt"],["abrir","atvērt"],["compartir","dalīties"],["subir","kāpt augšā"],["decidir","izlemt"]]},
+ {t:"🌅 Rutina diaria (reflexivos -AR)",e:"ar",ref:1,r:"ducharse → me duch<b>o</b>, te duch<b>as</b>, se duch<b>a</b>, nos duch<b>amos</b>, os duch<b>áis</b>, se duch<b>an</b>",v:[["levantarse","celties"],["ducharse","iet dušā"],["lavarse","mazgāties"],["peinarse","sukāties"],["bañarse","peldēties / mazgāties vannā"],["secarse","slaucīties"]]}
+];
+function forms(v,g){const base=v.endsWith("se")?v.slice(0,-2):v;const stem=base.slice(0,-2);
+ return END[g.e].map((en,i)=>({s:(g.ref?REF[i]+" ":"")+stem,e:en,full:(g.ref?REF[i]+" ":"")+stem+en}))}
+const strip=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+let practice=false;
+function render(){
+ document.body.classList.toggle("practice",practice);
+ document.getElementById("sc").textContent="";
+ document.getElementById("out").innerHTML=G.map((g,gi)=>{
+  const F=g.v.map(v=>forms(v[0],g));
+  let h='<section class="card"><h2>'+g.t+'</h2><p class="rule">'+g.r+'</p><div class="scroll"><table><thead><tr><th></th>'+
+   g.v.map(v=>'<th><span class="vn">'+v[0]+'</span><span class="vl">'+v[1]+'</span></th>').join("")+'</tr></thead><tbody>';
+  PR.forEach((p,i)=>{h+='<tr><th class="p">'+p+'</th>'+F.map((f,vi)=>{const c=f[i];
+   return practice?'<td data-a="'+c.full+'"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="'+p+' '+g.v[vi][0]+'"></td>'
+    :'<td>'+c.s+'<span class="e">'+c.e+'</span></td>'}).join("")+'</tr>'});
+  return h+'</tbody></table></div></section>'}).join("");
+ document.getElementById("mS").classList.toggle("on",!practice);
+ document.getElementById("mP").classList.toggle("on",practice);
+}
+document.getElementById("mS").onclick=()=>{practice=false;render()};
+document.getElementById("mP").onclick=()=>{practice=true;render()};
+document.getElementById("clr").onclick=render;
+document.getElementById("chk").onclick=()=>{let ok=0,tot=0;
+ document.querySelectorAll("td[data-a]").forEach(td=>{const i=td.querySelector("input"),f=td.querySelector(".fix");if(f)f.remove();
+  if(!i.value.trim()){td.className="";return}
+  tot++;const g=strip(i.value)==strip(td.dataset.a);td.className=g?"ok":"no";
+  if(g)ok++;else td.insertAdjacentHTML("beforeend",'<span class="fix">✗ '+td.dataset.a+'</span>')});
+ document.getElementById("sc").textContent=tot?("⭐ "+ok+" / "+tot):""};
+render();
+</script>
+</body>
+</html>

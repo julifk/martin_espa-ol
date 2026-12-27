@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unidad 8 · Go-karts con Blippi</title>
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#222;--a:#ff6b35;--b:#1d7ea8;--ok:#2e9e5b;--no:#d64545;--soft:#e8f4fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;background:var(--bg);color:var(--ink);font-size:19px;line-height:1.45}
+header{background:var(--b);color:#fff;padding:14px 18px;position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header h1{font-size:22px;margin:0}
+#score{background:#fff;color:var(--b);border-radius:20px;padding:4px 14px;font-weight:bold}
+#bar{height:8px;background:#ffffff55;flex-basis:100%;border-radius:4px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+nav{display:flex;gap:10px;padding:14px 18px;flex-wrap:wrap}
+nav button{flex:1;min-width:150px;font-size:19px;padding:12px;border:3px solid var(--b);background:#fff;border-radius:14px;cursor:pointer;font-weight:bold}
+nav button.on{background:var(--b);color:#fff}
+main{max-width:820px;margin:0 auto;padding:0 14px 60px}
+.card{background:var(--card);border-radius:18px;padding:16px 18px;margin:14px 0;box-shadow:0 3px 0 #0001;border-left:8px solid var(--a)}
+.card.done{border-left-color:var(--ok)}
+.num{display:inline-block;background:var(--a);color:#fff;border-radius:50%;width:30px;height:30px;text-align:center;line-height:30px;font-weight:bold;margin-right:8px}
+.q{font-weight:bold;margin-bottom:8px}
+.pic{font-size:64px;text-align:center;margin:4px 0}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+button.o,button.w,button.act{font-size:19px;padding:10px 16px;border-radius:12px;border:2px solid var(--b);background:var(--soft);cursor:pointer;font-family:inherit}
+button.o:hover,button.w:hover{background:#cfe9f5}
+button.o.right{background:#bdecc9;border-color:var(--ok)}
+button.o.wrong{background:#f7c9c9;border-color:var(--no)}
+button.o.sel{background:#ffe08a}
+button.act{background:var(--a);color:#fff;border-color:var(--a);font-weight:bold}
+button.ghost{background:#fff;color:var(--b);border-color:var(--b)}
+.fb{margin-top:8px;font-weight:bold;min-height:22px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.why{font-weight:normal;color:#444;font-size:17px}
+.line{min-height:48px;border-bottom:3px dashed var(--b);margin:8px 0;padding:6px;display:flex;flex-wrap:wrap;gap:8px}
+.info{background:#fff3c4;border-radius:14px;padding:12px 16px;margin:14px 0;font-size:17px}
+textarea{width:100%;font-size:19px;font-family:inherit;padding:10px;border-radius:12px;border:2px solid var(--b);min-height:80px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips button{font-size:17px;padding:6px 12px;border-radius:20px;border:2px dashed var(--a);background:#fff;cursor:pointer;font-family:inherit}
+.model{background:#e9f9ee;border-radius:12px;padding:10px;margin-top:8px;display:none}
+.dlg p{margin:4px 0}.dlg b{color:var(--b)}
+audio{width:100%;margin:8px 0}
+.say{background:#ffe9e0;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:17px}
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.gram>div{border-radius:16px;padding:12px}.g1{background:#d7f0ff}.g2{background:#ffe3d0}.g3{background:#e4f7d2}
+.gram h3{margin:0 0 6px}.ex{background:#fff;border-radius:10px;padding:6px 8px;margin-top:6px;font-size:17px}
+table.cj{border-collapse:collapse;margin:6px 0;font-size:17px}table.cj td{border:2px solid #fff;background:#ffffffaa;padding:3px 10px}
+img.bk{max-width:100%;border-radius:12px;display:block;margin:6px auto}.imgs{display:flex;gap:8px;flex-wrap:wrap}.imgs img{flex:1;min-width:140px;max-width:100%;border-radius:10px}
+.big{font-size:21px}.dd{position:relative;display:inline-block}.ddl{position:absolute;z-index:50;left:0;top:100%;background:#fff;border:3px solid var(--b);border-radius:12px;padding:6px;flex-direction:column;gap:6px;min-width:170px;max-width:80vw;box-shadow:0 6px 16px #0003;text-align:left}.ddb{min-width:60px}.sm{font-size:12px;padding:2px 4px;min-width:0}
+</style></head><body>
+<header><h1>🏎️ Unidad 8 · Go-karts con Blippi</h1><span id="score">⭐ 0</span><div id="bar"><i></i></div></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+const DLG=[["Dependienta","Hola, buenos días, ¿puedo ayudarla?"],["Clienta","Hola, sí, por favor. Necesito algunas cosas para mis clases de español, pero no sé cómo se dicen algunas palabras."],["Dependienta","No importa, puedes decirme para qué sirven o cómo son."],["Clienta","Perfecto. Para empezar, necesito dos bolígrafos de plástico y sirven para escribir."],["Dependienta","Ah, muy bien. ¿Y de qué colores los quieres?"],["Clienta","Uno azul para escribir y otro rojo para corregir, por favor."],["Dependienta","¿Necesitas lápiz?"],["Clienta","¿Lápiz? Ya está ahí, ¿no?"],["Dependienta","No, estos son dos bolígrafos. El lápiz también se usa para escribir, pero también sirve para dibujar. Además, es de madera y lo puedes borrar."],["Clienta","Claro, claro. Entonces necesito rubber también."],["Dependienta","¿Rubber?"],["Clienta","Sí, lápiz para escribir y rubber para borrar."],["Dependienta","Ah, para borrar utilizamos goma."],["Clienta","¡Eso! Goma."],["Dependienta","¿Tienes estuche?"],["Clienta","¿Estuche?"],["Dependienta","Sí, se utiliza para guardar los bolígrafos y los lápices."],["Clienta","Ah, sí, estuche. Pero ¿tienes un estuche o necesitas uno?"],["Clienta","Necesito uno, perdona."],["Dependienta","¿Algo más?"],["Clienta","No, así está bien. Muchas gracias por su ayuda."],["Dependienta","De nada, mujer."],["Clienta","¿Cuánto es todo?"],["Dependienta","Son siete euros."],["Clienta","Aquí tiene."],["Dependienta","Muchas gracias."],["Clienta","Gracias, hasta luego."],["Dependienta","Hasta luego."]];
+const JAVI=[["Javi","¡Hola, mamá!"],["Madre","Hola, Javi, ¿qué tal el instituto?"],["Javi","Pues, bien, como siempre."],["Madre","Y ese papel, ¿qué es?"],["Javi","Ah, es para la excursión de este finde. Vamos toda la clase. ¡Qué guay!"],["Madre","¿Y a dónde vais, Javi?"],["Javi","Pues, vamos a la sierra de Gredos."],["Madre","Muy bien. Y, ¿qué necesitas?"],["Javi","El profesor dice que tenemos que llevar unos bocadillos y unas bebidas."],["Madre","Pero en la montaña normalmente hace frío. Yo creo que debes llevar un anorak, los guantes y el gorro."],["Javi","Vale, mamá. También quiero hacer fotos."],["Madre","Bueno, puedes coger mi cámara."],["Javi","¡Fenomenal! Muchas gracias."]];
+const T={
+1:[
+{t:"info",h:"🎬 <b>1. Mira el vídeo</b> y después contesta. <br><a href='https://libros.edinumen.es/viewer/5d4d5f33ba1709001d1422db/25' target='_blank'>▶ Abrir el vídeo</a><br><span class='why'>Sirve para = kam kalpo. Bolígrafo, lápiz, goma, estuche.</span>"},
+{t:"ch",q:"¿Dónde están?",pic:"🏪",o:["En la papelería","En el cine","En el colegio"],a:0,why:"Dependienta = pārdevēja. Papelería = rakstāmlietu veikals."},
+{t:"ch",q:"¿Qué necesita la clienta?",pic:"🛍️",o:["cosas para sus clases de español","comida","ropa"],a:0,why:"Viņai vajag lietas spāņu valodas stundām."},
+{t:"ch",q:"¿Para qué sirve el bolígrafo?",pic:"🖊️",o:["para escribir","para borrar","para guardar"],a:0,why:"Bolígrafo = pildspalva. Sirve para escribir = kalpo rakstīšanai."},
+{t:"ch",q:"¿Para qué sirve la goma?",pic:"<svg width='110' height='70' viewBox='0 0 110 70'><g transform='rotate(-20 55 35)'><rect x='10' y='18' width='90' height='34' rx='8' fill='#ff8fa3' stroke='#333' stroke-width='3'/><rect x='52' y='18' width='48' height='34' rx='8' fill='#3a86ff' stroke='#333' stroke-width='3'/><rect x='52' y='18' width='14' height='34' fill='#3a86ff'/><line x1='52' y1='18' x2='52' y2='52' stroke='#333' stroke-width='3'/></g></svg>",o:["para dibujar","para borrar","para cortar"],a:1,why:"Goma = dzēšgumija. Borrar = dzēst."},
+{t:"ch",q:"¿Qué sirve para guardar bolígrafos y lápices?",pic:"<svg width='130' height='80' viewBox='0 0 130 80'><rect x='38' y='4' width='6' height='30' fill='#ffd23f' stroke='#333' stroke-width='2' transform='rotate(-12 41 34)'/><rect x='60' y='2' width='6' height='32' fill='#3a86ff' stroke='#333' stroke-width='2'/><rect x='82' y='4' width='6' height='30' fill='#e63946' stroke='#333' stroke-width='2' transform='rotate(12 85 34)'/><rect x='6' y='30' width='118' height='44' rx='20' fill='#2ec4b6' stroke='#333' stroke-width='3'/><line x1='14' y1='44' x2='116' y2='44' stroke='#333' stroke-width='3' stroke-dasharray='6 4'/><rect x='56' y='40' width='14' height='10' rx='3' fill='#fff' stroke='#333' stroke-width='2'/></svg>",o:["la goma","el estuche","el papel"],a:1,why:"Estuche = penālis. Guardar = glabāt."},
+{t:"ch",q:"¿De qué es el lápiz?",pic:"✏️",o:["de plástico","de metal","de madera"],a:2,why:"Madera = koks. Es de madera = tas ir no koka."},
+{t:"ch",q:"¿De qué color es el bolígrafo para corregir?",pic:"🔴",o:["azul","rojo","verde"],a:1,why:"Corregir = labot. Rojo = sarkans."},
+{t:"ch",q:"¿Qué palabra en inglés dice la clienta en vez de «goma»?",pic:"🇬🇧",o:["pencil","rubber","case"],a:1,why:"Viņa saka «rubber», bet spāniski ir «goma»."},
+{t:"ch",q:"¿Verdadero o falso? La clienta ya tiene estuche.",o:["Verdadero","Falso"],a:1,why:"Viņa saka: «Necesito uno» = man vajag."},
+{t:"ch",q:"¿Cuánto cuesta todo?",pic:"💶",o:["tres euros","siete euros","diez euros"],a:1,why:"Son siete euros = 7 eiro."},
+{t:"ord",words:["Necesito","una","goma","para","borrar"],a:"Necesito una goma para borrar",why:"Necesito = man vajag."},
+{t:"ord",words:["El","estuche","sirve","para","guardar","lápices"],a:"El estuche sirve para guardar lápices",why:"sirve para + darbība."},
+{t:"ord",words:["¿Cuánto","es","todo?"],a:"¿Cuánto es todo?",why:"Tā jautā cenu veikalā."},
+{t:"free",q:"🗣 ¿Qué hay en tu estuche?",st:["En mi estuche hay ...","Tengo ... y ..."],ch:["bolígrafos","lápices","una goma","una regla","un sacapuntas","tijeras","rotuladores"],m:"En mi estuche hay dos bolígrafos, un lápiz y una goma."},
+{t:"free",q:"🗣 ¿Cuál es tu objeto favorito del colegio? ¿Para qué sirve?",st:["Mi objeto favorito es ...","Sirve para ...","Es de ... / Es de color ..."],ch:["escribir","dibujar","borrar","guardar","cortar","madera","plástico","azul","rojo"],m:"Mi objeto favorito es el lápiz. Sirve para escribir y dibujar. Es de madera y es amarillo."},
+{t:"free",q:"🎭 Juego de roles: no sabes una palabra. ¡Pregunta como la clienta!",st:["No sé cómo se dice ...","Sirve para ...","Es de ...","¿Cómo se dice ... en español?"],ch:["para escribir","para borrar","de madera","de plástico"],m:"No sé cómo se dice «rubber». Sirve para borrar. ¡Ah, goma!"}
+]};
+const app=document.getElementById("app"),sc=document.getElementById("score"),bar=document.querySelector("#bar i");
+let score=0,doneSet=new Set(),total=0,cur=1;
+function dd(opts,ph,small){const w=document.createElement("span");w.className="dd";w.dataset.v="";const b=document.createElement("button");b.type="button";b.className="o ddb"+(small?" sm":"");b.textContent=ph;const l=document.createElement("div");l.className="ddl";l.style.display="none";opts.forEach(o=>{const x=document.createElement("button");x.type="button";x.className="o";x.textContent=o;x.onclick=e=>{e.stopPropagation();w.dataset.v=o;b.textContent=o;l.style.display="none"};l.appendChild(x)});b.onclick=e=>{e.stopPropagation();document.querySelectorAll(".ddl").forEach(y=>{if(y!==l)y.style.display="none"});l.style.display=l.style.display=="none"?"flex":"none"};w.appendChild(b);w.appendChild(l);return w}
+document.addEventListener("click",()=>document.querySelectorAll(".ddl").forEach(y=>y.style.display="none"));
+function speak(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="es-ES";u.rate=.85;speechSynthesis.speak(u)}
+function win(card,id){card.classList.add("done");if(!doneSet.has(id)){doneSet.add(id);score++;sc.textContent="⭐ "+score;bar.style.width=Math.round(100*doneSet.size/total)+"%"}}
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])}
+function render(n){cur=n;speechSynthesis&&speechSynthesis.cancel();app.innerHTML="";total=T[n].filter(b=>!["info","listen"].includes(b.t)).length;doneSet=new Set();score=0;sc.textContent="⭐ 0";bar.style.width="0";
+ document.querySelectorAll("#nav button").forEach((x,i)=>x.classList.toggle("on",i==n));
+ let k=0;T[n].forEach((b,i)=>{const c=document.createElement("div");
+  if(b.t=="info"){c.className="info";c.innerHTML=b.h;app.appendChild(c);return}
+  c.className="card";
+  if(b.t=="listen"){c.innerHTML=`<div class="q">${b.title||"🎧 Escucha el audio del libro"}</div><audio controls src="${b.file}"></audio><div class="opts"><button class="act ghost" data-s>🔊 Voz de ayuda</button><button class="act ghost" data-r>📖 Leer el texto</button></div><label class="why">Si no suena: <input type="file" accept="audio/*" data-f></label><div class="dlg" style="display:none;margin-top:10px">${b.d.map(l=>`<p><b>${l[0]}:</b> ${l[1]}</p>`).join("")}</div>`;
+   c.querySelector("[data-f]").onchange=e=>{c.querySelector("audio").src=URL.createObjectURL(e.target.files[0])};
+   c.querySelector("[data-s]").onclick=()=>{speechSynthesis.cancel();b.d.forEach(l=>{const u=new SpeechSynthesisUtterance(l[1]);u.lang="es-ES";u.rate=.85;speechSynthesis.speak(u)})};
+   c.querySelector("[data-r]").onclick=()=>{const d=c.querySelector(".dlg");d.style.display=d.style.display=="none"?"block":"none"};
+   app.appendChild(c);return}
+  k++;const id="b"+i;const head=`<div class="q"><span class="num">${k}</span>${b.q||""}</div>`;
+  if(b.t=="ch"){c.innerHTML=head+(b.pic?`<div class="pic">${b.pic}</div>`:"")+`<div class="opts"></div><div class="fb"></div>`;
+   const fb=c.querySelector(".fb");b.o.forEach((o,j)=>{const x=document.createElement("button");x.className="o";x.textContent=o;x.onclick=()=>{if(j==b.a){x.classList.add("right");fb.className="fb ok";fb.innerHTML="✅ ¡Muy bien! +1 ⭐ <span class='why'>"+(b.why||"")+"</span>";win(c,id)}else{x.classList.add("wrong");fb.className="fb no";fb.innerHTML="❌ Pareizā atbilde: <b>"+b.o[b.a]+"</b> <span class='why'>"+(b.why||"")+"</span>";[...c.querySelectorAll(".opts button")].forEach((y,k)=>{if(k==b.a)y.classList.add("right");y.disabled=true})}};c.querySelector(".opts").appendChild(x)})}
+  if(b.t=="ord"){c.innerHTML=head+`<div class="line"></div><div class="opts pool"></div><div class="opts" style="margin-top:10px"><button class="act" data-c>Pārbaudīt</button><button class="act ghost" data-x>Notīrīt</button></div><div class="fb"></div>`;
+   const line=c.querySelector(".line"),pool=c.querySelector(".pool"),fb=c.querySelector(".fb");
+   const mk=w=>{const x=document.createElement("button");x.className="w";x.textContent=w;x.onclick=()=>{if(x.parentNode==pool)line.appendChild(x);else pool.appendChild(x)};return x};
+   shuffle(b.words).forEach(w=>pool.appendChild(mk(w)));
+   c.querySelector("[data-x]").onclick=()=>{[...line.children].forEach(x=>pool.appendChild(x));fb.textContent=""};
+   c.querySelector("[data-c]").onclick=()=>{const s=[...line.children].map(x=>x.textContent).join(" ");if([].concat(b.a).includes(s)){fb.className="fb ok";fb.innerHTML="✅ ¡Perfecto! +1 ⭐ <span class='why'>"+(b.why||"")+"</span><div class='say'>🗣 Pasaki skaļi: <b>"+s+"</b></div>";speak(s);win(c,id)}else{fb.className="fb no";fb.innerHTML="❌ Pareizi: <b>"+[].concat(b.a)[0]+"</b> <span class='why'>"+(b.why||"")+"</span><div class='say'>🗣 Pasaki skaļi!</div>";speak([].concat(b.a)[0])}}}
+  if(b.t=="multi"){c.innerHTML=head+`<div class="opts"></div><div class="opts" style="margin-top:10px"><button class="act" data-c>Pārbaudīt</button></div><div class="fb"></div>`;
+   const bs=b.o.map((o,j)=>{const x=document.createElement("button");x.className="o";x.textContent=o;x.onclick=()=>x.classList.toggle("sel");c.querySelector(".opts").appendChild(x);return x});
+   c.querySelector("[data-c]").onclick=()=>{const fb=c.querySelector(".fb");const ok=bs.every((x,j)=>(b.n&&b.n.includes(j))||x.classList.contains("sel")==b.a.includes(j));if(ok){fb.className="fb ok";fb.innerHTML="✅ ¡Genial! +1 ⭐ <span class='why'>"+b.why+"</span>";win(c,id)}else{fb.className="fb no";bs.forEach((x,j)=>{x.classList.remove("sel");if(b.a.includes(j))x.classList.add("right")});fb.innerHTML="❌ Pareizie ir zaļie. <span class='why'>"+(b.why||"")+"</span>"}}}
+  if(b.t=="free"){c.innerHTML=head+`<div class="why">Palīdzība: sāc ar šīm frāzēm 👇</div><div class="chips">${b.st.map(s=>`<button data-i="${s}">${s}</button>`).join("")}</div><div class="why">Vārdi:</div><div class="chips">${b.ch.map(s=>`<button data-i="${s}">${s}</button>`).join("")}</div><textarea placeholder="Escribe aquí..."></textarea><div class="opts" style="margin-top:8px"><button class="act" data-d>¡Listo! ✔</button><button class="act ghost" data-m>💡 Ejemplo</button><button class="act ghost" data-rec>🎤 Grabar</button></div><audio class="rc" controls style="display:none"></audio><div class="model">${b.m} <button class="act ghost" data-v>🔊</button></div><div class="say">🗣 Tagad pasaki atbildi skaļi skolotājai!</div>`;
+   const ta=c.querySelector("textarea");c.querySelectorAll("[data-i]").forEach(x=>x.onclick=()=>{ta.value+=(ta.value&&!ta.value.endsWith(" ")?" ":"")+x.dataset.i.replace(/ \.\.\.$/,"")+" ";ta.focus()});
+   c.querySelector("[data-m]").onclick=()=>{c.querySelector(".model").style.display="block"};c.querySelector("[data-v]").onclick=()=>speak(b.m);
+   {const rb=c.querySelector("[data-rec]"),au=c.querySelector("audio.rc");let mr,chk=[];rb.onclick=async()=>{try{if(mr&&mr.state=="recording"){mr.stop();return}const st=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(st);chk=[];mr.ondataavailable=e=>chk.push(e.data);mr.onstop=()=>{au.src=URL.createObjectURL(new Blob(chk));au.style.display="block";rb.textContent="🎤 Otra vez";st.getTracks().forEach(t=>t.stop())};mr.start();rb.textContent="⏹ Parar"}catch(e){rb.textContent="🎤 ✗"}}}
+   c.querySelector("[data-d]").onclick=()=>{if(ta.value.trim().length>3)win(c,id);else ta.placeholder="Uzraksti vismaz vienu teikumu 😊"}}
+  
+  if(b.t=="gaps"||b.t=="map"){
+   const au=b.link?`<a class="act" style="display:inline-block;text-decoration:none;margin:6px 0" href="${b.link}" target="_blank" rel="noopener">🎧 Abrir el audio</a>`:"";
+   if(b.t=="gaps"){const bank=b.bank?`<div class="chips">${b.bank.map(w=>`<span style="padding:4px 10px;border:2px solid var(--a);border-radius:12px;background:#fff">${w}</span>`).join("")}</div>`:"";
+    c.innerHTML=head+au+bank+`<div class="dlg">`+b.lines.map(l=>`<p>${l[0]?`<b>${l[0]}:</b> `:""}${l[1].replace(/\{(\w+)\}/g,(m,x)=>`<b style="color:var(--a)">${x}</b><input data-g="${x}" size="${b.sz||11}" autocomplete="off" style="font-size:18px;border:0;border-bottom:3px solid var(--b);background:#fffbe8;text-align:center;font-family:inherit">`)}</p>`).join("")+`</div><div class="opts" style="margin-top:10px"><button class="act" data-c>Pārbaudīt</button></div><div class="fb"></div>`;
+    const nz=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[¡!¿?.,]/g,"").trim();
+    c.querySelector("[data-c]").onclick=()=>{const ins=[...c.querySelectorAll("[data-g]")];let good=0,fill=0;ins.forEach(i=>{const v=nz(i.value);if(v)fill++;const ac=b.ans&&b.ans[i.dataset.g];const ok=ac?ac.map(nz).includes(v):!!v;i.style.background=!v?"#fffbe8":ok?"#bdecc9":"#f7c9c9";if(ok)good++});
+     const fb=c.querySelector(".fb");if(good==ins.length){fb.className="fb ok";fb.textContent="✅ ¡Todo bien! +1 ⭐";win(c,id)}else{fb.className="fb no";if(fill<ins.length){fb.textContent="Aizpildi visus laukus 🙂 ("+good+"/"+ins.length+")"}else{ins.forEach(i=>{const ac=b.ans&&b.ans[i.dataset.g];if(ac&&!ac.map(nz).includes(nz(i.value))){i.value=ac[0];i.style.background="#bdecc9"}});fb.textContent="❌ Pareizās atbildes ir ierakstītas ("+good+"/"+ins.length+" pareizi)"}}}}
+   else{c.innerHTML=head+au+`<div style="position:relative;max-width:${b.w}px"><img src="${b.img}" style="width:100%;display:block">`+b.bx.map(p=>`<span data-ms="${p[0]}" style="position:absolute;left:${p[1]/b.w*100}%;top:${p[2]/b.h*100}%"></span>`).join("")+`</div><button class="act" data-c style="margin-top:10px">¡Listo!</button><div class="fb"></div>`;c.querySelectorAll("[data-ms]").forEach(sp=>sp.appendChild(dd(b.o,sp.dataset.ms,true)));
+    c.querySelector("[data-c]").onclick=()=>{const fb=c.querySelector(".fb");if([...c.querySelectorAll(".dd")].every(x=>x.dataset.v)){fb.className="fb ok";fb.textContent="✅ ¡Muy bien! Tagad salīdzini kopā ar skolotāju. +1 ⭐";win(c,id)}else{fb.className="fb no";fb.textContent="Aizpildi visus laukumus a–h"}}}
+   const f=c.querySelector("[data-f]");if(f)f.onchange=e=>{c.querySelector("audio").src=URL.createObjectURL(e.target.files[0])}}
+  if(b.t=="match"){const R=shuffle(b.p.map(x=>x[1]));c.innerHTML=head+b.p.map((x,j)=>`<p>${x[0]} <span data-slot="${j}"></span></p>`).join("")+`<button class="act" data-c>Pārbaudīt</button><div class="fb"></div>`;
+   c.querySelectorAll("[data-slot]").forEach(sp=>sp.appendChild(dd(R,"elegir ▾")));
+   c.querySelector("[data-c]").onclick=()=>{const fb=c.querySelector(".fb");const sl=[...c.querySelectorAll(".dd")];let g=0;sl.forEach((x,j)=>{const ok=x.dataset.v==b.p[j][1];x.firstChild.style.background=!x.dataset.v?"":ok?"#bdecc9":"#f7c9c9";if(ok)g++});if(g==sl.length){fb.className="fb ok";fb.textContent="✅ ¡Genial! +1 ⭐";win(c,id)}else{fb.className="fb no";sl.forEach((x,j)=>{x.dataset.v=b.p[j][1];x.firstChild.textContent=b.p[j][1];x.firstChild.style.background="#bdecc9"});fb.textContent="❌ Pareizās atbildes ir parādītas ("+g+"/"+sl.length+")"}}}
+  app.appendChild(c)})}
+
+const C=(q,o,a,why,pic)=>({t:"ch",q,o,a,why,pic}),O=(w,why)=>({t:"ord",words:(Array.isArray(w)?w[0]:w).split(" "),a:w,why}),F=(q,st,ch,m)=>({t:"free",q,st,ch,m}),I=h=>({t:"info",h});
+
+const VIDEO="https://www.youtube.com/watch?v=M_0RYPjtMAI";
+const VB=`<div style="position:relative;padding-top:56.25%;margin:8px 0"><iframe src="https://www.youtube.com/embed/M_0RYPjtMAI" title="Go-karts" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px" allow="accelerometer;autoplay;clipboard-write;encrypted-media;picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="act" style="display:inline-block;text-decoration:none;font-size:16px" href="${VIDEO}" target="_blank" rel="noopener">▶ Abrir en YouTube</a>`;
+const COL=["rojo","negro","azul","blanco","verde","amarillo"];
+T[0]=[
+I("🏁 <b>Lección 1 · Bienvenidos a la pista</b> · 10 min<br>🔮 <b>Antes de ver</b>: vārdi un saruna."),
+{t:"match",q:"Salīdzini vārdus.",p:[["la pista","trase"],["el césped","zāliens"],["el paisaje","ainava"],["rojo","sarkans"],["negro","melns"],["el número","numurs"],["rápido","ātrs"]]},
+F("🗣 ¿Te gusta el karting? ¿Qué color te gusta?",["Me encanta ...","Mi color favorito es ...","Los go-karts son ..."],[...COL,"el karting","rápidos","divertidos"],"Me encanta el karting. Mi color favorito es el rojo. Los go-karts son rápidos."),
+I("👀 <b>Mientras ves</b> (el principio). "+VB),
+C("¿Dónde está Blippi?",["En una pista de go-karts","En un restaurante","En el colegio"],0,"La pista = trase.","🏞️"),
+C("¿Qué le encanta a Blippi?",["los go-karts","los aviones","el fútbol"],0,"Me encanta = man ļoti patīk.","❤️"),
+C("¿Cuál es el color principal del go-kart?",["azul","rojo","negro"],1,"Rojo = sarkans.","🔴"),
+C("El número del go-kart es el ...",["tres","cinco","ocho"],1,"«Tres cuatro cinco, pero es el cinco».","5️⃣"),
+C("Blippi dice: ¡Qué ___ tiene este go-kart!",["colores","casco","motor"],0,"¡Qué + vārds! = Cik...!","🎨"),
+I("💬 <b>Después</b>: runā un raksti."),
+F("🗣 Describe un go-kart: ¿de qué color es? ¿qué número tiene?",["Mi go-kart es ...","Su número es el ...","¡Qué ... !"],[...COL,"rápido","bonito","uno","dos","tres","cuatro","cinco"],"Mi go-kart es negro. Su número es el ocho. ¡Qué rápido!"),
+F("✍️ Escribe 2 frases sobre tu go-kart.",["Mi go-kart es ...","Es muy ..."],[...COL,"rápido","bonito","divertido"],"Mi go-kart es azul. Es muy rápido.")
+];
+T[1]=[
+I("🏎️ <b>Lección 2 · El go-kart</b> · 10 min<br>🔮 <b>Antes de ver</b>: daļas."),
+{t:"match",q:"Salīdzini vārdus.",p:[["el neumático / la rueda","riepa / ritenis"],["el motor","dzinējs"],["el asiento","sēdeklis"],["el volante","stūre"],["el pedal del freno","bremzes pedālis"],["acelerar","paātrināt"],["la gasolina","benzīns"],["el lodo","dubļi"]]},
+F("🗣 ¿Qué partes de un go-kart conoces? Dilas en español.",["Un go-kart tiene ...","Hay ... y ..."],["motor","volante","asiento","ruedas","pedal","freno"],"Un go-kart tiene motor, volante y asiento. Tiene cuatro ruedas."),
+I("👀 <b>Mientras ves</b> (explorar el go-kart). "+VB),
+{t:"gaps",q:"Klausies un aizpildi.",bank:["lodo","lisos","cadena","jala","cómodo","freno","acelerar","gasolina"],sz:9,lines:[["","Los neumáticos están cubiertos de {a} y polvo."],["","Son todos {b}: mejor para la velocidad."],["","Esta es una {c}: da la potencia a las ruedas."],["","Para encender el motor, se {d} hacia arriba."],["","El asiento parece muy {e}."],["","Un pedal es para el {f} y otro para {g}."],["","El motor necesita {h}."]],ans:{a:["lodo"],b:["lisos"],c:["cadena"],d:["jala","tira"],e:["cómodo"],f:["freno"],g:["acelerar"],h:["gasolina"]}},
+C("Cuando giras el volante, ...",["giran las ruedas","se apaga el motor","sale gasolina"],0,"Volante = stūre. Giran = griežas.","🛞"),
+O(["El motor necesita gasolina"],"necesita = vajag."),
+O(["Este es el pedal del freno"],"Este es = šis ir."),
+I("💬 <b>Después</b>: runā un raksti."),
+F("🗣 Enseña un go-kart a tu profe: ¿qué es esto? ¿para qué sirve?",["Este es el ...","Sirve para ...","Esta es la ..."],["volante","asiento","motor","freno","acelerar","girar","rueda","cadena"],"Este es el volante. Sirve para girar. Este es el freno. Sirve para parar."),
+F("✍️ Escribe 3 frases: partes del go-kart.",["Este es el ...","Esta es la ...","Tiene ..."],["volante","asiento","motor","ruedas","pedal"],"Este es el motor. Esta es la rueda. Tiene un asiento cómodo.")
+];
+T[2]=[
+I("🪖 <b>Lección 3 · El equipo de seguridad</b> · 10 min<br>🔮 <b>Antes de ver</b>: vārdi un frāze.<div class='ex'><b>Tienen que + infinitivo</b> = viņiem jādara. <b>para</b> + infinitivo = lai (mērķis).<br>Tengo que llevar un casco <b>para proteger</b> la cabeza.</div>"),
+{t:"match",q:"Salīdzini vārdus.",p:[["el casco","ķivere"],["los guantes","cimdi"],["las gafas de seguridad","aizsargbrilles"],["el equipo de seguridad","drošības ekipējums"],["la cabeza","galva"],["la cara","seja"],["tienen que llevar","viņiem jāvalkā"]]},
+F("🗣 Imagina: vas a correr en go-kart. ¿Qué tienes que llevar?",["Tengo que llevar ...","También ..."],["casco","guantes","gafas","ropa cómoda"],"Tengo que llevar un casco y guantes."),
+I("👀 <b>Mientras ves</b> (el equipo de seguridad). "+VB),
+{t:"match",q:"¿Para qué sirve? Salīdzini.",p:[["el casco","protege la cabeza"],["los guantes","ayudan a agarrar el volante"],["las gafas","protegen la cara del lodo"]]},
+{t:"gaps",q:"Aizpildi.",bank:["casco","guantes","gafas"],sz:8,lines:[["","Blippi tiene su {a} puesto."],["","Tiene sus {b} y sus {c} de seguridad."]],ans:{a:["casco"],b:["guantes"],c:["gafas"]}},
+C("¿Qué se olvida Blippi?",["encender el go-kart","su casco","sus guantes"],0,"Se olvida = aizmirst.","🔑"),
+O(["Tienen que llevar un casco"],"Tienen que = viņiem jā."),
+O(["Tengo que llevar guantes para agarrar el volante"],"para agarrar = lai satvertu."),
+I("💬 <b>Después</b>: runā un raksti."),
+F("🗣 Explica a tu profe: ¿qué tienes que llevar en el karting y para qué?",["Tengo que llevar ... para ...","También tengo que ..."],["casco","guantes","gafas","proteger la cabeza","agarrar el volante","ver bien"],"Tengo que llevar un casco para proteger la cabeza. También tengo que llevar guantes."),
+F("✍️ Escribe 2 frases: mi equipo de seguridad.",["Tengo que llevar ...","Sirve para ..."],["casco","guantes","gafas","proteger"],"Tengo que llevar un casco. Sirve para proteger la cabeza.")
+];
+T[3]=[
+I("🏆 <b>Lección 4 · ¡La carrera!</b> · 10 min<br>🔮 <b>Antes de ver</b>: frāzes."),
+{t:"match",q:"Salīdzini frāzes.",p:[["¿Cómo te llamas?","Kā tevi sauc?"],["¿Estás listo/a?","Vai esi gatavs/gatava?"],["¿Quién crees que ganará?","Kā domā, kurš uzvarēs?"],["¡Aquí voy!","Es dodos!"],["¡Qué divertido!","Cik jautri!"],["¡Buen trabajo!","Labs darbs!"]]},
+F("🗣 ¿Quién crees que gana siempre en karting? ¿Y tú?",["Yo creo que gana ...","Yo soy ..."],["rápido","rápida","yo","mi amigo","el rojo"],"Yo creo que gana el go-kart rojo. Yo soy muy rápido."),
+I("👀 <b>Mientras ves</b> (la carrera). "+VB),
+C("¿De qué color es el go-kart de Riley?",["negro","rojo","azul"],0,"Negro = melns. Su número es 589.","⚫"),
+C("¿Quiénes son los competidores de Blippi?",["Riley y Lincoln","Kylie y Max","Ana y Luis"],0,"Competidor = pretinieks.","🏁"),
+C("Todos están listos. ¿Qué dice Blippi?",["¡Encendamos esos motores!","¡Vamos a dormir!","¡Hasta mañana!"],0,"Encendamos = ieslēgsim.","🚦"),
+{t:"match",q:"¿En qué orden? Salīdzini.",p:[["Primero","Blippi explora el go-kart"],["Después","Se pone el equipo de seguridad"],["Luego","Conoce a Riley y a Lincoln"],["Al final","Corren la carrera"]]},
+I("💬 <b>Después</b>: runā un raksti."),
+F("🎭 Eres Blippi. Habla con Riley: ¿Cómo te llamas? ¿Estás listo? ¿Quién crees que ganará?",["Hola, ¿cómo te llamas?","¿Estás listo/a?","Yo creo que ...","¡Buen trabajo!"],["Riley","Lincoln","listo","lista","ganará","rápido"],"Hola, ¿cómo te llamas? ¿Estás lista? Yo creo que gana Riley. ¡Buen trabajo!"),
+F("🗣 Cuenta el vídeo en 3 frases: primero, después, al final.",["Primero Blippi ...","Después ...","Al final ..."],["explora","se pone","corre","el casco","el go-kart","la carrera"],"Primero Blippi explora el go-kart. Después se pone el casco. Al final corre la carrera."),
+F("✍️ Mi día de karting: escribe 4 frases (color, equipo, carrera).",["Mi go-kart es ...","Tengo que llevar ...","Me encanta ...","¡Qué ...!"],[...COL,"casco","guantes","la carrera","divertido"],"Mi go-kart es rojo. Tengo que llevar casco y guantes. Me encanta la carrera. ¡Qué divertido!")
+];
+const NAMES=["1 🏁 La pista","2 🏎️ El go-kart","3 🪖 Seguridad","4 🏆 La carrera"];
+NAMES.forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{render(i);scrollTo(0,0)};document.getElementById("nav").appendChild(b)});
+{const h=parseInt((location.hash.match(/l(\d)/)||[])[1]);render(h>=1&&h<=4?h-1:0)}
+</script></body></html>

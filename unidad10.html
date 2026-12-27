@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd23f">
+<title>Unidad 10 · ¿Se hunde o flota?</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#ffd23f;--ink:#2b2118;--orange:#c2410c;--card:#fff;--ok:#15803d;--bad:#b91c1c;--line:#f0e2a8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--sun);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:19px;line-height:1.5;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:700px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(2rem,8vw,3rem);line-height:1.05;margin:8px 0;font-weight:900}
+h2{margin:0 0 8px;font-size:1.5rem}
+.back{color:var(--ink);font-weight:700}
+.sub{font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.tab{border:3px solid var(--ink);background:var(--card);color:var(--ink);border-radius:16px;padding:8px 2px;font:inherit;font-weight:900;font-size:.8rem;cursor:pointer;min-height:56px}
+.tab b{display:block;font-size:1.25rem}
+.tab.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+.tab.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+section{display:none;background:var(--card);border-radius:26px;padding:22px 18px;margin-bottom:16px}
+section.show{display:block}
+.task{border-left:6px solid var(--orange);background:#fff4cf;border-radius:0 12px 12px 0;padding:8px 12px;margin:14px 0}
+.b{font:inherit;font-weight:900;border:0;border-radius:999px;padding:12px 24px;background:var(--orange);color:#fff;cursor:pointer;min-height:48px}
+.b.alt{background:#fff;color:var(--ink);border:3px solid var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.timer{font-size:1.9rem;font-weight:900;font-variant-numeric:tabular-nums;min-width:90px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;margin:10px 0}
+.fc{border:3px solid var(--line);border-radius:18px;min-height:100px;padding:8px;background:#fffdf3;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-align:center}
+.fc .e{font-size:2.1rem;display:block}
+.fc.flip{background:var(--orange);color:#fff;border-color:var(--orange)}
+.q{border:3px solid var(--line);border-radius:16px;padding:10px;margin:10px 0}
+.q .t{font-weight:900;margin-bottom:6px}
+.res{font-weight:900;margin-top:6px;min-height:1.4em}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.pred{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;border-bottom:2px solid var(--line);padding:8px 0}
+.pred .e{font-size:1.8rem}
+.pred .row{grid-column:1/-1}
+.sel{outline:4px solid var(--ink)}
+.box{background:#fff4cf;border-radius:16px;padding:10px 14px;margin:10px 0}
+.video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;margin:12px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.score{font-size:1.3rem;font-weight:900}
+.nav{display:flex;justify-content:space-between;gap:8px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Uz sākumu</a>
+<h1>🌊 Unidad 10 · ¿Se hunde o flota?</h1>
+<p class="sub">Blippi: grimst vai peld? 4 nodarbības · kopā 60 min</p>
+<div class="tabs" id="tabs"></div>
+
+<section id="l1">
+<h2>1 · Pirms skatīšanās <small>(15 min)</small></h2>
+<div class="task">Nospied kartīti: spāņu vārds → latviešu vārds. Pasaki vārdu skaļi!</div>
+<div class="vocab" id="vocab"></div>
+<div class="task"><b>¿Qué falta?</b> Paskaties prom no ekrāna. Skolotāja aizklāj vienu bildi. Tu saki: “Falta la piedra.”</div>
+<div class="task"><b>Prognoze:</b> ko tu domā? <i>Creo que se hunde</i> vai <i>Creo que flota</i>?</div>
+<div id="preds"></div>
+<div class="row" style="margin-top:12px"><span class="timer" id="t0">15:00</span><button class="b" data-t="0" data-m="15">Sākt</button><button class="b alt" data-t="0" data-r="1">No jauna</button></div>
+</section>
+
+<section id="l2">
+<h2>2 · Skatīšanās laikā <small>(20 min)</small></h2>
+<div class="video"><iframe src="https://www.youtube.com/embed/n7Fk4ydtgiU" title="Blippi: hundir o flotar" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<p><a href="https://www.youtube.com/watch?v=n7Fk4ydtgiU" target="_blank" rel="noopener">Atvērt video YouTube</a></p>
+<div class="task"><b>1. daļa (4 min):</b> skaties un klausies. Kad dzirdi priekšmetu, pasaki to skaļi (“¡La brocha!”). Skolotāja to atzīmē.</div>
+<div class="vocab" id="hear"></div>
+<div class="task"><b>2. daļa (5 min):</b> priekšmeti nonāk ūdenī. Pēc katra atbildi vienā vārdā: <i>flota</i> vai <i>se hunde</i>. Par katru pareizu atbildi ⭐.</div>
+<div class="row"><button class="b alt" id="sm">−</button><span class="score">⭐ <span id="stars">0</span></span><button class="b" id="sp">+1 ⭐</button></div>
+<div class="task"><b>3. daļa (4 min):</b> ¿Verdadero o falso? Atbildi skaļi: “verdadero” vai “falso”.</div>
+<div id="tf"></div>
+<div class="box">🥤 <b>Pauze (2 min):</b> padzer ūdeni, paskaties prom no ekrāna vai atmini mīklu. Tu izvēlies!</div>
+<div class="row"><span class="timer" id="t1">20:00</span><button class="b" data-t="1" data-m="20">Sākt</button><button class="b alt" data-t="1" data-r="1">No jauna</button></div>
+</section>
+
+<section id="l3">
+<h2>3 · Pēc skatīšanās <small>(10 min)</small></h2>
+<button class="b" id="check">Pārbaudi savas prognozes</button>
+<div id="checkout" class="res"></div>
+<div class="box"><b>Svarīgi teikumi</b><br>
+<b>Es pesado</b> = smags · <b>Es ligero</b> = viegls<br>
+<b>Se hunde</b> = grimst · <b>Flota</b> = peld<br>
+<b>¿Qué crees?</b> → <b>Creo que…</b><br>
+<b>…porque es pesado / ligero.</b> = jo tas ir smags / viegls</div>
+<div class="task"><b>Papildini teikumu:</b></div>
+<div id="gaps"></div>
+<div class="task"><b>Es de… (No kā tas ir?)</b> Pasaki materiālu un rezultātu: “Es de madera. Flota.” / “Es de metal. Se hunde.”</div>
+<div id="mat"></div>
+<div class="row" style="margin-top:12px"><span class="timer" id="t2">10:00</span><button class="b" data-t="2" data-m="10">Sākt</button><button class="b alt" data-t="2" data-r="1">No jauna</button></div>
+</section>
+
+<section id="l4">
+<h2>4 · ¡Hablamos! <small>(15 min)</small></h2>
+<div class="task"><b>¡Soy el presentador!</b> Tu esi Blippi. Skolotāja nosauc 4 jaunus priekšmetus (moneda, lápiz, hoja, esponja…). Tu paskaidro ar materiālu.</div>
+<div class="box">“Es una moneda. Es de metal. Es pesada. <b>Creo que</b> se hunde.”<br>“Es un lápiz. Es de madera. Flota.”</div>
+<div class="box"><b>Mini prezentācija:</b> “¡Hola! Hoy vamos a jugar a hundir o flotar…”</div>
+<div class="box" id="spk"></div>
+<p>Grūtāk: “La piedra es más pesada que la pelota.”</p>
+<div class="row"><span class="timer" id="t3">15:00</span><button class="b" data-t="3" data-m="15">Sākt</button><button class="b alt" data-t="3" data-r="1">No jauna</button></div>
+<div class="box" style="text-align:center"><div style="font-size:2rem">🏆</div><b>¡Muy bien! Tu runāji spāņu valodā!</b></div>
+</section>
+
+<div class="nav"><button class="b alt" id="prev">← Atpakaļ</button><button class="b" id="next">Tālāk →</button></div>
+</main>
+<script>
+const BR="<svg width='34' height='34' viewBox='0 0 40 40'><rect x='17' y='2' width='6' height='20' rx='3' fill='#a0662b'/><rect x='12' y='20' width='16' height='6' fill='#999'/><path d='M11 26h18l-2 12H13z' fill='#e0a030'/></svg>";
+const V=[["🪨","la piedra","akmens"],["⚽","la pelota","bumba"],["🌼","el diente de león","pieneņe"],["💿","el CD","disks"],[BR,"la brocha","ota"],["🕶️","las gafas","brilles"],["🧴","el pegamento","līme"],["🌲","la semilla de pino","priedes sēkla"],["💧","el agua","ūdens"],["⬇️","hundirse","grimt"],["⬆️","flotar","peldēt"],["🏋️","pesado","smags"],["🪶","ligero","viegls"],["🌬️","el aire","gaiss"],["🪵","la madera","koks"],["🔩","el metal","metāls"],["🧸","el plástico","plastmasa"],["📄","el papel","papīrs"]];
+const A=["h","f","f","h","f","h","f","f"];
+const $=i=>document.getElementById(i);
+let cur=0,done={},pred={};
+const L=["Antes","Mientras","Después","Hablamos"];
+function show(n){cur=Math.max(0,Math.min(3,n));for(let i=0;i<4;i++)$("l"+(i+1)).classList.toggle("show",i===cur);draw();window.scrollTo(0,0);try{history.replaceState(null,"","#l"+(cur+1))}catch(e){}}
+function draw(){$("tabs").innerHTML=L.map((x,i)=>`<button class="tab${i===cur?" on":""}${done[i]?" done":""}" data-i="${i}"><b>${done[i]?"✓":i+1}</b>${x}</button>`).join("");
+ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(+b.dataset.i))}
+$("prev").onclick=()=>show(cur-1);
+$("next").onclick=()=>{done[cur]=true;show(cur+1)};
+$("vocab").innerHTML=V.map(v=>`<button class="fc"><span class="e">${v[0]}</span><span class="w">${v[1]}</span></button>`).join("");
+document.querySelectorAll("#vocab .fc").forEach((b,i)=>{let f=false;b.onclick=()=>{f=!f;b.classList.toggle("flip",f);b.querySelector(".w").textContent=f?V[i][2]:V[i][1]}});
+$("preds").innerHTML=V.slice(0,8).map((v,i)=>`<div class="pred"><span class="e">${v[0]}</span><b>${v[1]}</b><div class="row"><button class="b alt" data-i="${i}" data-p="h">⬇️ se hunde</button><button class="b alt" data-i="${i}" data-p="f">⬆️ flota</button></div></div>`).join("");
+document.querySelectorAll("#preds button").forEach(b=>b.onclick=()=>{pred[b.dataset.i]=b.dataset.p;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")});
+$("hear").innerHTML=V.slice(0,8).map(v=>`<button class="fc" style="min-height:70px"><span class="e" style="font-size:1.6rem">${v[0]}</span>${v[1]}</button>`).join("");
+document.querySelectorAll("#hear .fc").forEach(b=>b.onclick=()=>b.classList.toggle("flip"));
+let st=0;$("sp").onclick=()=>{st++;$("stars").textContent=st};$("sm").onclick=()=>{st=Math.max(0,st-1);$("stars").textContent=st};
+function quiz(id,items){const el=$(id);el.innerHTML=items.map((q,k)=>`<div class="q"><div class="t">${q.t}</div><div class="row">${q.o.map((o,j)=>`<button class="b alt" data-k="${k}" data-j="${j}">${o}</button>`).join("")}</div><div class="res"></div></div>`).join("");
+ el.querySelectorAll("button").forEach(b=>b.onclick=()=>{const q=items[b.dataset.k],r=b.closest(".q").querySelector(".res"),g=+b.dataset.j===q.a;r.className="res "+(g?"ok":"bad");r.textContent=g?"✅ ¡Muy bien!":"❌ Vēlreiz."})}
+const VF=["Verdadero","Falso"],FH=["Flota","Se hunde"];
+const tf=(t,a)=>({t,o:VF,a});
+quiz("tf",[tf("Las piedras flotan.",1),tf("Las pelotas están llenas de aire.",0),tf("El CD se hunde.",0),tf("La brocha flota.",0),tf("El agua se vuelve verde al final.",0),tf("Las gafas se hunden.",0),tf("El pegamento flota.",0),tf("Las semillas de pino se hunden.",1),tf("Los dientes de león flotan.",0),tf("La piedra es ligera.",1),tf("La pelota es pesada.",1),tf("El CD flota.",1),tf("El agua es verde al principio.",1),tf("Hay un camión al final.",0),tf("Las piedras son pesadas.",0)]);
+quiz("gaps",[{t:"La piedra es ______ y se hunde.",o:["pesada","ligera"],a:0},{t:"La pelota es ligera y ______.",o:["flota","se hunde"],a:0},{t:"El CD ______ hasta el fondo.",o:["flota","se hunde"],a:1},{t:"¿Qué crees? ______ que flota.",o:["Creo","Tengo"],a:0},{t:"Flota ______ es ligero.",o:["porque","pero"],a:0}]);
+quiz("mat",[{t:"Es de madera.",o:FH,a:0},{t:"Es de metal.",o:FH,a:1},{t:"Es de piedra.",o:FH,a:1},{t:"Es de papel.",o:FH,a:0},{t:"Es una pelota de plástico con aire.",o:FH,a:0}]);
+$("spk").innerHTML=[1,2,3,4].map(n=>`<label><input type="checkbox"> Priekšmets ${n}: prognoze un rezultāts pateikti</label><br>`).join("")+`<label><input type="checkbox"> Mini prezentācija ierakstīta 🎥</label>`;
+$("check").onclick=()=>{let ok=0,n=0;for(let i=0;i<8;i++)if(pred[i]){n++;if(pred[i]===A[i])ok++}
+ $("checkout").className="res "+(ok>=n/2?"ok":"bad");$("checkout").textContent=n?`Tengo ${ok} de ${n}`+(ok===n?" 🎉":" 👍"):"Vispirms izdari prognozes 1. nodarbībā."};
+const T={},M=[15,20,10,15];
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const k=b.dataset.t;clearInterval(T[k]);const f=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+ if(b.dataset.r){$("t"+k).textContent=f(M[k]*60);return}
+ let s=+b.dataset.m*60;T[k]=setInterval(()=>{s--;$("t"+k).textContent=f(s);if(s<=0){clearInterval(T[k]);$("t"+k).textContent="⏰"}},1000)});
+const h=(location.hash||"").match(/^#l([1-4])$/);show(h?+h[1]-1:0);
+</script>
+<script src="seguimiento.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boris y Rufus · T1 E1 · Carrera de bits</title>
+<style>
+:root{--bg:#0f1226;--card:#1a1f3d;--ink:#f3f5ff;--mut:#9fa8d8;--a:#00e5ff;--b:#ffd23f;--ok:#2ee6a0;--no:#ff5c7a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:17px}
+header{padding:22px 14px;text-align:center;background:linear-gradient(135deg,#3a1c8f,#0aa5d6)}
+header h1{margin:0;font-size:1.7rem}
+.hud{position:sticky;top:0;z-index:5;background:#0f1226ee;padding:8px 14px;border-bottom:2px solid var(--a)}
+.bar{height:12px;background:#2b3263;border-radius:8px;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .4s}
+#rank{font-weight:700;color:var(--b);display:flex;justify-content:space-between;margin-bottom:4px}
+main{max-width:720px;margin:auto;padding:10px 14px 40px}
+section{background:var(--card);border:2px solid #2b3263;border-radius:18px;padding:16px;margin:16px 0}
+h2{margin:0 0 4px;color:var(--a);font-size:1.25rem}
+.t{color:var(--mut);margin:0 0 10px;font-size:.95rem}
+.q{margin:12px 0;padding-top:10px;border-top:1px dashed #3a4280}
+.q p{margin:0 0 8px;font-weight:700}
+.o{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border:2px solid #4450a0;border-radius:12px;background:#222850;color:var(--ink);font-size:1rem;cursor:pointer}
+.o:active{transform:scale(.98)}
+.o.ok{border-color:var(--ok);background:#2ee6a033}.o.no{border-color:var(--no);background:#ff5c7a33}
+.rv{margin-top:10px;padding:9px 14px;border:0;border-radius:20px;background:var(--b);color:#222;font-weight:700;font-size:.95rem;cursor:pointer}
+.w{display:inline-block;background:var(--b);color:#222;border-radius:14px;padding:2px 10px;font-weight:700}
+details{background:#222850;border-radius:12px;margin:8px 0;padding:10px 12px;border:2px solid #4450a0}
+summary{font-weight:700;cursor:pointer;color:var(--b)}
+details p{margin:8px 0 0}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+td{padding:7px 8px;border-bottom:1px solid #3a4280}td:last-child{color:var(--b);font-weight:700}
+.ex{background:#222850;border-left:4px solid var(--a);padding:8px 12px;border-radius:8px;margin:6px 0}
+ol li{margin:8px 0}
+</style></head><body>
+<header><p style="margin:0 0 4px;font-weight:700"><a href="index.html" style="color:#fff">← Inicio</a></p><h1>🏁 Carrera de bits</h1><p style="margin:4px 0 0;font-weight:700">Boris y Rufus · Temporada 1 · Episodio 1</p><p style="margin:2px 0 0">¡Atrapados en el celular! Misión de español · ¡gana puntos!</p></header>
+<div class="hud"><div id="rank"><span id="rk">🐣 Novato</span><span id="xp">0 XP</span></div><div class="bar"><div id="fill"></div></div></div>
+<main>
+
+<section id="m1"><h2>🎬 Misión 1: Antes de ver</h2><p class="t">Habla con tu profe.</p>
+<ol><li>¿Qué es una lámpara de lava?</li><li>Hay un genio y 3 deseos. ¿Qué pides?</li><li>¿Cómo se llaman las mascotas de la escena?</li><li>¿Qué pasa si entras en un celular? 📱</li></ol></section>
+
+<section id="m2"><h2>📚 Misión 2: Palabras</h2><p class="t">¿Qué significa?</p><div id="vocab"></div></section>
+
+<section id="m3"><h2>👀 Misión 3: ¿Verdadero o falso?</h2><p class="t">Mira la escena y responde.</p><div id="tf"></div></section>
+
+<section id="m4"><h2>🗣️ Misión 4: ¿Quién lo dice?</h2><div id="who"></div></section>
+
+<section id="m5"><h2>💬 Misión 5: Frases útiles</h2><p class="t">Toca la frase para ver qué significa.</p>
+<details><summary>¿Cómo hicimos para vivir sin eso?</summary><p>Ahora la cosa es muy útil. No podemos vivir sin ella.</p></details>
+<details><summary>Hacer el ridículo</summary><p>Hacer algo que da vergüenza delante de todos 😳</p></details>
+<details><summary>¡Sácanos de aquí!</summary><p>¡Queremos salir ya!</p></details>
+<details><summary>Tu deseo es una orden</summary><p>Hago lo que me pides.</p></details>
+<details><summary>Para siempre</summary><p>Nunca termina. 24 horas, todos los días.</p></details>
+<details><summary>Mira el lado bueno</summary><p>Piensa en lo positivo 👍</p></details>
+<details><summary>Confío en ti</summary><p>Creo que lo vas a hacer bien.</p></details>
+<p class="t" style="margin-top:14px"><b>Completa:</b></p><div id="fr"></div></section>
+
+<section id="m6"><h2>🧠 Misión 6: Gramática A1</h2>
+<h3 style="color:var(--b);margin:6px 0">Verbo ESTAR (lugar y cómo estoy)</h3>
+<table><tr><td>yo</td><td>estoy</td></tr><tr><td>tú</td><td>estás</td></tr><tr><td>él / ella</td><td>está</td></tr><tr><td>nosotros</td><td>estamos</td></tr><tr><td>ellos</td><td>están</td></tr></table>
+<div class="ex">📍 «Estamos dentro de internet.»</div>
+<div class="ex">📍 «¿Dónde estás, genio?»</div>
+<div class="ex">📍 «Jennifer está aquí.»</div>
+<div id="est"></div>
+<h3 style="color:var(--b);margin:16px 0 6px">Verbo QUERER + verbo (infinitivo)</h3>
+<table><tr><td>yo</td><td>quiero</td></tr><tr><td>tú</td><td>quieres</td></tr><tr><td>él / ella</td><td>quiere</td></tr><tr><td>nosotros</td><td>queremos</td></tr><tr><td>ellos</td><td>quieren</td></tr></table>
+<div class="ex">🎯 «No quiero salir.»</div>
+<div class="ex">🎯 «Queremos salir de aquí.»</div>
+<div id="qui"></div></section>
+
+<section id="m7"><h2>🏆 Misión final: Habla</h2>
+<ol><li>Tienes un genio. Di 3 deseos: «Quiero…»</li><li>Cuenta la historia: primero… después… al final…</li><li>¿Dónde estás ahora? ¿Cómo estás? Usa ESTAR.</li><li>¿Qué quiere Rufus? ¿Qué quiere Boris?</li></ol></section>
+</main>
+<script>
+const D={
+vocab:[["Un deseo","Algo que quieres mucho","Una lámpara","Un animal"],["Una mascota","Un animal de tu casa","Un teléfono","Una comida"],["Atrapado","No puedes salir","Muy feliz","Muy rápido"],["La contraseña","Palabras secretas para entrar","Un video","Un regalo"],["Subir un video","Ponerlo en internet","Borrarlo","Comerlo"],["Un monstruo","Un ser grande y peligroso","Un amigo","Una lámpara"]],
+tf:[["Boris compra una lámpara de lava.",0],["Alguien sube un video de Enzo a internet.",1],["Los amigos están dentro del celular.",1],["El genio los saca de internet enseguida.",0],["Leopoldo quiere salir de internet.",0],["Al final tienen que vencer a un monstruo.",1]],
+who:[["«¡Es nuestro fin! ¡Genio! ¿Dónde estás?»",["Boris","Jennifer","Enzo"],0],["«Tu deseo es una orden.»",["Leopoldo","El genio","Jennifer"],1],["«Si no encontramos el video, vamos a estar aquí para siempre.»",["Rufus","Leopoldo","Enzo"],0],["«Yo no quiero salir de aquí.»",["Boris","Leopoldo","El genio"],1]],
+fr:[["¡Sácanos ___ aquí!",["de","en","a"],0],["Vamos a estar aquí ___ siempre.",["por","para","con"],1],["Mira el ___ bueno.",["lado","día","video"],0],["Es un video de Enzo haciendo el ___.",["ridículo","genio","deseo"],0]],
+est:[["Yo ___ en casa.",["estoy","está","estás"],0],["¿Dónde ___ tú?",["estás","estamos","están"],0],["Jennifer ___ aquí.",["estoy","está","estamos"],1],["Nosotros ___ dentro del celular.",["estamos","están","estás"],0],["Rufus y Boris ___ atrapados.",["está","estás","están"],2]],
+qui:[["Yo ___ salir.",["quiero","quiere","quieres"],0],["Leopoldo ___ quedarse.",["quiero","quiere","queremos"],1],["Nosotros ___ el video.",["quieren","queremos","quieres"],1],["¿Tú ___ un deseo?",["quieres","quiere","quieren"],0]]};
+let xp=0;const total=29*10;
+function up(){document.getElementById('xp').textContent=xp+' XP';document.getElementById('fill').style.width=Math.min(100,xp/total*100)+'%';
+const r=xp<60?'🐣 Novato':xp<150?'🧭 Explorador':xp<240?'💻 Hacker':'🧞 Maestro del genio';document.getElementById('rk').textContent=r}
+function build(id,items,mk){const c=document.getElementById(id);items.forEach(it=>{const [txt,opts,ans]=mk(it);const q=document.createElement('div');q.className='q';q.dataset.a=ans;q.innerHTML='<p>'+txt+'</p>';
+opts.forEach((o,i)=>{const b=document.createElement('button');b.className='o';b.textContent=o;b.onclick=()=>{if(q.dataset.done)return;q.dataset.done=1;const ok=i===ans;b.classList.add(ok?'ok':'no');if(!ok)q.querySelectorAll('.o')[ans].classList.add('ok');if(ok){xp+=10;up()}};q.appendChild(b)});c.appendChild(q)});
+const r=document.createElement('button');r.className='rv';r.textContent='👀 Ver respuestas';r.onclick=()=>c.querySelectorAll('.q').forEach(q=>{if(!q.dataset.done){q.dataset.done=1;q.querySelectorAll('.o')[q.dataset.a].classList.add('ok')}});c.appendChild(r)}
+build('vocab',D.vocab,v=>{const o=[v[1],v[2],v[3]];const k=(v[0].length)%3;const r=o.slice();[r[0],r[k]]=[r[k],r[0]];return['<span class="w">'+v[0]+'</span>',r,r.indexOf(v[1])]});
+build('tf',D.tf,v=>[v[0],['✅ Verdadero','❌ Falso'],v[1]?0:1]);
+['who','fr','est','qui'].forEach(k=>build(k,D[k],v=>v));
+</script></body></html>

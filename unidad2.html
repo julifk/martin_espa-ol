@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="es" data-seg-own><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unidad 2 · Misión primer cole</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light;--bg:#E8F3FF;--dot:#CFE3FA;--surface:#FFFFFF;--ink:#1D1B4B;--muted:#55598A;--line:#C5D3EC;--pop:#1D1B4B;--on:#1D1B4B;
+--c1:#2ED3C6;--c1s:#D3F7F3;--c2:#A58BFF;--c2s:#E9E2FF;--c3:#FF8A65;--c3s:#FFE3D9;--c4:#58D27B;--c4s:#D9F6E2;
+--sun:#FFC933;--ok:#14864B;--ok-soft:#D6F5DF;--oops:#B84E12;--oops-soft:#FFE5D2;
+--f-display:"Baloo 2",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible",system-ui,sans-serif;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17143F;--dot:#201C57;--surface:#25215F;--ink:#F3F2FF;--muted:#B9B7E6;--line:#3D3993;--pop:#07061F;--c1s:#164F5C;--c2s:#3A2F78;--c3s:#6A3426;--c4s:#1D5236;--ok:#5BE39A;--ok-soft:#1B4A33;--oops:#FFAA6B;--oops-soft:#5A3418;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);background-image:radial-gradient(var(--dot) 2.5px,transparent 2.5px);background-size:30px 30px;color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.45;padding-inline:16px;padding-block:0 48px}
+[hidden]{display:none!important}
+.wrap{max-width:900px;margin-inline:auto}
+header.top{display:flex;align-items:center;gap:10px;padding-block:14px;flex-wrap:wrap}
+.logo{font-size:2.6rem;line-height:1;display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-6deg)}}
+header.top h1{font-family:var(--f-display);font-weight:800;font-size:1.7rem;margin:0;flex:1;min-width:150px;line-height:1}
+header.top h1 small{display:block;font-family:var(--f-body);font-weight:700;font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:54px;padding:8px 20px;border-radius:16px;border:3px solid var(--pop);background:var(--surface);font-weight:700;font-size:1.05rem;box-shadow:0 4px 0 var(--pop);transition:transform .08s,box-shadow .08s;text-decoration:none;color:var(--ink)}
+.btn:active:not([disabled]){transform:translateY(3px);box-shadow:0 1px 0 var(--pop)}
+.btn.go{background:var(--sun);color:#1D1B4B}
+.btn.sea{background:var(--lc,var(--c1));color:#1D1B4B}
+.btn.small{min-height:44px;padding:4px 14px;font-size:.95rem;border-radius:14px}
+.btn.ghost{box-shadow:none;border-color:var(--line);background:transparent}
+.btn[disabled]{opacity:.5;cursor:default}
+#cfg{background:var(--surface);border:3px solid var(--pop);border-radius:18px;padding:8px 14px;margin-bottom:12px}
+#cfg summary{cursor:pointer;font-weight:700}
+#cfg .r{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin-top:10px}
+#cfg select{max-width:260px;padding:6px;font:inherit;border-radius:10px}
+#cfg input[type=range]{width:130px}
+.tip{background:var(--surface);border:3px dashed var(--pop);border-radius:18px;padding:12px 16px;margin:8px 0 16px;font-size:.95rem}
+.hello{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.hello .bubble{background:var(--surface);border:3px solid var(--pop);border-radius:20px;padding:10px 16px;font-family:var(--f-display);font-weight:600;font-size:1.25rem;line-height:1.2;box-shadow:0 4px 0 var(--pop)}
+.hello .mascot{font-size:4rem;line-height:1;animation:bob 2.4s ease-in-out infinite}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.lcard{text-align:left;background:var(--lcs);border:3px solid var(--pop);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0;box-shadow:0 7px 0 var(--pop);transition:transform .1s}
+.lcard:hover{transform:translateY(-3px)}
+.lcard:active{transform:translateY(4px);box-shadow:0 2px 0 var(--pop)}
+.lcard .top{display:flex;align-items:center;gap:12px}
+.lcard .ico{width:72px;height:72px;border-radius:22px;background:var(--lc);border:3px solid var(--pop);display:grid;place-items:center;font-size:2.6rem;flex:none}
+.lcard .n{font-family:var(--f-display);font-weight:800;font-size:.95rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.lcard h2{font-family:var(--f-display);font-weight:800;font-size:1.55rem;margin:0;line-height:1.05}
+.lcard p{margin:0;color:var(--ink);font-size:1rem}
+.bar{height:14px;background:var(--surface);border:3px solid var(--pop);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--lc);width:0;transition:width .4s}
+.lhead{display:flex;align-items:center;gap:14px;background:var(--lcs);border:3px solid var(--pop);border-radius:26px;padding:16px;margin-block:8px 6px;box-shadow:0 6px 0 var(--pop)}
+.lhead .ico{width:84px;height:84px;border-radius:24px;background:var(--lc);border:3px solid var(--pop);display:grid;place-items:center;font-size:3rem;flex:none}
+.lhead h2{font-family:var(--f-display);font-weight:800;font-size:1.7rem;margin:0;line-height:1}
+.lhead p{margin:4px 0 0;color:var(--ink)}
+.sec{font-family:var(--f-display);font-weight:800;font-size:1.35rem;margin:22px 0 6px}
+.phase{font-family:var(--f-display);font-weight:800;font-size:1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 2px}
+.phase small{font-family:var(--f-body);font-weight:700;text-transform:none;letter-spacing:0}
+.path{display:flex;flex-direction:column;gap:12px;margin-block:8px}
+.step{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:3px solid var(--pop);border-radius:20px;padding:10px 14px;min-width:0;box-shadow:0 4px 0 var(--pop);transition:transform .08s}
+.step:hover{transform:translateY(-2px)}
+.step:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pop)}
+.step .bub{flex:none;width:54px;height:54px;border-radius:50%;background:var(--lc);border:3px solid var(--pop);display:grid;place-items:center;font-size:1.7rem}
+.step.done{background:var(--lcs)}
+.step.next{outline:4px solid var(--sun);outline-offset:2px}
+.step .t{flex:1;min-width:0}
+.step .t b{display:block;font-family:var(--f-display);font-weight:600;font-size:1.2rem;line-height:1.15}
+.step .t span{color:var(--muted);font-size:.9rem}
+.stars{letter-spacing:2px;color:var(--sun);font-size:1.5rem;white-space:nowrap;-webkit-text-stroke:1px var(--pop)}
+.stars .off{color:var(--surface)}
+.pgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.pcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:var(--pc);border:3px solid var(--pop);border-radius:20px;padding:14px 8px;min-height:120px;box-shadow:0 5px 0 var(--pop);color:#1D1B4B;transition:transform .08s}
+.pcard:hover{transform:translateY(-3px) rotate(-1deg)}
+.pcard:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pop)}
+.pcard .e{font-size:2.6rem;line-height:1}
+.pcard b{font-family:var(--f-display);font-weight:800;font-size:1.05rem;line-height:1.1}
+.card{background:var(--surface);border:3px solid var(--pop);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0;box-shadow:0 7px 0 var(--pop);margin-bottom:14px}
+.card::before{content:"";display:block;height:12px;border-radius:99px;background:var(--lc,var(--c1));border:3px solid var(--pop);margin:-6px -6px 0}
+.card h3{margin:0;font-family:var(--f-display);font-weight:800;font-size:1.3rem}
+.pic{font-size:6rem;line-height:1;text-align:center;filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}
+.sv{display:inline-block;line-height:0;vertical-align:middle}
+.sv svg{width:1em;height:1em;display:block}
+.qtext{font-family:var(--f-display);font-weight:600;font-size:1.6rem;line-height:1.2;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0;font-size:1rem;font-weight:700}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.opt{min-height:64px;padding:10px 14px;border-radius:18px;border:3px solid var(--pop);background:var(--bg);font-weight:700;font-size:1.15rem;text-align:center;box-shadow:0 4px 0 var(--pop);transition:transform .08s;display:flex;align-items:center;justify-content:center;gap:4px}
+.opt.pic{font-size:3.6rem;min-height:100px;line-height:1}
+.opts:has(.opt.pic){grid-template-columns:repeat(auto-fit,minmax(min(46%,150px),1fr))}
+.opt:hover:not([disabled]){background:var(--lcs,var(--c1s))}
+.opt:active:not([disabled]){transform:translateY(3px);box-shadow:0 1px 0 var(--pop)}
+.opt.ok{background:var(--ok-soft);color:var(--ok)}
+.opt.no{background:var(--oops-soft);color:var(--oops)}
+.fb{border:3px solid var(--pop);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.no{background:var(--oops-soft);color:var(--oops)}
+.fb .big{font-family:var(--f-display);font-weight:800;font-size:1.8rem;line-height:1}
+.fb .lv{font-weight:700}
+.fb p{margin:0;color:var(--ink);font-size:1.05rem}
+.prog{margin-bottom:12px}
+.prog .dots{display:flex;gap:5px;min-width:0}
+.prog .dots i{flex:1;height:14px;border-radius:9px;background:var(--surface);border:3px solid var(--pop)}
+.prog .dots i.on{background:var(--lc,var(--c1))}
+.prog .dots i.cur{background:var(--sun)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;min-height:66px;padding:10px;border-radius:18px;border:3px dashed var(--line)}
+.tile{min-height:50px;padding:6px 16px;border-radius:14px;border:3px solid var(--pop);background:var(--c1s);font-weight:700;font-size:1.15rem;box-shadow:0 3px 0 var(--pop)}
+.ans .tile{background:var(--sun);color:#1D1B4B}
+input.txt{width:100%;min-height:60px;font:inherit;font-size:1.3rem;padding:8px 14px;border-radius:16px;border:3px solid var(--pop);background:var(--bg);color:var(--ink)}
+.mcols{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.mcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.mitem{min-height:60px;padding:8px 10px;border-radius:16px;border:3px solid var(--pop);background:var(--bg);font-weight:700;font-size:1.05rem;overflow-wrap:anywhere;box-shadow:0 3px 0 var(--pop)}
+.mitem.big{font-size:2.2rem}
+.mitem.sel{background:var(--sun);color:#1D1B4B}
+.mitem.ok{background:var(--ok-soft);color:var(--ok);box-shadow:none}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.big-do{font-family:var(--f-display);font-weight:600;font-size:2rem;line-height:1.2;text-align:center;margin:0;text-wrap:balance}
+.timer{font-family:var(--f-display);font-weight:800;font-size:3.6rem;text-align:center;font-variant-numeric:tabular-nums;line-height:1}
+.numfront{font-family:var(--f-display);font-weight:800;font-size:5rem;text-align:center;line-height:1;color:var(--lc,var(--c1));-webkit-text-stroke:3px var(--pop);paint-order:stroke fill}
+.center{text-align:center}
+.pop{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.gt{width:100%;border-collapse:collapse;font-size:1.05rem}
+.gt th{background:var(--lc,var(--c1));color:#1D1B4B;padding:8px 10px;text-align:left;border:2px solid var(--pop)}
+.gt td{padding:8px 10px;border:2px solid var(--line)}
+i[data-say]{font-style:normal;font-weight:700;border-bottom:3px dotted var(--lc,var(--c1));cursor:pointer}
+.bb{background:var(--bg);border:3px solid var(--line);border-radius:18px 18px 18px 4px;padding:8px 14px;margin:6px 40px 6px 0}
+.bb.me{background:var(--ok-soft);border-radius:18px 18px 4px 18px;margin:6px 0 6px 40px}
+.bb .m{color:var(--muted);font-size:.9rem}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0}
+.sbox{background:var(--surface);border:3px solid var(--pop);border-radius:20px;padding:12px;text-align:center;box-shadow:0 4px 0 var(--pop)}
+.sbox b{display:block;font-family:var(--f-display);font-size:2rem;line-height:1}
+.sbox span{color:var(--muted);font-size:.85rem;font-weight:700}
+#sheet{position:fixed;inset:0;z-index:50;background:var(--bg);background-image:radial-gradient(var(--dot) 2.5px,transparent 2.5px);background-size:30px 30px;overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+#sheet .in{max-width:900px;margin-inline:auto;display:flex;flex-direction:column;gap:14px}
+#sheet .tw{background:var(--c3s);border:3px solid var(--pop);border-radius:16px;padding:10px 14px;font-weight:700}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+#fx span{position:absolute;top:-40px;font-size:1.8rem;animation:fall 2.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fx{display:none}}
+@media (max-width:520px){.qtext{font-size:1.35rem}.card{padding:16px}.lhead .ico{width:64px;height:64px;font-size:2.2rem}.lcard .ico{width:60px;height:60px;font-size:2.1rem}.hello .mascot{font-size:3rem}.numfront{font-size:4rem}.pic{font-size:5rem}}
+
+.parrot{font-size:5rem;line-height:1;text-align:center;animation:bob 2.4s ease-in-out infinite}
+.say{background:var(--surface);border:3px solid var(--pop);border-radius:20px;padding:12px 16px;font-family:var(--f-display);font-weight:600;font-size:1.5rem;line-height:1.25;text-align:center;box-shadow:0 4px 0 var(--pop);margin:8px 0 14px}
+.bigrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.bigrow .btn{flex:1;min-width:140px;min-height:84px;font-size:1.35rem}
+.btn.err{background:#FF6B6B;color:#1D1B4B}
+.btn.okb{background:var(--c4);color:#1D1B4B}
+.score{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;margin-bottom:6px}
+.react{font-size:4.5rem;line-height:1;text-align:center}
+
+:root{--bg:#E6ECF5;--dot:#D3DCEB;--surface:#FFFFFF;--ink:#14213D;--muted:#4F5D7A;--line:#B9C6DD;--pop:#14213D;--on:#14213D;--c1:#A3E635;--c1s:#ECFCCB;--c2:#FB923C;--c2s:#FFEDD5;--c3:#38BDF8;--c3s:#E0F2FE;--c4:#F472B6;--c4s:#FCE7F3;--sun:#FACC15;--oops:#B91C1C;--oops-soft:#FEE2E2;--f-display:"Lilita One",system-ui,sans-serif;--f-body:"Lexend",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1424;--dot:#14213A;--surface:#17233B;--ink:#EAF0FA;--muted:#A9B8D4;--line:#2C3D5E;--pop:#03060C;--c1s:#2F4A0F;--c2s:#5A3210;--c3s:#0F3A52;--c4s:#52183A;--oops:#FCA5A5;--oops-soft:#4A1717}}
+body{background-image:repeating-linear-gradient(90deg,transparent 0 70px,var(--dot) 70px 74px);font-size:17px}
+header.top{background:var(--pop);color:#fff;border-radius:0 0 22px 22px;padding-inline:16px;margin-inline:-16px}
+header.top h1,header.top h1 small{color:#fff}
+.btn{border-radius:12px;box-shadow:0 5px 0 var(--pop)}
+.card,.lcard,.tip,#cfg{border-radius:16px;box-shadow:0 6px 0 var(--pop)}
+.card::before{height:16px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--lc,var(--c1)) 0 18px,var(--pop) 18px 22px)}
+.tile{border-radius:10px}
+.step.done .bub{background:var(--c1)}
+</style></head><body>
+<div class="wrap">
+<header class="top"><span class="logo" aria-hidden="true">🦜</span><h1><small>Unidad 2</small>Misión: primer cole</h1><a class="btn small ghost" href="index.html">🏠 Inicio</a><button class="btn small" id="repbtn" type="button">📊 Mi progreso</button><button class="btn small go" id="pausebtn" type="button">⏸ Pausa</button></header>
+<details id="cfg" open><summary>🔊 Voz y velocidad · Balss un ātrums</summary><div class="r"><label><input type="checkbox" id="von"> 🔊 Voz</label><label><input type="checkbox" id="vau"> Autoplay</label><select id="vs" aria-label="Voz"></select><label>🐢 <input id="rt" type="range" min=".4" max="1.2" step=".05"> 🐇 <span id="rv"></span></label><button class="btn small" id="ts" type="button">▶ Prueba</button></div><div class="r"><span>Velocidad:</span><button class="btn small" type="button" data-sp=".55">🐢 Lenta</button><button class="btn small" type="button" data-sp=".85">🙂 Normal</button><button class="btn small" type="button" data-sp="1.1">🐇 Rápida</button></div><p class="sub" id="vstat" role="status" style="margin:8px 0 0"></p></details>
+<main id="stage"></main>
+</div>
+<div id="fx" aria-hidden="true"></div>
+<script src="seguimiento.js"></script>
+<script>
+const ALUMNO=(window.SEG&&SEG.alumno)||'Martinš';/* nombre del alumno: solo aparece en el correo a la profesora */
+const TEACHER_EMAIL=(window.SEG&&SEG.email)||atob('dXVsaWFAaG90bWFpbC5jb20=');
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+const sample=(a,n)=>shuffle(a).slice(0,n);
+const noart=s=>String(s).replace(/^(el|la|los|las|un|una)\s+/i,'');
+/* ---------- dibujos propios (los emojis no sirven para estos objetos) ---------- */
+const D='#1D1B4B';
+const sv=b=>'<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+b+'</svg>';
+const sk=w=>' stroke="'+D+'" stroke-width="'+(w||3)+'" stroke-linejoin="round" stroke-linecap="round"';
+const SV={
+aspiradora:sv(`<ellipse cx="28" cy="58" rx="24" ry="3" fill="#0002"/><rect x="5" y="28" width="38" height="24" rx="11" fill="#E85D75"${sk()}/><circle cx="15" cy="54" r="5" fill="${D}"/><circle cx="33" cy="54" r="5" fill="${D}"/><rect x="13" y="34" width="16" height="6" rx="3" fill="#fff" opacity=".55"/><path d="M43 38Q60 40 55 20" fill="none"${sk(4)}/><path d="M55 20L59 49" fill="none" stroke="#9AA3C7" stroke-width="5" stroke-linecap="round"/><rect x="50" y="49" width="13" height="7" rx="2" fill="#2ED3C6"${sk(2.5)}/>`),
+alfombra:sv(`<rect x="6" y="18" width="52" height="28" rx="3" fill="#FF6B6B"${sk()}/><rect x="12" y="24" width="40" height="16" rx="2" fill="#FFC933"${sk(2)}/><path d="M32 26L40 32L32 38L24 32Z" fill="#2ED3C6"${sk(2)}/><path d="M6 22H2M6 28H2M6 34H2M6 40H2M58 22H62M58 28H62M58 34H62M58 40H62" stroke="${D}" stroke-width="2" stroke-linecap="round"/>`),
+estanteria:sv(`<rect x="10" y="4" width="44" height="56" rx="3" fill="#E0A96D"${sk()}/><rect x="14" y="8" width="36" height="48" fill="#FFF3DD"/><rect x="14" y="22" width="36" height="3" fill="#C98A4B"/><rect x="14" y="38" width="36" height="3" fill="#C98A4B"/><rect x="16" y="9" width="5" height="13" fill="#E85D75"/><rect x="22" y="12" width="5" height="10" fill="#4D8DFF"/><rect x="28" y="9" width="5" height="13" fill="#58D27B"/><rect x="38" y="14" width="9" height="8" rx="1" fill="#FFC933"/><rect x="17" y="27" width="9" height="11" fill="#A58BFF"/><rect x="28" y="29" width="5" height="9" fill="#FF8A65"/><rect x="34" y="27" width="5" height="11" fill="#2ED3C6"/><circle cx="44" cy="34" r="4" fill="#58D27B"/><rect x="16" y="43" width="5" height="13" fill="#4D8DFF"/><rect x="22" y="45" width="5" height="11" fill="#E85D75"/><rect x="30" y="47" width="16" height="9" rx="1" fill="#FFC933"/>`),
+escritorio:sv(`<rect x="22" y="6" width="22" height="14" rx="2" fill="#4D8DFF"${sk()}/><rect x="25" y="9" width="16" height="8" fill="#D3F7F3"/><rect x="30" y="20" width="6" height="3" fill="${D}"/><rect x="4" y="23" width="56" height="7" rx="2" fill="#E0A96D"${sk()}/><rect x="8" y="30" width="16" height="26" fill="#C98A4B"${sk()}/><path d="M8 39H24M8 48H24" stroke="${D}" stroke-width="2"/><circle cx="16" cy="34.5" r="1.6" fill="${D}"/><circle cx="16" cy="43.5" r="1.6" fill="${D}"/><rect x="52" y="30" width="5" height="26" fill="#C98A4B"${sk(2.5)}/>`),
+sillon:sv(`<rect x="16" y="8" width="32" height="30" rx="10" fill="#A58BFF"${sk()}/><rect x="5" y="28" width="15" height="24" rx="7" fill="#8C6BFF"${sk()}/><rect x="44" y="28" width="15" height="24" rx="7" fill="#8C6BFF"${sk()}/><rect x="16" y="34" width="32" height="18" rx="4" fill="#C7B6FF"${sk()}/><rect x="10" y="52" width="5" height="7" fill="${D}"/><rect x="49" y="52" width="5" height="7" fill="${D}"/>`),
+poster:sv(`<rect x="10" y="4" width="44" height="56" fill="#fff"${sk()}/><rect x="15" y="9" width="34" height="34" fill="#9ADCFF"/><circle cx="40" cy="18" r="5" fill="#FFC933"/><path d="M15 43L26 26L34 36L40 30L49 43Z" fill="#58D27B"${sk(2)}/><rect x="17" y="48" width="30" height="4" rx="2" fill="${D}"/><rect x="22" y="54" width="20" height="2.5" rx="1" fill="${D}" opacity=".5"/><rect x="6" y="2" width="9" height="6" fill="#FFC933" transform="rotate(-30 10 5)"/><rect x="49" y="2" width="9" height="6" fill="#FFC933" transform="rotate(30 54 5)"/>`),
+estuche:sv(`<path d="M18 28L15 8" stroke="#FF8A65" stroke-width="6" stroke-linecap="round"/><path d="M28 28L28 6" stroke="#4D8DFF" stroke-width="6" stroke-linecap="round"/><path d="M38 28L42 8" stroke="#FFC933" stroke-width="6" stroke-linecap="round"/><rect x="5" y="26" width="54" height="26" rx="12" fill="#58D27B"${sk()}/><path d="M12 39H52" stroke="${D}" stroke-width="2.5" stroke-dasharray="4 3"/><rect x="29" y="35" width="6" height="8" rx="2" fill="#FFC933"${sk(2)}/>`),
+goma:sv(`<g transform="rotate(-18 32 34)"><rect x="6" y="22" width="52" height="24" rx="5" fill="#FF9EC4"${sk()}/><rect x="26" y="22" width="32" height="24" rx="5" fill="#4D8DFF"${sk()}/></g><circle cx="12" cy="54" r="2" fill="#FF9EC4"/><circle cx="20" cy="57" r="1.6" fill="#FF9EC4"/>`),
+jarron:sv(`<path d="M30 22L26 10M34 22L40 8" stroke="#3AA37F" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="26" cy="9" r="5" fill="#FF6B8B"${sk(2)}/><circle cx="40" cy="7" r="5" fill="#FFC933"${sk(2)}/><rect x="22" y="22" width="20" height="6" rx="3" fill="#2F6BDB"${sk()}/><path d="M24 28H40C40 34 48 38 48 47C48 56 44 61 32 61C20 61 16 56 16 47C16 38 24 34 24 28Z" fill="#4D8DFF"${sk()}/><path d="M22 44Q22 52 28 55" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>`),
+lampara:sv(`<path d="M18 6H46L52 28H12Z" fill="#FFC933"${sk()}/><rect x="29" y="28" width="6" height="24" fill="${D}"/><ellipse cx="32" cy="55" rx="15" ry="4.5" fill="#2ED3C6"${sk()}/>`),
+calculadora:sv(`<rect x="12" y="4" width="40" height="56" rx="7" fill="#55598A"${sk()}/><rect x="17" y="9" width="30" height="13" rx="2" fill="#D3F7F3"${sk(2)}/><circle cx="22" cy="32" r="3.6" fill="#fff"/><circle cx="32" cy="32" r="3.6" fill="#fff"/><circle cx="42" cy="32" r="3.6" fill="#FFC933"/><circle cx="22" cy="42" r="3.6" fill="#fff"/><circle cx="32" cy="42" r="3.6" fill="#fff"/><circle cx="42" cy="42" r="3.6" fill="#FFC933"/><circle cx="22" cy="52" r="3.6" fill="#fff"/><circle cx="32" cy="52" r="3.6" fill="#fff"/><circle cx="42" cy="52" r="3.6" fill="#FF8A65"/>`),
+sacapuntas:sv(`<path d="M8 22H40L47 34V47H8Z" fill="#FF8A65"${sk()}/><circle cx="22" cy="35" r="6" fill="${D}"/><rect x="31" y="29" width="9" height="3" rx="1.5" fill="#E8ECFF"/><path d="M34 55Q40 48 45 55T56 55" fill="none" stroke="#E0A96D" stroke-width="3.5" stroke-linecap="round"/>`)
+};
+const ph=t=>{if(t&&t[0]==='@'){const s=document.createElement('span');s.className='sv';s.setAttribute('role','img');s.innerHTML=SV[t.slice(1)]||'';return s}return document.createTextNode(t||'')};
+const isPic=t=>!!t&&(t[0]==='@'||/^\p{Extended_Pictographic}/u.test(t));
+/* ---------- vocabulario ---------- */
+const PIC={};
+const W=(es,lv,p)=>{if(p)PIC[noart(es).toLowerCase()]=p;return[es,lv,p||'']};
+const pic=s=>PIC[noart(s).toLowerCase()]||'';
+const CASA=[W("la silla","krēsls","🪑"),W("el sillón","atzveltnes krēsls","@sillon"),W("el escritorio","rakstāmgalds","@escritorio"),W("la estantería","plaukts","@estanteria"),W("la lámpara","lampa","@lampara"),W("el cuadro","glezna","🖼️"),W("la planta","augs","🪴"),W("la alfombra","paklājs","@alfombra")];
+const CLASE=[W("el libro","grāmata","📘"),W("el cuaderno","burtnīca","📓"),W("la regla","lineāls","📏"),W("las tijeras","šķēres","✂️"),W("la carpeta","mape","📁"),W("el portátil","portatīvais dators","💻"),W("la calculadora","kalkulators","@calculadora"),W("la impresora","printeris","🖨️")];
+const MAS=[W("el jarrón","vāze","@jarron"),W("la aspiradora","putekļusūcējs","@aspiradora"),W("la videoconsola","spēļu konsole","🎮"),W("el póster","plakāts","@poster"),W("las pinturas","krāsas","🎨"),W("el sacapuntas","zīmuļu asināmais","@sacapuntas")];
+W("el estuche","futrālis","@estuche");W("la goma de borrar","dzēšgumija","@goma");W("el cedé","kompaktdisks","💿");
+W("el elefante","ziloņš","🐘");W("el ratón","pele","🐭");W("el conejo","trusis","🐇");W("la tortuga","bruņurupucis","🐢");
+const NUMS=[["100","cien"],["200","doscientos"],["300","trescientos"],["400","cuatrocientos"],["500","quinientos"],["600","seiscientos"],["700","setecientos"],["800","ochocientos"],["900","novecientos"],["101","ciento uno"],["202","doscientos dos"]];
+const NV=NUMS.map(([d,w])=>W(w,d));
+const DESC=[W("grande","liels"),W("pequeño","mazs"),W("redondo","apaļš"),W("largo","garš"),W("blando","mīksts"),W("de plástico","no plastmasas"),W("de metal","no metāla"),W("de madera","no koka"),W("sirve para","kalpo, lai")];
+const COMP=[W("más grande","lielāks","🐘"),W("más pequeño","mazāks","🐭"),W("más rápido","ātrāks","🐇"),W("más lento","lēnāks","🐢"),W("más caro","dārgāks","💰"),W("más barato","lētāks","🏷️"),W("tan … como","tikpat … kā"),W("menos … que","mazāk … nekā")];
+const DEM=[W("este / esta","šis / šī"),W("ese / esa","tas / tā (blakus)"),W("aquel / aquella","tas / tā (tālu)"),W("aquí","šeit","📍"),W("ahí","tur (blakus)","👉"),W("allí","tur (tālu)","🔭")];
+const TIENDAS=[W("la librería","grāmatnīca","📚"),W("la tienda de informática","datoru veikals","💻"),W("la floristería","ziedu veikals","💐"),W("el quiosco","kiosks","📰"),W("la óptica","optika","👓"),W("la pastelería","konditoreja","🍰")];
+const VERBOS=[W("comprar","pirkt","🛒"),W("usar","lietot","🖱️"),W("poner","likt","⬇️"),W("guardar","glabāt","📦"),W("llevar","nest","🎒"),W("buscar","meklēt","🔍")];
+/* ---------- generadores de preguntas ---------- */
+const nw=s=>s.replace(/[¿?¡!.,]/g,'').split(' ').filter(Boolean);
+function qHear(x,pool){
+ if(x[2]){const o=sample(pool.filter(y=>y[2]&&y[0]!==x[0]),3).map(y=>y[0]);
+  return{m:'pick',q:'Escucha y toca la imagen.',sub:'Klausies un pieskaries bildei',say:x[0],auto:1,picOnly:1,opts:[x[0],...o],a:0,ans:x[0]+' · '+x[1],why:'Dzirdēji «'+x[0]+'» ('+x[1]+').',key:x[0]}}
+ const o=sample(pool.filter(y=>y[0]!==x[0]),3).map(y=>y[1]);
+ return{m:'pick',q:'Escucha y elige.',sub:'Klausies un izvēlies nozīmi',say:x[0],auto:1,opts:[x[1],...o],a:0,ans:x[1],why:'«'+x[0]+'» = '+x[1],key:x[0]}}
+function qPick(x,pool){
+ const o=sample(pool.filter(y=>y[0]!==x[0]),3).map(y=>y[0]);
+ return{m:'pick',pic:x[2],q:x[2]?'¿Cómo se dice en español?':x[1],sub:x[2]?x[1]:'¿Cómo se dice en español?',say:x[0],opts:[x[0],...o],a:0,ans:x[0],why:'«'+x[0]+'» = '+x[1],key:x[0]}}
+function qType(x){
+ return{m:'type',pic:x[2],q:x[2]?'Escribe en español:':x[1],sub:x[2]?x[1]:'Escribe en español:',a:[x[0]],say:x[0],why:'«'+x[0]+'» = '+x[1],key:x[0]}}
+function qHearP(p,pool){
+ const o=sample(pool.filter(y=>y[0]!==p[0]),3).map(y=>y[1]);
+ return{m:'pick',q:'Escucha la frase y elige.',sub:'Klausies frāzi un izvēlies tulkojumu',say:p[0],auto:1,opts:[p[1],...o],a:0,ans:p[1],why:p[0],key:p[0]}}
+function qOrder(p){const w=nw(p[0]);return{m:'order',q:p[1],w,a:w.join(' '),say:p[0],why:p[0],key:p[0]}}
+const shortP=p=>nw(p[0]).length<=8;
+function mixItems(v,p,n,vm,pm){
+ const nv=Math.max(1,Math.round(n*.65));
+ const a=sample(v,nv).map(x=>{const m=rand(vm);return m==='hear'?qHear(x,v):m==='type'?qType(x):qPick(x,v)});
+ const b=sample(p.filter(shortP),n-nv).map(x=>rand(pm)==='order'?qOrder(x):qHearP(x,p));
+ return shuffle([...a,...b])}
+const gq=(q,right,wrong,why)=>({m:'pick',q,sub:'Elige la palabra correcta · Izvēlies pareizo vārdu',opts:[right,...wrong],a:0,keep:0,ans:right,why,key:q});
+const ART=["el","la","los","las","un","una"];
+const ga=(q,right,why)=>gq(q,right,ART.filter(x=>x!==right).slice(0,3),why);
+const cl=(q,lv,opts,why)=>({m:'pick',q,sub:lv,say:q,opts,a:0,optpic:1,ans:opts[0],why,key:q});
+/* ---------- gramática (HTML) ---------- */
+const ai=t=>`<i data-say="${t}">${t}</i>`;
+const T=(h,r)=>`<table class="gt"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(c=>`<tr>${c.map(x=>`<td>${x[0]=='*'?ai(x.slice(1)):x}</td>`).join('')}</tr>`).join('')}</table>`;
+const PC=(t,n,x)=>`<div class="card"><h3>${t}</h3><p class="sub">${n}</p>${x}</div>`;
+/* ---------- las 4 clases ---------- */
+const WARM=[{do:"Salta 5 veces y cuenta en español: uno, dos, tres, cuatro, cinco.",secs:30},{do:"Toca algo azul y di en voz alta: «¡Azul!»",secs:20},{do:"Di tu nombre: «Me llamo…»",secs:25}];
+const SORT=[["la silla",0],["el sillón",0],["el escritorio",0],["la estantería",0],["el libro",1],["el cuaderno",1],["la regla",1],["las tijeras",1],["el portátil",2],["la impresora",2],["la videoconsola",2],["la aspiradora",2]];
+const CAT=["Muebles","Material escolar","Aparatos"];
+const CATWHY=["Tās ir mēbeles (muebles): liela lieta istabā.","Tas ir skolas piederums (material escolar): to lieto stundā.","Tā ir ierīce (aparato): tā darbojas ar elektrību."];
+
+/* ---------- CLASE 4 (rehecha): repaso + material escolar + lo/la/los/las ---------- */
+const SCHOOL=[W("el libro","grāmata","📘"),W("el cuaderno","burtnīca","📓"),W("la regla","lineāls","📏"),W("las tijeras","šķēres","✂️"),W("el estuche","futrālis","@estuche"),W("el bolígrafo","pildspalva","🖊️"),W("el lápiz","zīmulis","✏️"),W("la mochila","mugursoma","🎒")];
+const OBJ=[["el libro","📘"],["el cuaderno","📓"],["el bolígrafo","🖊️"],["el lápiz","✏️"],["la regla","📏"],["la mochila","🎒"],["los libros","📚"],["los cuadernos","📓"],["los lápices","✏️"],["las reglas","📏"],["las tijeras","✂️"],["las mochilas","🎒"]];
+const PRON={el:'Lo',la:'La',los:'Los',las:'Las'};
+const PWHY={Lo:'vīriešu dzimte, viens → lo',La:'sieviešu dzimte, viens → la',Los:'vīriešu dzimte, daudzi → los',Las:'sieviešu dzimte, daudzi → las'};
+const DIG=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve"];
+const HUN=NV.filter(x=>['100','200','300','400','500','900','101'].includes(x[1]));
+function phoneQ(){const d=Array.from({length:9},()=>Math.floor(Math.random()*10));d[0]=rand([6,7]);
+ const grp=e=>[e.slice(0,3),e.slice(3,6),e.slice(6,9)].map(a=>a.join(' ')).join(' · ');
+ const right=grp(d);
+ const mk=()=>{const e=d.slice();const i=1+Math.floor(Math.random()*8),j=1+Math.floor(Math.random()*8);if(e[i]===e[j])e[i]=(e[i]+1)%10;else{const t=e[i];e[i]=e[j];e[j]=t}return grp(e)};
+ const w=new Set;let n=0;while(w.size<3&&n++<80){const x=mk();if(x!==right)w.add(x)}
+ const say=[d.slice(0,3),d.slice(3,6),d.slice(6,9)].map(a=>a.map(k=>DIG[k]).join(' ')).join(', ');
+ return{m:'pick',q:'Escucha el teléfono y elige.',sub:'Klausies tālruņa numuru un izvēlies',say,auto:1,opts:[right,...w],a:0,ans:right,why:'Número de teléfono: '+right,key:'número de teléfono'}}
+function LLq(o){const[ph,pc]=o,art=ph.split(' ')[0],vb=rand([['Uso','uso'],['Compro','compro']]),pr=PRON[art];
+ return{m:'pick',pic:pc,q:vb[0]+' '+ph+'. → ___ '+vb[1]+'.',sub:'¿Lo, la, los o las? · Izvēlies',say:vb[0]+' '+ph+'. '+pr+' '+vb[1]+'.',opts:['Lo','La','Los','Las'],a:['Lo','La','Los','Las'].indexOf(pr),keep:1,ans:pr,why:ph+': '+PWHY[pr]+'.',key:ph+' → '+pr}}
+function mkClase4(){
+ const D1=[["¿Usas la regla?","Vai tu lieto lineālu?"],["Sí, la uso.","Jā, es to lietoju."],["¿Y las tijeras?","Un šķēres?"],["Sí, las uso.","Jā, es tās lietoju."],["¿Compras el libro?","Vai tu pērc grāmatu?"],["Sí, lo compro.","Jā, es to pērku."]];
+ const D2=[["¿Cómo es tu portátil?","Kāds ir tavs portatīvais dators?"],["Es pequeño y de metal.","Tas ir mazs un no metāla."],["¿Cuánto cuesta?","Cik tas maksā?"],["Cuesta quinientos euros.","Tas maksā pieci simti eiro."],["¡Es caro! ¿Lo compras?","Tas ir dārgi! Vai tu to pērc?"],["No, no lo compro.","Nē, es to nepērku."]];
+ const rep=sample(OBJ,6).map(o=>{const art=o[0].split(' ')[0],vb=rand([['Uso','uso'],['Compro','compro']]);return{front:vb[0]+' '+o[0]+'.',sub:'➜ '+PRON[art]+' '+vb[1]+'.',say:vb[0]+' '+o[0]+'. '+PRON[art]+' '+vb[1]+'.',pic:o[1]}});
+ return[
+ {k:'quiz',ph:0,ic:'🔥',t:'Calentamiento: números',s:'Tālrunis un simti',mins:3,gen:()=>[phoneQ(),phoneQ(),...sample(HUN,4).map(x=>qHear(x,HUN))]},
+ {k:'quiz',ph:0,ic:'📝',t:'Repaso: cómo es',s:'Atkārto: kāds tas ir',mins:3,gen:()=>shuffle([...sample(U[1].gap,4),...U[1].extra[0].gen().slice(0,2)])},
+ {k:'quiz',ph:0,ic:'📍',t:'Repaso: este, ese, más… que',s:'Atkārto: šis, tas, salīdzināt',mins:3,gen:()=>sample(U[2].gap,6)},
+ {k:'cards',ph:1,ic:'🎒',t:'Material escolar',s:'Skolas lietas',mins:3,items:cardsV(SCHOOL)},
+ {k:'cards',ph:1,ic:'💬',t:'Frases',s:'Frāzes',mins:2,items:U[3].p.map(([a,b])=>({front:a,sub:b,say:a}))},
+ {k:'gram',ph:1,ic:'📘',t:'Gramática fácil: lo, la, los, las',s:'Tikai viena lieta',mins:2},
+ {k:'quiz',ph:2,ic:'👆',t:'¿Lo, la, los o las?',s:'Pieskaries',mins:3,gen:()=>sample(OBJ,6).map(LLq)},
+ {k:'catch',ph:2,ic:'🦜',t:'¡Pilla al Profe Loro!',s:'Pieķer kļūdu!',mins:4},
+ {k:'dlg',ph:3,ic:'💬',t:'Diálogo 1 · con ayuda',s:'Dialogs ar atbalstu',mins:3,items:D1},
+ {k:'talk',ph:3,ic:'🗣️',t:'Habla 1 · frase en pantalla',s:'Runā: teikums ir redzams',mins:3,lvl:'Nivel 1 · la frase está en pantalla · 1. līmenis: teikums redzams',items:[
+  {q:"¿Usas la regla?",frame:"Sí, ___ uso.",ex:"Sí, la uso."},
+  {q:"¿Compras los cuadernos?",frame:"Sí, ___ compro.",ex:"Sí, los compro."},
+  {q:"¿Usas las tijeras?",frame:"Sí, ___ uso.",ex:"Sí, las uso."},
+  {q:"¿Compras el libro?",frame:"Sí, ___ compro.",ex:"Sí, lo compro."},
+  {q:"¿Usas el bolígrafo?",frame:"No, no ___ uso.",ex:"No, no lo uso."},
+  {q:"¿Compras la mochila?",frame:"No, no ___ compro.",ex:"No, no la compro."}]},
+ {k:'dlg',ph:3,ic:'💶',t:'Diálogo 2 · ¿Cuánto cuesta?',s:'Cik maksā?',mins:3,items:D2},
+ {k:'talk',ph:4,ic:'💭',t:'Habla 2 · solo una pista',s:'Runā: tikai mājiens',mins:4,lvl:'Nivel 2 · solo una pista · 2. līmenis: tikai mājiens',items:[
+  {q:"¿Cómo es tu mochila?",hint:"Es …",ex:"Es grande."},
+  {q:"¿De qué es tu regla?",hint:"Es de …",ex:"Es de plástico."},
+  {q:"¿Para qué sirven las tijeras?",hint:"Sirven para …",ex:"Sirven para cortar."},
+  {q:"¿Cuánto cuesta un portátil?",hint:"Cuesta … euros.",ex:"Cuesta quinientos euros."},
+  {q:"¿Qué es más grande, el libro o el estuche?",hint:"El … es más grande que el …",ex:"El libro es más grande que el estuche."},
+  {q:"¿Cuál quieres, este cuaderno o aquel?",hint:"Quiero … Lo/La …",ex:"Quiero este. Lo compro."}]},
+ {k:'move',ph:4,ic:'🏃',t:'Mi mochila',s:'Mana mugursoma',mins:3,steps:[{do:"Coge un bolígrafo y levántalo. Di: «Lo uso».",secs:25},{do:"Coge un cuaderno. Di: «Lo uso en clase».",secs:25},{do:"Señala una regla (o algo largo). Di: «La uso».",secs:25},{do:"Coge dos cosas a la vez. Di: «Los uso».",secs:25}]},
+ {k:'talk',ph:4,ic:'🎤',t:'Habla 3 · libre',s:'Brīvā runa',mins:5,lvl:'Nivel 3 · libre · 3. līmenis: brīvi (bez teksta)',items:[
+  {q:"Primer día en el instituto de Alicante. Un compañero te pregunta: «¿Qué hay en tu mochila?»",lv:"Pirmā diena skolā Alikantē. Klasesbiedrs jautā, kas ir tavā mugursomā. Runā 30 sekundes.",pic:'🎒',secs:30,ex:"En mi mochila hay un libro y un cuaderno. Tengo un estuche. Lo uso mucho."},
+  {q:"Tu compañero no tiene regla. Habla con él.",lv:"Klasesbiedram nav lineāla. Aprunājies ar viņu.",pic:'📏',secs:30,ex:"¿Tienes una regla? No. Aquí hay una regla. Es larga y de plástico. Sirve para medir."},
+  {q:"Quieres comprar un portátil. Compara dos portátiles.",lv:"Tu gribi nopirkt portatīvo datoru. Salīdzini divus.",pic:'💻',secs:40,ex:"Este portátil cuesta quinientos euros. Aquel es más caro. Compro este. Lo compro hoy."}]},
+ {k:'quiz',ph:5,ic:'🔁',t:'Repaso final',s:'Atkārtojums',mins:4,gen:()=>shuffle([phoneQ(),qHear(rand(HUN),HUN),...sample(U[2].gap,2),...sample(U[1].gap,1),...sample(OBJ,3).map(LLq)])}
+ ]}
+
+const U=[
+{n:"Mi casa y mi clase",sub:"Objetos de casa y de clase",ic:"🏠",pages:"p. 20",
+ vsets:[["la casa",CASA],["la clase",CLASE],["más objetos",MAS]],
+ v:[...CASA,...CLASE,...MAS],
+ p:[["¿Qué es esto?","Kas tas ir?"],["Es un libro.","Tā ir grāmata."],["Es una silla.","Tas ir krēsls."],["Hay una lámpara.","Ir lampa."],["En mi habitación hay una planta.","Manā istabā ir augs."],["Tengo un cuaderno.","Man ir burtnīca."],["No tengo videoconsola.","Man nav spēļu konsoles."],["¿Tienes un portátil?","Vai tev ir portatīvais dators?"]],
+ d:[["¿Qué es esto?","Kas tas ir?"],["Es una lámpara.","Tā ir lampa."],["¿Y esto?","Un tas?"],["Es un cuaderno.","Tā ir burtnīca."],["¿Tienes una videoconsola?","Vai tev ir spēļu konsole?"],["¡Sí! Tengo una videoconsola.","Jā! Man ir spēļu konsole."]],
+ G:()=>PC('El, la, los, las','Spāņu valodā katram priekšmetam ir dzimte: vīriešu vai sieviešu.',T(['','Viens','Daudzi'],[['👦 vīriešu','*el libro','*los libros'],['👧 sieviešu','*la silla','*las sillas']]))+PC('Un, una','«Viens» = un (vīriešu) vai una (sieviešu).',T(['','Español'],[['👦 vīriešu','*un libro'],['👧 sieviešu','*una silla']]))+PC('Es y hay','«Es» = tas ir. «Hay» = ir (kaut kas atrodas).',T(['Español','Latviski'],[['*Es una lámpara.','Tā ir lampa.'],['*Hay una planta.','Ir augs.'],['*Tengo un libro.','Man ir grāmata.']])),
+ gap:[ga("___ silla","la","Silla ir sieviešu dzimtē: la silla."),ga("___ libro","el","Libro ir vīriešu dzimtē: el libro."),ga("___ tijeras","las","Šķēres ir daudzskaitlī: las tijeras."),ga("Es ___ planta.","una","Planta – sieviešu dzimte: una planta."),ga("Es ___ cuaderno.","un","Cuaderno – vīriešu dzimte: un cuaderno."),ga("Hay ___ lámpara.","una","Lámpara – sieviešu dzimte: una lámpara."),ga("Tengo ___ regla.","una","Regla – sieviešu dzimte: una regla."),ga("Tengo ___ portátil.","un","Portátil – vīriešu dzimte: un portátil."),ga("___ pinturas","las","Pinturas – daudzskaitlis: las pinturas."),ga("___ sillón","el","Sillón – vīriešu dzimte: el sillón.")],
+ Q:[["¿Qué hay en tu habitación?","Kas ir tavā istabā?","En mi habitación hay una silla y una lámpara."],["¿Tienes un portátil?","Vai tev ir portatīvais dators?","Sí, tengo un portátil. / No, no tengo."],["¿Tienes una videoconsola?","Vai tev ir spēļu konsole?","Sí, tengo una videoconsola. / No, no tengo."],["¿Qué es esto? (mira a tu alrededor)","Kas tas ir? (paskaties apkārt)","Es una silla."]],
+ extra:[
+  {k:'quiz',ph:2,ic:'🗂️',t:'Clasifica los objetos',s:'Sakārto lietas',mins:4,gen:()=>sample(SORT,8).map(([w,c])=>({m:'pick',pic:pic(w),q:w,sub:'¿Qué es? · Kam tas pieder?',say:w,opts:CAT,a:c,keep:1,ans:CAT[c],why:CATWHY[c],key:w}))},
+  {k:'quiz',ph:2,ic:'🕵️',t:'Pistas: ¿cuál es?',s:'Mīklas',mins:4,gen:()=>shuffle([cl("Sirve para limpiar el suelo.","Tas tīra grīdu.",["la aspiradora","la alfombra","el sillón","el jarrón"],"Putekļusūcējs tīra grīdu."),cl("Sirve para sacar punta al lápiz.","Tas uzasina zīmuli.",["el sacapuntas","la regla","la carpeta","el cuaderno"],"Zīmuļu asināmais uzasina zīmuli."),cl("Ponemos libros en ella.","Uz tā liek grāmatas.",["la estantería","la lámpara","la planta","la silla"],"Uz plaukta liek grāmatas."),cl("Da luz.","Tā dod gaismu.",["la lámpara","la alfombra","el cuadro","el póster"],"Lampa dod gaismu."),cl("Es una mesa para estudiar.","Pie tā mācās.",["el escritorio","el sillón","el jarrón","la videoconsola"],"Pie rakstāmgalda mācās."),cl("Sirve para poner flores.","Tajā liek ziedus.",["el jarrón","el sacapuntas","la carpeta","la impresora"],"Vāzē liek ziedus.")]).slice(0,5)}],
+ move:{t:'Caza de objetos',s:'Meklē lietas',steps:[{do:"Toca una silla y di en voz alta: «¡la silla!»",secs:30},{do:"Busca un libro y levántalo con las dos manos. Di: «¡el libro!»",secs:30},{do:"Señala algo para escribir y di su nombre.",secs:40},{do:"Toca una pared. ¿Hay un cuadro o un póster? Dilo.",secs:30},{do:"Salta 5 veces y cuenta: uno, dos, tres, cuatro, cinco.",secs:30},{do:"En un papel dibuja tu habitación con 5 objetos y escribe su nombre en español. Después di: «En mi habitación hay…»",secs:180}]}},
+{n:"Números y descripciones",sub:"Números 100–900 · Describir un objeto",ic:"🔢",pages:"p. 21 y p. 18",
+ vsets:[["los números",NV],["cómo es",DESC]],
+ v:[...NV,...DESC],
+ p:[["¿Cómo es?","Kāds tas ir?"],["Es grande.","Tas ir liels."],["Es redondo y blando.","Tas ir apaļš un mīksts."],["¿De qué es?","No kā tas ir?"],["Es de plástico.","Tas ir no plastmasas."],["¿Para qué sirve?","Kam tas kalpo?"],["Sirve para escribir.","Kalpo, lai rakstītu."],["Cuesta cien euros.","Tas maksā simts eiro."],["Cuestan doscientos euros.","Tie maksā divsimt eiro."]],
+ d:[["¿Cómo es tu portátil?","Kāds ir tavs portatīvais dators?"],["Es pequeño y de metal.","Tas ir mazs un no metāla."],["¿Para qué sirve?","Kam tas kalpo?"],["Sirve para jugar y estudiar.","Kalpo, lai spēlētu un mācītos."],["¿Cuánto cuesta?","Cik tas maksā?"],["Cuesta quinientos euros.","Tas maksā pieci simti eiro."]],
+ G:()=>PC('Los números','100 = cien. 101 = ciento uno. No saka «cincocientos», bet quinientos!',T(['','Español','','Español'],[['100','*cien','600','*seiscientos'],['200','*doscientos','700','*setecientos'],['300','*trescientos','800','*ochocientos'],['400','*cuatrocientos','900','*novecientos'],['500','*quinientos','101','*ciento uno']]))+PC('¿Cómo es?','Viens priekšmets: es. Daudzi: son.',T(['Español','Latviski'],[['*El libro es grande.','Grāmata ir liela.'],['*Las tijeras son pequeñas.','Šķēres ir mazas.'],['*Es de plástico.','Tas ir no plastmasas.']]))+PC('Sirve para…','«Sirve para» + darbības vārds = kalpo, lai…',T(['Español','Latviski'],[['*La regla sirve para medir.','Lineāls kalpo mērīšanai.'],['*Las tijeras sirven para cortar.','Šķēres kalpo griešanai.']])),
+ gap:[gq("El libro ___ grande.","es",["son","sirve","tengo"],"Viens priekšmets → es."),gq("Las tijeras ___ pequeñas.","son",["es","sirve","está"],"Daudzi priekšmeti → son."),gq("La regla sirve ___ medir.","para",["por","con","de"],"«Sirve para + darbības vārds» = kalpo, lai…"),gq("El cuaderno es ___ papel.","de",["con","para","en"],"«Es de + materiāls»: es de papel."),gq("Los cedés ___ redondos.","son",["es","sirve","tiene"],"Cedés ir daudzskaitlī → son."),gq("¿___ sirve el portátil?","Para qué",["De qué","Cómo","Cuánto"],"«¿Para qué sirve?» = Kam tas kalpo?"),gq("Cuesta ___ euros. (100)","cien",["ciento","cincuenta","diez"],"100 = cien."),gq("Cuestan ___ euros. (200)","doscientos",["doscientas","dos","doce"],"200 = doscientos.")],
+ Q:[["¿Cómo es tu mochila?","Kāda ir tava mugursoma?","Mi mochila es grande."],["¿De qué es tu regla?","No kā ir tavs lineāls?","Mi regla es de plástico."],["¿Para qué sirve el cuaderno?","Kam kalpo burtnīca?","Sirve para escribir."],["¿Cuánto cuesta una videoconsola?","Cik maksā spēļu konsole?","Cuesta quinientos euros."]],
+ extra:[
+  {k:'quiz',ph:2,ic:'🕵️',t:'Adivina el objeto',s:'Uzmini lietu',mins:4,gen:()=>shuffle([cl("Es largo. Es de plástico. Sirve para medir.","Tas ir garš, no plastmasas. Kalpo mērīšanai.",["la regla","la goma de borrar","la carpeta","la silla"],"Tas ir lineāls (regla)."),cl("Es rectangular. Es de metal y plástico. Sirve para trabajar y jugar.","Tas ir taisnstūra formas, no metāla un plastmasas.",["el portátil","el libro","el cedé","la goma de borrar"],"Tas ir portatīvais dators (portátil)."),cl("Es pequeña y blanda. Sirve para quitar lo escrito.","Tā ir maza un mīksta. Dzēš uzrakstīto.",["la goma de borrar","el estuche","el cuaderno","la regla"],"Tā ir dzēšgumija (goma de borrar)."),cl("Es redondo. Es de plástico. Sirve para escuchar música.","Tas ir apaļš, no plastmasas. Kalpo mūzikas klausīšanai.",["el cedé","el estuche","las tijeras","las pinturas"],"Tas ir kompaktdisks (cedé)."),cl("Es cuadrado. Es de plástico. Sirve para guardar lápices.","Tas ir kvadrāta formas, no plastmasas. Tajā glabā zīmuļus.",["el estuche","el cedé","el cuadro","el jarrón"],"Tas ir futrālis (estuche).")]).slice(0,5)}],
+ move:{t:'Salta y cuenta',s:'Lēkā un skaiti',steps:[{do:"Salta y cuenta: cien, doscientos, trescientos. ¡Una palabra por salto!",secs:30},{do:"Sigue: cuatrocientos, quinientos, seiscientos.",secs:30},{do:"Termina: setecientos, ochocientos, novecientos. ¡Más rápido!",secs:30},{do:"Ahora hacia atrás: novecientos, ochocientos, setecientos… hasta cien.",secs:45}]}},
+{n:"Comparar y señalar",sub:"Más… que · Este, ese, aquel",ic:"⚖️",pages:"p. 22",
+ vsets:[["comparar",COMP],["señalar",DEM]],
+ v:[...COMP,...DEM],
+ p:[["El elefante es más grande que el ratón.","Ziloņš ir lielāks par peli."],["El ratón es más pequeño que el elefante.","Pele ir mazāka par ziloni."],["El conejo es más rápido que la tortuga.","Trusis ir ātrāks par bruņurupuci."],["La videoconsola es más cara que el libro.","Spēļu konsole ir dārgāka par grāmatu."],["Mi regla es tan larga como tu regla.","Mans lineāls ir tikpat garš kā tavs."],["Este libro es nuevo.","Šī grāmata ir jauna."],["Esa silla es cómoda.","Tas krēsls ir ērts."],["Aquella casa es grande.","Tā māja ir liela."]],
+ d:[["¿Cuál quieres, este o aquel?","Kuru tu gribi, šo vai to?"],["Quiero este. Es más barato.","Gribu šo. Tas ir lētāks."],["¿Y ese?","Un to (blakus)?"],["Ese es más caro que este.","Tas ir dārgāks nekā šis."],["¡Vale! Compro este.","Labi! Es pērku šo."]],
+ G:()=>PC('Comparar','Salīdzinām trīs veidos:',T(['','Español','Latviski'],[['➕','*más grande que','lielāks nekā'],['➖','*menos grande que','mazāk liels nekā'],['🟰','*tan grande como','tikpat liels kā']]))+PC('Ejemplos','Elefants, pele, trusis un bruņurupucis:',T(['Español','Latviski'],[['*El elefante es más grande que el ratón.','Ziloņš ir lielāks par peli.'],['*La tortuga es más lenta que el conejo.','Bruņurupucis ir lēnāks par truši.']]))+PC('Este, ese, aquel','Cik tālu atrodas lieta?',T(['','Vīriešu','Sieviešu','Kur?'],[['📍 tuvu','*este libro','*esta silla','*aquí'],['👉 blakus','*ese libro','*esa silla','*ahí'],['🔭 tālu','*aquel libro','*aquella silla','*allí']])),
+ gap:[gq("El elefante es ___ grande ___ el ratón.","más … que",["menos … que","tan … como"],"Ziloņš ir lielāks: más … que."),gq("El ratón es ___ grande ___ el elefante.","menos … que",["más … que","tan … como"],"Pele ir mazāka: menos … que."),gq("Mi regla y tu regla miden 30 cm. Mi regla es ___ larga ___ tu regla.","tan … como",["más … que","menos … que"],"Vienāds garums: tan … como."),gq("El conejo es ___ rápido ___ la tortuga.","más … que",["menos … que","tan … como"],"Trusis ir ātrāks: más … que."),gq("La videoconsola es ___ cara ___ el libro.","más … que",["menos … que","tan … como"],"Konsole ir dārgāka: más … que."),gq("El libro es ___ caro ___ la videoconsola.","menos … que",["más … que","tan … como"],"Grāmata ir lētāka: menos … que."),gq("El libro está en mi mano: ___ libro.","este",["ese","aquel"],"Tuvu pie manis: este."),gq("La lámpara está ahí, a tu lado: ___ lámpara.","esa",["esta","aquella"],"Blakus: ese/esa."),gq("La casa está allí, lejos: ___ casa.","aquella",["esta","esa"],"Tālu: aquel/aquella."),gq("La silla está aquí, cerca de mí: ___ silla.","esta",["esa","aquella"],"Tuvu: este/esta.")],
+ Q:[["¿Qué es más grande, un elefante o un ratón?","Kas ir lielāks, zilonis vai pele?","El elefante es más grande."],["¿Qué es más caro, una videoconsola o un libro?","Kas ir dārgāks, spēļu konsole vai grāmata?","La videoconsola es más cara."],["¿Qué quieres, este o aquel?","Ko tu gribi, šo vai to?","Quiero este."],["¿Tu mochila es grande o pequeña?","Vai tava mugursoma ir liela vai maza?","Mi mochila es grande."]],
+ extra:[
+  {k:'quiz',ph:2,ic:'⚖️',t:'¿Qué es más…?',s:'Kas ir vairāk…?',mins:4,gen:()=>shuffle([["¿Qué es más grande?",["el elefante","el ratón"],"Ziloņš ir lielāks."],["¿Qué es más pequeño?",["el ratón","el elefante"],"Pele ir mazāka."],["¿Qué es más rápido?",["el conejo","la tortuga"],"Trusis ir ātrāks."],["¿Qué es más lento?",["la tortuga","el conejo"],"Bruņurupucis ir lēnāks."],["¿Qué es más caro?",["la videoconsola","el libro"],"Spēļu konsole ir dārgāka."],["¿Qué es más barato?",["el libro","la videoconsola"],"Grāmata ir lētāka."]]).map(([q,o,w])=>({m:'pick',q,say:q,opts:o,a:0,optpic:1,ans:o[0],why:w,key:q}))}],
+ move:{t:'Aquí, ahí, allí',s:'Šeit, tur, tālāk',steps:[{do:"Aquí (cerca): toca algo cerca de ti y di «¡Esta silla!» o «¡Este libro!»",secs:35},{do:"Ahí (a media distancia): señala algo y di «¡Esa lámpara!»",secs:35},{do:"Allí (lejos): señala algo lejos y di «¡Aquella puerta!»",secs:35},{do:"Elige tres cosas: una cerca, una a media distancia y una lejos. Di una frase con cada una.",secs:60}]}},
+{n:"Repaso + lo, la, los, las",sub:"Repasar · Material escolar · Lo, la, los, las",ic:"🎯",pages:"p. 23",
+ mk:mkClase4,
+ vsets:[["material escolar",SCHOOL]],
+ v:SCHOOL,
+ p:[["Uso la regla. La uso.","Es lietoju lineālu. Es to lietoju."],["Uso las tijeras. Las uso.","Es lietoju šķēres. Es tās lietoju."],["Compro el libro. Lo compro.","Es pērku grāmatu. Es to pērku."],["Compro los cuadernos. Los compro.","Es pērku burtnīcas. Es tās pērku."]],
+ G:()=>PC('Lo, la, los, las','Lai neatkārtotu vārdu, to aizstājam ar īsu vārdiņu:',T(['Vārds','Aizstāj ar','Piemērs'],[['el libro','*lo','*Lo uso.'],['la regla','*la','*La uso.'],['los libros','*los','*Los compro.'],['las tijeras','*las','*Las uso.']]))+PC('Vārdiņš stāv PIRMS darbības vārda','Šodien tikai divi darbības vārdi: usar un comprar.',T(['Español','Latviski'],[['*Uso las tijeras. Las uso.','Es lietoju šķēres. Es tās lietoju.'],['*Compro el libro. Lo compro.','Es pērku grāmatu. Es to pērku.']]))
+}
+];
+/* ---------- método: 6 fases (como en el curso de Liga) ---------- */
+const PH=['1 · Activación <small>Aktivizācija</small>','2 · Presentación <small>Iepazīšana</small>','3 · Práctica controlada <small>Vadīta prakse</small>','4 · Práctica comunicativa <small>Prakse sarunā</small>','5 · Producción libre <small>Brīva runa</small>','6 · Repaso espaciado <small>Atkārtošana</small>'];
+function cardsV(a){return a.map(x=>{const n=/^\d+$/.test(x[1]);return{front:n?x[1]:x[0],sub:n?x[0]:x[1],say:x[0],pic:x[2],num:n}})}
+function build(u,i){
+ const pv=i?U[i-1]:null,S=[];
+ S.push(pv?{k:'quiz',ph:0,ic:'🔥',t:'Calentamiento',s:'Ko jau zini?',mins:4,gen:()=>mixItems(pv.v,pv.p,6,['hear','pick'],['hear'])}:{k:'move',ph:0,ic:'🔥',t:'¡Calienta el cuerpo!',s:'Iesildīšanās',mins:3,steps:WARM});
+ u.vsets.forEach(([t,a])=>S.push({k:'cards',ph:1,ic:'🃏',t:'Vocabulario: '+t,s:'Vārdi',mins:4,items:cardsV(a)}));
+ S.push({k:'cards',ph:1,ic:'💬',t:'Frases',s:'Frāzes',mins:3,items:u.p.map(([a,b])=>({front:a,sub:b,say:a}))});
+ S.push({k:'gram',ph:1,ic:'📘',t:'Gramática fácil',s:'Vienkārša gramatika',mins:3});
+ S.push({k:'quiz',ph:2,ic:'🎧',t:'Escucha y toca',s:'Klausies',mins:4,gen:()=>sample(u.v,6).map(x=>qHear(x,u.v))});
+ S.push({k:'quiz',ph:2,ic:'👆',t:'¿Cómo se dice?',s:'Kā tas sakāms?',mins:4,gen:()=>sample(u.v,6).map(x=>qPick(x,u.v))});
+ S.push({k:'match',ph:2,ic:'🔗',t:'Parejas',s:'Savieno pārus',mins:4,gen:()=>sample(u.v,6).map(x=>x[2]?[x[2],x[0],x[0]]:[x[0],x[1],x[0]])});
+ S.push({k:'quiz',ph:2,ic:'⌨️',t:'Escribe la palabra',s:'Raksti vārdu',mins:5,gen:()=>sample(u.v,5).map(qType)});
+ u.extra.filter(e=>e.ph===2).forEach(e=>S.push(e));
+ S.push({k:'quiz',ph:2,ic:'✏️',t:'Completa la frase',s:'Papildini teikumu',mins:5,gen:()=>sample(u.gap,6)});
+ S.push({k:'quiz',ph:3,ic:'🎧',t:'Escucha las frases',s:'Klausies frāzes',mins:4,gen:()=>sample(u.p,5).map(x=>qHearP(x,u.p))});
+ S.push({k:'quiz',ph:3,ic:'🧩',t:'Ordena la frase',s:'Sakārto frāzi',mins:4,gen:()=>sample(u.p.filter(shortP),4).map(qOrder)});
+ u.extra.filter(e=>e.ph===3).forEach(e=>S.push(e));
+ S.push({k:'dlg',ph:3,ic:'💬',t:'Diálogo interactivo',s:'Dialogs',mins:6,items:u.d});
+ S.push({k:'me',ph:4,ic:'🗣️',t:'Habla de ti',s:'Runā par sevi',mins:5,items:u.Q});
+ S.push({k:'move',ph:4,ic:'🏃',t:u.move.t,s:u.move.s,mins:5,steps:u.move.steps});
+ S.push({k:'quiz',ph:5,ic:'🔁',t:'Repaso final',s:'Atkārtojums',mins:5,gen:()=>mixItems(u.v,u.p,8,['hear','pick','type'],['hear','order'])});
+ return S}
+U.forEach((u,i)=>{u.steps=u.mk?u.mk():build(u,i)});
+
+/* ===================== SÍLABAS 1 ===================== */
+const SW=[['sol','sol',0,'☀️','saule'],['cien','cien',0,'💯','simts'],['casa','ca-sa',0,'🏠','māja'],['libro','li-bro',0,'📘','grāmata'],['silla','si-lla',0,'🪑','krēsls'],['regla','re-gla',0,'📏','lineāls'],['lápiz','lá-piz',0,'✏️','zīmulis'],['lámpara','lám-pa-ra',0,'@lampara','lampa'],
+['mochila','mo-chi-la',1,'🎒','mugursoma'],['cuaderno','cua-der-no',1,'📓','burtnīca'],['estuche','es-tu-che',1,'@estuche','futrālis'],['tijeras','ti-je-ras',1,'✂️','šķēres'],['carpeta','car-pe-ta',1,'📁','mape'],['escuela','es-cue-la',1,'🏫','skola'],['amigo','a-mi-go',1,'🧑‍🤝‍🧑','draugs'],['pizarra','pi-za-rra',1,'🟩','tāfele'],['recreo','re-cre-o',1,'⚽','starpbrīdis'],['silencio','si-len-cio',1,'🤫','klusums'],['bolígrafo','bo-lí-gra-fo',1,'🖊️','pildspalva'],
+['profesor','pro-fe-sor',2,'🧑‍🏫','skolotājs'],['bocadillo','bo-ca-di-llo',2,'🥪','sviestmaize'],['compañero','com-pa-ñe-ro',2,'🧑‍🤝‍🧑','klasesbiedrs'],['calculadora','cal-cu-la-do-ra',3,'@calculadora','kalkulators'],['matemáticas','ma-te-má-ti-cas',2,'➗','matemātika'],['videoconsola','vi-de-o-con-so-la',4,'🎮','spēļu konsole']];
+const caps=w=>syl(w).map((t,i)=>i===w[2]?t.toUpperCase():t).join('-');const SA=(w,d)=>`<i data-say="${w}">${d}</i>`;
+const syl=w=>w[1].split('-'),nS=w=>syl(w).length,wi=x=>SW.find(w=>w[0]===x);
+function badSplit(p){p=p.slice();for(const i of shuffle([...Array(p.length-1).keys()])){const a=p[i],b=p[i+1];if(a.length>1){p[i]=a.slice(0,-1);p[i+1]=a.slice(-1)+b;return p}if(b.length>1){p[i]=a+b[0];p[i+1]=b.slice(1);return p}}return p}
+const cntQ=w=>{const n=nS(w),o=new Set([n]);while(o.size<4)o.add(1+Math.floor(Math.random()*6));const opts=[...o].sort((a,b)=>a-b).map(String);return{m:'pick',pic:w[3],q:'Escucha y cuenta las sílabas 👏',sub:'Klausies un saskaiti zilbes (viens plaudiens = viena zilbe)',say:w[0],auto:1,opts,a:opts.indexOf(String(n)),keep:1,ans:String(n),why:'Zilbes: '+w[1]+' → '+n,key:w[0]}};
+const ordQ=w=>({m:'order',q:(w[3][0]==='@'?'':w[3]+' ')+w[4],w:syl(w),a:syl(w).join(' '),say:w[0],why:w[1],key:w[0]});
+const COM=[['Escucha','Klausies','👂'],['Siéntate','Apsēdies','🪑'],['Levántate','Piecelies','🧍'],['Escribe','Raksti','✍️'],['Lee','Lasi','📖'],['Abre el cuaderno','Atver burtnīcu','📓'],['Cierra el libro','Aizver grāmatu','📕'],['Mira la pizarra','Skaties uz tāfeli','👀'],['Levanta la mano','Pacel roku','✋'],['Ponte en fila','Nostājies rindā','🚶'],['Calcula','Aprēķini','🧮'],['Silencio','Klusums','🤫'],['Repite','Atkārto','🔁'],['Dibuja','Zīmē','🖍️']];
+const comQ=c=>{const o=shuffle([c,...sample(COM.filter(x=>x!==c),3)]);return{m:'pick',q:'Escucha la orden y elige el dibujo 👂',sub:'Klausies pavēli un izvēlies zīmējumu',say:c[0],auto:1,opts:o.map(x=>x[2]),a:o.indexOf(c),ans:c[2],why:c[0]+' = '+c[1],key:c[0]}};
+
+const thQ=w=>({m:'pick',pic:w[3],q:'¿Qué sílaba suena más FUERTE? ⚡',sub:'Klausies: kura zilbe skan skaļāk?',say:w[0],auto:1,opts:syl(w),a:w[2],keep:1,ans:syl(w)[w[2]],why:'Skaļā zilbe: '+caps(w),key:w[0]+' ⚡'});
+const dcQ=w=>({m:'type',q:'Escucha y escribe 🎧',sub:'Klausies un raksti. Zilbes: '+nS(w)+' 👏',a:[w[0]],say:w[0],auto:1,why:w[1],key:w[0]});
+const recW=x=>{const w=wi(x);return{pic:w[3],t:w[1],say:w[0],lv:w[4]}};
+const G1=()=>PC('Kā skaitīt zilbes? 👏','Katrā zilbē ir PATSKAŅS (a, e, i, o, u). Cik patskaņu — tik plaudienu!',T(['Vārds','Zilbes','👏'],[['*casa','*ca-sa','2'],['*libro','*li-bro','2'],['*profesor','*pro-fe-sor','3'],['*mochila','*mo-chi-la','3']]))+PC('5 triki, kā dalīt','',T(['Triks','Piemērs','👏'],[['Viens līdzskanis → iet uz nākamo zilbi','*cua-der-no','3'],['Divi līdzskaņi → dalām pa vidu','*car-pe-ta','3'],['pr, br, tr, gr, pl, bl, cl, fl… = kopā, nedala!','*li-bro','2'],['ch, ll, rr = viens burts, nedala','*mo-chi-la','3'],['ue, ua, ie, io = VIENA zilbe!','*es-cue-la','3 (nevis 4!)']]));
+const G2=()=>PC('Skaļā zilbe ⚡','Katram vārdam ir viena zilbe, ko saki SKAĻĀK. Lielie burti = skaļā zilbe.',T(['Vārds beidzas ar…','Skaļā zilbe','Piemērs'],[['patskani, n vai s','priekšpēdējā',SA('mochila','mo-<b>CHI</b>-la')+' · '+SA('cuaderno','cua-<b>DER</b>-no')],['cits līdzskanis (r, l, z…)','pēdējā',SA('profesor','pro-fe-<b>SOR</b>')]]))+PC('Tilde ( ´ ) = pārkāpj likumu','Tilde vienmēr rāda skaļo zilbi — tur, kur tā stāv!',T(['Vārds','Skaļā zilbe'],[[SA('ratón','ra-<b>TÓN</b>'),'tilde uz ó'],[SA('lápiz','<b>LÁ</b>-piz'),'tilde uz á'],[SA('bolígrafo','bo-<b>LÍ</b>-gra-fo'),'tilde uz í']]));
+const MV1=[{do:'🦘 Salta una vez por sílaba: cho-co-la-te (4 saltos). ¡Ahora tu comida favorita!',secs:30},{do:'👏 Aplaude el nombre de un animal: e-le-fan-te, ra-tón, tor-tu-ga… ¿cuántas palmadas?',secs:30},{do:'🕺 Baila una sílaba por paso: vi-de-o-con-so-la. ¡Seis pasos!',secs:30}];
+const MV2=[{do:'🧙 SIMÓN DICE: ¡Levántate! … ¡Siéntate! … ¡Escucha!',secs:25},{do:'🧙 SIMÓN DICE: ¡Abre el cuaderno! … ¡Escribe! … ¡Cierra el libro!',secs:25},{do:'🧙 SIMÓN DICE: ¡Levanta la mano! … ¡Mira la pizarra! … (¡Ojo! «Ponte en fila» sin «Simón dice»: ¡NO te muevas!)',secs:30},{do:'🧙 SIMÓN DICE: ¡Ponte en fila! … ¡Silencio! … ¡Salta tres veces, una por sílaba de «es-cue-la»!',secs:30},{do:'🔄 ¡Cambio de papeles! Tú eres Simón y das 3 órdenes a tu profesora. Di «Simón dice…».',secs:45}];
+const I1=[['sol','Viens plaudiens: so-l → 1 patskanis.'],['casa','2 patskaņi = 2 plaudieni: ca-sa.'],['libro','li-bro = 2 plaudieni. «br» paliek kopā!'],['profesor','3 plaudieni: pro-fe-sor. Angliski: pro-fes-sor (3).'],['compañero','4 plaudieni: com-pa-ñe-ro.'],['videoconsola','6 plaudieni — rekords! 👏👏👏👏👏👏']];
+const I2=[['carpeta','Divi līdzskaņi r+p: dalām pa vidu → car-pe-ta (3).'],['cuaderno','d starp patskaņiem iet uz nākamo zilbi → cua-der-no (3).'],['mochila','«ch» ir VIENS burts, to nedala → mo-chi-la (3).'],['escuela','«ue» = viena zilbe! es-cue-la = 3 plaudieni. NE 4 (es-cu-e-la ✗).'],['pizarra','«rr» ir viens burts → pi-za-rra (3).'],['recreo','e + o = divas zilbes → re-cre-o (3).']];
+const I3=[['casa','Skaļā zilbe: CA-sa. Beidzas ar patskani → priekšpēdējā.',0],['mochila','mo-CHI-la. Beidzas ar patskani → priekšpēdējā zilbe.',1],['cuaderno','cua-DER-no. Atkal priekšpēdējā.',1],['profesor','pro-fe-SOR. Beidzas ar r → PĒDĒJĀ zilbe!',2],['ratón','ra-TÓN. Tilde uz ó = skaļā zilbe.',1],['lápiz','LÁ-piz. Tilde uz á = skaļā zilbe.',0]];
+const DLG1=[['¡Hola! ¿Cómo te llamas?','Sveiki! Kā tevi sauc?'],['Me llamo Leo. ¿Y tú?','Mani sauc Leo. Un tevi?'],['Yo me llamo Ana. ¿Cuántos años tienes?','Mani sauc Ana. Cik tev gadu?'],['Tengo once años. ¿Y tú?','Man ir vienpadsmit gadi. Un tev?'],['Tengo doce. ¿Dónde vives?','Man ir divpadsmit. Kur tu dzīvo?'],['Vivo en Alicante. ¿Y tú?','Es dzīvoju Alikantē. Un tu?'],['Yo vivo cerca del cole. ¿Cuál es tu teléfono?','Es dzīvoju pie skolas. Kāds ir tavs tālrunis?'],['Es el seis, uno, dos, tres, cuatro, cinco.','Tas ir seši, viens, divi, trīs, četri, pieci.']];
+const DLG2=[['¿Tienes hermanos?','Vai tev ir brāļi vai māsas?'],['Sí, tengo una hermana. ¿Y tú?','Jā, man ir māsa. Un tev?'],['Yo tengo un hermano. ¿Cuál es tu color favorito?','Man ir brālis. Kāda ir tava mīļākā krāsa?'],['Mi color favorito es el verde. ¿Y el tuyo?','Mana mīļākā krāsa ir zaļā. Un tava?'],['El mío es el azul. ¿Cuál es tu comida favorita?','Manējā ir zilā. Kāds ir tavs mīļākais ēdiens?'],['Mi comida favorita es la pizza. ¿Y la tuya?','Mans mīļākais ēdiens ir pica. Un tavs?'],['La mía son los macarrones. ¿Qué hobby tienes?','Manējie ir makaroni. Kāds ir tavs hobijs?'],['Me gusta dibujar y jugar al fútbol.','Man patīk zīmēt un spēlēt futbolu.']];
+const DLG3=[['Buenos días, chicos. Sentaos, por favor.','Labrīt, bērni. Apsēdieties, lūdzu.'],['Buenos días. ¿Dónde me siento?','Labrīt. Kur man sēsties?'],['Aquí. Abre el cuaderno y escribe la fecha.','Šeit. Atver burtnīcu un uzraksti datumu.'],['Perdona, no entiendo. ¿Puedes repetir, por favor?','Atvaino, nesaprotu. Vai vari atkārtot, lūdzu?'],['Claro. Abre el cuaderno y escribe.','Protams. Atver burtnīcu un raksti.'],['Vale. ¿Cómo se escribe «miércoles»?','Labi. Kā raksta «miércoles»?'],['Eme, i, e, erre, ce, o, ele, e, ese.','M, i, e, r, c, o, l, e, s.'],['¡Gracias, profe!','Paldies, skolotāj!']];
+const TK_ME=[{pic:'👋',q:'¿Cómo te llamas?',frame:'Me llamo ___.',ex:'Me llamo Leo.'},{pic:'🎂',q:'¿Cuántos años tienes?',frame:'Tengo ___ años.',ex:'Tengo once años.'},{pic:'🏠',q:'¿Dónde vives?',frame:'Vivo en ___.',ex:'Vivo en Alicante.'},{pic:'📱',q:'¿Cuál es tu número de teléfono?',frame:'Mi número es el ___.',ex:'Mi número es el seis, uno, dos, tres, cuatro, cinco.'},{pic:'👨‍👩‍👧',q:'¿Tienes hermanos?',frame:'Tengo ___. / No tengo hermanos.',ex:'Tengo una hermana y un hermano.'},{pic:'🎨',q:'¿Cuál es tu color favorito?',frame:'Mi color favorito es el ___.',ex:'Mi color favorito es el azul.'},{pic:'🍕',q:'¿Cuál es tu comida favorita?',frame:'Mi comida favorita es ___.',ex:'Mi comida favorita es la pizza.'}];
+const TK_ASK=[{pic:'🎂',q:'Pregunta a tu profesora cuántos años tiene.',ex:'¿Cuántos años tienes?'},{pic:'🏠',q:'Pregunta dónde vive.',ex:'¿Dónde vives?'},{pic:'📱',q:'Pregunta su número de teléfono.',ex:'¿Cuál es tu número de teléfono?'},{pic:'⚽',q:'Pregunta qué hobby tiene.',ex:'¿Qué hobby tienes?'},{pic:'🍕',q:'Pregunta cuál es su comida favorita.',ex:'¿Cuál es tu comida favorita?'}];
+const TK_BAG=[{q:'¿Qué llevas en la mochila?',hint:'En mi mochila hay … y …',ex:'En mi mochila hay un cuaderno, un estuche y una calculadora.'},{q:'¿Para qué sirve la regla?',hint:'Sirve para …',ex:'Sirve para medir.'},{q:'¿Para qué sirve la calculadora?',hint:'Sirve para …',ex:'Sirve para calcular.'},{q:'¿Cuál es tu asignatura favorita?',hint:'Mi asignatura favorita es …',ex:'Mi asignatura favorita es la música.'},{q:'¿Qué haces en el recreo?',hint:'En el recreo … (juego, como, hablo)',ex:'En el recreo juego con mis amigos y como un bocadillo.'},{q:'¿Qué hobby tienes?',hint:'Me gusta … / Juego a …',ex:'Me gusta dibujar y jugar al fútbol.'}];
+const TK_FREE1=[{pic:'🤝',q:'Es tu primer día. Preséntate a un compañero nuevo (nombre, edad, dónde vives, hobby).',lv:'Pirmā diena. Iepazīsties ar klasesbiedru.',secs:45,ex:'¡Hola! Me llamo Leo. Tengo once años. Vivo en Alicante. Me gusta dibujar. ¿Y tú?'},{pic:'🍕',q:'Habla de tu comida y tu color favoritos y pregunta lo mismo a tu compañero.',lv:'Pastāsti par mīļāko ēdienu un krāsu un pajautā to pašu.',secs:40,ex:'Mi comida favorita es la pizza y mi color favorito es el azul. ¿Y tú?'}];
+const TK_FREE2=[{pic:'🙉',q:'La profesora habla muy rápido y no entiendes nada. ¿Qué dices?',lv:'Skolotāja runā ļoti ātri un tu nesaproti. Ko saki?',secs:30,ex:'Perdona, no entiendo. ¿Puedes repetir más despacio, por favor?'},{pic:'🚻',q:'Necesitas ir al baño y quieres beber agua. Pide permiso.',lv:'Tev jāiet uz tualeti un jāiedzer ūdens. Pajautā atļauju.',secs:30,ex:'¿Puedo ir al baño, por favor? ¿Y puedo beber agua?'},{pic:'✏️',q:'No tienes lápiz. Habla con tu compañero.',lv:'Tev nav zīmuļa. Aprunājies ar klasesbiedru.',secs:30,ex:'Perdona, no tengo lápiz. ¿Me prestas uno, por favor? ¡Gracias!'},{pic:'🔤',q:'No sabes una palabra en español. Pregunta cómo se dice y cómo se escribe.',lv:'Nezini spāņu vārdu. Pajautā, kā to saka un raksta.',secs:30,ex:'¿Cómo se dice «skolotājs» en español? ¿Y cómo se escribe «profesor»?'},{pic:'🧙',q:'Eres el profe: da 3 órdenes a tu profesora con «Simón dice».',lv:'Tu esi skolotājs! Dod 3 pavēles.',secs:30,ex:'Simón dice: siéntate. Simón dice: abre el cuaderno. Simón dice: escribe.'},{pic:'🏫',q:'Cuéntale a un amigo cómo es tu cole nuevo y qué hay en tu clase.',lv:'Pastāsti draugam par jauno skolu.',secs:45,ex:'Mi cole es grande. En mi clase hay sillas, mesas y libros. Mi profesor es simpático.'}];
+const S1={n:'Aplaude y habla',sub:'Contar sílabas · Presentarme',mission:'🎒 Día 1: llegar al cole',ic:'👏',pages:'Cuaderno p. 13',vsets:[],v:[],p:[],G:G1,steps:[
+{k:'move',ph:0,ic:'🦘',t:'¡Salta las palabras!',s:'Lec vārdus',mins:3,badge:'🦘 Saltarín',steps:MV1},
+{k:'syl',ph:1,ic:'🧩',t:'Palabras en trocitos',s:'Vārdi gabaliņos',mins:3,items:I1},
+{k:'gram',ph:1,ic:'📘',t:'Cómo contar sílabas',s:'Kā skaitīt zilbes',mins:3,badge:'📘 Listo',G:G1},
+{k:'syl',ph:1,ic:'🔬',t:'Cuidado con estas',s:'Uzmanies!',mins:3,items:I2},
+{k:'quiz',ph:2,ic:'👏',t:'Aplaude y cuenta',s:'Saskaiti zilbes',mins:2,gen:()=>sample(SW,6).map(cntQ)},
+{k:'quiz',ph:2,ic:'🧩',t:'Ordena los trocitos',s:'Sakārto zilbes',mins:3,badge:'🧩 Constructor',gen:()=>sample(SW.filter(w=>nS(w)>=2&&nS(w)<=4),5).map(ordQ)},
+{k:'catchsyl',ph:2,ic:'🦊',t:'¡Pilla al Profe Zorro!',s:'Pieķer lapsu',mins:4,badge:'🕵️ Detective'},
+{k:'draw',ph:2,ic:'🎨',t:'Mi monstruo de sílabas',s:'Mans zilbju briesmonis',mins:4,badge:'🎨 Artista',task:{tpl:'monster',t:'Termina el monstruo: dale 3 ojos (¡«mo-chi-la» tiene 3 sílabas!), patas, pelo y colores.',lv:'Pabeidz briesmoni: 3 acis, kājas, mati un krāsas!',say:'Termina el monstruo. Dale tres ojos, patas y colores.',frame:'Mi monstruo se llama ___ y tiene ___ ojos porque ___ tiene ___ sílabas.'}},
+{k:'rec',ph:3,ic:'🎙️',t:'Mi voz: palabras',s:'Mana balss: vārdi',mins:3,badge:'🎙️ Voz de oro',items:['mochila','escuela','profesor','compañero','videoconsola'].map(recW)},
+{k:'dlg',ph:3,ic:'👋',t:'Diálogo 1 · Un compañero nuevo',s:'Jauns klasesbiedrs',mins:3,items:DLG1},
+{k:'talk',ph:3,ic:'🗣️',t:'Habla 1 · Preséntate',s:'Runā: iepazīstini sevi',mins:4,badge:'🗣️ Charlatán',lvl:'Nivel 1 · la frase está en pantalla · 1. līmenis',items:TK_ME},
+{k:'dlg',ph:4,ic:'💛',t:'Diálogo 2 · Mis gustos',s:'Mani vaļasprieki',mins:3,items:DLG2},
+{k:'talk',ph:4,ic:'❓',t:'Habla 2 · ¡Pregunta tú!',s:'Tu jautā!',mins:3,lvl:'Nivel 2 · tú preguntas, tu profesora responde · tu jautā',items:TK_ASK},
+{k:'talk',ph:5,ic:'🎤',t:'Misión Día 1 · libre',s:'Brīvā runa',mins:4,badge:'🏅 Misión 1 cumplida',lvl:'Nivel 3 · libre · 3. līmenis: brīvi',items:TK_FREE1}]};
+const S2={n:'Fuerte y claro',sub:'Sílaba fuerte · Clase · Pedir ayuda',mission:'🏫 Día 2: sobrevivir en clase',ic:'⚡',pages:'Cuaderno p. 13',vsets:[],v:[],p:[],G:G2,steps:[
+{k:'move',ph:0,ic:'🧙',t:'Simón dice… (¡en el cole!)',s:'Simons saka… (skolā)',mins:4,badge:'🧙 Mago de órdenes',steps:MV2},
+{k:'quiz',ph:0,ic:'👂',t:'Escucha la orden',s:'Klausies pavēli',mins:3,gen:()=>sample(COM,6).map(comQ)},
+{k:'syl',ph:1,ic:'⚡',t:'La sílaba fuerte',s:'Skaļā zilbe',mins:3,items:I3},
+{k:'gram',ph:1,ic:'📘',t:'Fuerte y tilde',s:'Skaļā zilbe un tilde',mins:3,badge:'⚡ Trueno',G:G2},
+{k:'quiz',ph:2,ic:'⚡',t:'¿Dónde suena el trueno?',s:'Kur ir pērkons?',mins:3,gen:()=>sample(SW.filter(w=>nS(w)>=2),6).map(thQ)},
+{k:'quiz',ph:2,ic:'🎧',t:'Dictado ninja',s:'Ninja diktāts',mins:3,badge:'🥷 Ninja',gen:()=>sample(SW.filter(w=>nS(w)>=2&&nS(w)<=4),5).map(dcQ)},
+{k:'draw',ph:2,ic:'🎒',t:'Mi mochila para el cole',s:'Mana mugursoma skolai',mins:4,task:{tpl:'bag',t:'Termina la mochila: dibuja 4 cosas que llevas al cole y coloréalas.',lv:'Pabeidz mugursomu: uzzīmē 4 lietas, ko nes uz skolu.',say:'Dibuja cuatro cosas que llevas al cole.',frame:'En mi mochila hay ___, ___, ___ y ___.'}},
+{k:'rec',ph:3,ic:'🎙️',t:'Mi voz: frases de clase',s:'Mana balss: frāzes',mins:3,badge:'🎙️ Voz de oro',items:[{pic:'🙉',t:'Perdona, no entiendo.',say:'Perdona, no entiendo.',lv:'Atvaino, nesaprotu.'},{pic:'🔁',t:'Repite, por favor.',say:'Repite, por favor.',lv:'Atkārtojiet, lūdzu.'},{pic:'🔤',t:'¿Cómo se escribe?',say:'¿Cómo se escribe?',lv:'Kā to raksta?'},{pic:'🚻',t:'¿Puedo ir al baño?',say:'¿Puedo ir al baño?',lv:'Vai drīkstu iet uz tualeti?'}]},
+{k:'talk',ph:3,ic:'💭',t:'Habla 1 · Mochila y clase',s:'Runā: tikai mājiens',mins:4,lvl:'Nivel 2 · solo una pista · 2. līmenis',items:TK_BAG},
+{k:'dlg',ph:3,ic:'🏫',t:'Diálogo · En clase',s:'Klasē',mins:3,badge:'🏫 Alumno estrella',items:DLG3},
+{k:'draw',ph:4,ic:'🏫',t:'Mi clase nueva',s:'Mana jaunā klase',mins:3,task:{tpl:'class',t:'Dibuja tu clase nueva: a tu profesor, a un compañero y 3 cosas de la clase.',lv:'Uzzīmē savu jauno klasi: skolotāju, klasesbiedru un 3 lietas.',say:'Dibuja tu clase nueva.',frame:'En mi clase hay ___. Mi profesor es ___. Mi compañero se llama ___.'}},
+{k:'talk',ph:5,ic:'🎤',t:'Habla 2 · Mi primera semana',s:'Mana pirmā nedēļa',mins:6,badge:'🏅 Misión 2 cumplida',lvl:'Nivel 3 · libre · 3. līmenis: brīvi',items:TK_FREE2},
+{k:'quiz',ph:5,ic:'🔁',t:'Repaso final',s:'Atkārtojums',mins:4,gen:()=>shuffle([...sample(SW,2).map(cntQ),...sample(SW.filter(w=>nS(w)>=2),2).map(thQ),...sample(SW.filter(w=>nS(w)>=2&&nS(w)<=4),2).map(ordQ),...sample(SW.filter(w=>nS(w)>=2&&nS(w)<=4),2).map(dcQ)])}]};
+U.length=0;U.push(S1,S2);
+const PAUSES=[
+{e:"🦘",t:"¡Salta y grita!",d:"Salta 10 veces y grita cada número en español: ¡uno, dos, tres…!",lv:"Lēc 10 reizes un skaļi saki skaitļus spāniski!",secs:30,tw:["Grita el nombre de un objeto de la casa en cada salto.","Grita los números de cien en cien: ¡cien, doscientos…!","Salta hacia delante («aquí») y hacia atrás («allí») gritando.","Grita «¡lo, la, los, las!» en cada salto."]},
+{e:"🤖",t:"Robot y zombi",d:"Camina por la habitación como un robot y después como un zombi. Di: «Soy un robot» y «Soy un zombi».",lv:"Staigā kā robots, tad kā zombijs!",secs:40,tw:["Robot: toca un objeto de clase y di su nombre.","Robot: da un paso por cada número: cien, doscientos, trescientos…","Robot grande y robot pequeño: «Soy más grande que tú».","Robot: «Lo veo», «La veo»."]},
+{e:"🏃",t:"Corre y toca",d:"Corre hasta una pared, tócala y vuelve. Hazlo 5 veces.",lv:"Skrien līdz sienai, pieskaries un atgriezies. 5 reizes!",secs:40,tw:["En cada pared di un objeto: «¡la silla!», «¡el libro!»…","Cada vuelta suma 100: cien, doscientos, trescientos…","Toca algo cerca («este») y algo lejos («aquel»).","Cada vez di «Lo toco» o «La toco»."]},
+{e:"⚽",t:"¡Gooool!",d:"Chuta un balón imaginario y grita «¡GOOOL!» Celebra como un futbolista.",lv:"Iesit iedomātu bumbu un kliedz «GOOOL!»",secs:30,tw:["Celebra y di un objeto de tu habitación.","Celebra y di un número: «¡Quinientos!»","Chuta: «¡Esta pelota es mejor que esa!»","Chuta y di: «La chuto»."]},
+{e:"🧊",t:"¡Congelados!",d:"Baila. Cuando tu profesora diga «¡congelados!», quédate quieto como una estatua.",lv:"Dejo! Kad skolotāja saka «congelados», sasalsti kā statuja.",secs:45,tw:["Cuando te congeles, di el nombre de un objeto.","Cuando te congeles, di un número de tres cifras.","Cuando te congeles, señala algo y di «este», «ese» o «aquel».","Cuando te congeles, di una frase con «lo» o «la»."]},
+{e:"🌈",t:"El color secreto",d:"Toca 5 cosas del mismo color y di el color en español: rojo, azul, verde, amarillo…",lv:"Pieskaries 5 viena krāsas lietām un nosauc krāsu!",secs:45,tw:["Toca objetos de casa o de clase de ese color.","Di cuántos objetos hay: «¡Hay cinco!»","Di si están cerca o lejos: «Este es rojo, aquel es azul».","Di: «Lo toco, es rojo»."]},
+{e:"🐉",t:"Dragón respiro",d:"Respira hondo y sopla fuego tres veces. Después grita «¡Rugido!»",lv:"Dziļi ieelpo, trīs reizes izpūt uguni un nokliedz «Rugido!»",secs:30,tw:["Sopla fuego sobre un objeto de clase imaginario.","Sopla fuego y cuenta: cien, doscientos, trescientos.","Sopla fuego a «aquel» dragón lejano.","Sopla y di: «Lo soplo»."]},
+{e:"🚀",t:"Cohete",d:"Cuenta atrás desde diez en cuclillas. En cero, salta y grita «¡Despegue!»",lv:"Skaiti atpakaļ no desmit pietupienā. Pie nulles lec un kliedz «Despegue!»",secs:30,tw:["El cohete lleva objetos de casa: nombra tres.","Cuenta atrás de cien en cien: novecientos… cien.","El cohete está allí, lejos: «Aquel cohete».","Di: «Lo lanzo»."]},
+{e:"💃",t:"Baile loco",d:"Baila como quieras durante 30 segundos. ¡Sin parar!",lv:"Dejo, kā gribi 30 sekundes. Nepārtraukti!",secs:30,tw:["Baila y señala objetos de la habitación.","Baila y cuenta de cien en cien.","Baila hacia un lado («aquí») y hacia el otro («allí»).","Baila y repite «lo, la, los, las» al ritmo."]},
+{e:"👏",t:"Aplausos",d:"Aplaude al ritmo: 1 vez, 2 veces, 3 veces… hasta 10. Cuenta en voz alta.",lv:"Plaudē: 1 reizi, 2 reizes, 3 reizes… līdz 10. Skaiti skaļi!",secs:40,tw:["Con cada aplauso nombra un objeto.","Aplaude y di: cien, doscientos, trescientos…","Aplaude fuerte («aquel» lejos) y flojo («este» cerca).","Aplaude y di: «Los aplaudo»."]}
+];
+(function(){
+const $=s=>document.querySelector(s),stage=$('#stage');
+function h(t,a,...c){const e=document.createElement(t);for(const k in(a||{})){const v=a[k];if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}c.flat(9).forEach(x=>{if(x==null||x===false)return;e.append(x&&x.nodeType?x:document.createTextNode(x))});return e}
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[¿?¡!.,;:«»"'…]/g,'').replace(/\s+/g,' ').trim();
+let P={done:{},log:[],on:true,auto:true,rate:.85,voice:'',send:true};
+try{Object.assign(P,JSON.parse(localStorage.getItem('esp-unidad2')||'{}'))}catch(e){}
+if(P.v4!==1){Object.keys(P.done).forEach(k=>{if(k.indexOf('3-')===0)delete P.done[k]});P.v4=1}
+const save=()=>{try{localStorage.setItem('esp-unidad2',JSON.stringify(P))}catch(e){}};
+/* ---------- voz ---------- */
+let voices=[];const hasTTS='speechSynthesis' in window;
+const vsc=v=>(/natural|neural/i.test(v.name)?0:/online|google/i.test(v.name)?1:2)+(/es[-_]ES/i.test(v.lang)?0:.5);
+function fillSel(){$('#vs').innerHTML=voices.length?voices.map(v=>`<option value="${v.name}" ${v.name===P.voice?'selected':''}>${v.name} · ${v.lang}</option>`).join(''):'<option>Nav spāņu balss</option>'}
+function loadVoices(){if(!hasTTS)return;try{voices=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)||/spanish|español|m[oó]nica|paulina|jorge|juan|diego|marisol|ang[eé]lica|francisca|soledad|elvira|[aá]lvaro|abril|dalia|helena|lorena|pablo|sabina|ra[uú]l/i.test(v.name)).sort((a,b)=>vsc(a)-vsc(b))}catch(e){}fillSel();vstat()}
+function vstat(){const e=$('#vstat');if(!e)return;e.textContent=!hasTTS?'⚠️ Este navegador no tiene voz. Usa Microsoft Edge.':voices.length?'✅ '+voices.length+' voces en español':'⏳ Cargando voces… (si no aparecen, recarga la página en Edge)'}
+if(hasTTS){speechSynthesis.onvoiceschanged=loadVoices;loadVoices();[300,1000,2500,5000].forEach(ms=>setTimeout(loadVoices,ms))}
+/* Edge/Chrome: el motor se queda parado hasta el primer toque; lo despertamos y lo mantenemos vivo */
+let spkTimer=0;const wake=()=>{try{hasTTS&&speechSynthesis.resume()}catch(e){}};
+addEventListener('pointerdown',()=>{loadVoices();wake()},{once:true,capture:true});
+function mk(t,slow){const u=new SpeechSynthesisUtterance(String(t).replace(/[·…]/g,' ').replace(/ \/ /g,', '));const v=voices.find(x=>x.name===P.voice)||voices[0];if(v){u.voice=v;u.lang=v.lang}else u.lang='es-ES';u.rate=P.rate*(slow?.65:1);return u}
+function speak(t,slow,force){if((!P.on&&!force)||!hasTTS||!t)return;try{if(!voices.length)loadVoices();clearInterval(spkTimer);speechSynthesis.cancel();wake();
+ const u=mk(t,slow);u.onend=u.onerror=()=>clearInterval(spkTimer);
+ setTimeout(()=>{try{speechSynthesis.speak(u);spkTimer=setInterval(()=>{if(speechSynthesis.speaking){speechSynthesis.pause();speechSynthesis.resume()}else clearInterval(spkTimer)},9000)}catch(e){}},80)}catch(e){}}
+const sayA=t=>{if(P.auto)speak(t)};
+$('#vs').onchange=e=>{P.voice=e.target.value;save();speak('Hola, me llamo Liga.',0,1)};
+$('#rt').value=P.rate;$('#rv').textContent=(+P.rate).toFixed(2)+'×';
+$('#rt').oninput=e=>{P.rate=+e.target.value;$('#rv').textContent=P.rate.toFixed(2)+'×';save()};
+document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{P.rate=+b.dataset.sp;$('#rt').value=P.rate;$('#rv').textContent=P.rate.toFixed(2)+'×';save();speak('Hola, ¿cómo estás? Hoy aprendemos español.',0,1)});
+$('#ts').onclick=()=>speak('Hola, ¿cómo estás? Hoy aprendemos español.',0,1);
+$('#von').checked=P.on;$('#vau').checked=P.auto;
+$('#von').onchange=e=>{P.on=e.target.checked;if(!P.on)try{speechSynthesis.cancel()}catch(x){}save()};
+$('#vau').onchange=e=>{P.auto=e.target.checked;save()};
+const spk=(t,label,cls,slow)=>h('button',{class:'btn small '+(cls||''),type:'button','aria-label':'Escuchar',onclick:()=>speak(t,slow)},label||'🔊');
+/* ---------- estado, registro, correo a la profesora ---------- */
+let timers=[],cur=null,lessonCur=null,since=0;
+const PRAISE=[["¡Muy bien!","Ļoti labi!"],["¡Fantástico!","Fantastiski!"],["¡Fenomenal!","Fenomenāli!"],["¡Genial!","Super!"],["¡Perfecto!","Lieliski!"],["¡Excelente!","Teicami!"],["¡Buen trabajo!","Labs darbs!"]];
+const PRAISE2=[["¡Eres una máquina!","Tu esi mašīna!"],["¡Crack!","Čempions!"],["¡Qué nivel!","Kāds līmenis!"],["¡Imparable!","Neapturams!"],["¡Cerebro de campeón!","Čempiona smadzenes!"]];PRAISE.push(...PRAISE2);
+const ENC=[["¡No pasa nada, el cerebro está aprendiendo! 🧠","Nekas ļauns, smadzenes mācās!"],["¡Casi! A la siguiente lo pillas. 💪","Gandrīz! Nākamreiz izdosies!"],["¡Los errores son parte del juego! 🎮","Kļūdas ir spēles daļa!"],["¡Sigue! Vas genial. 🚀","Turpini! Tev iet lieliski!"]];
+const MOT=[["¡Vas como un cohete! 🚀","Tu ej kā raķete!"],["¡Tu cerebro está en modo súper! 🧠⚡","Tavas smadzenes ir super režīmā!"],["¡Un reto más y eres leyenda! 🏅","Vēl viens uzdevums un tu esi leģenda!"],["¡Qué bien aguantas! 💪","Cik labi tu turies!"],["¡Hablas cada vez mejor! 🗣️","Tu runā aizvien labāk!"]];
+let streak=0;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const key=(l,b)=>l+'-'+b;
+const lstyle=li=>'--lc:var(--c'+(li+1)+');--lcs:var(--c'+(li+1)+'s)';
+const clearTimers=()=>{timers.forEach(clearInterval);timers=[];try{hasTTS&&speechSynthesis.cancel()}catch(e){}};
+function frame(li,...n){clearTimers();stage.style.cssText=li==null?'':lstyle(li);stage.replaceChildren(...n);window.scrollTo(0,0)}
+function lg(ctx,it,ok,m,ans){const x=String(it.key||it.q||'?').slice(0,80);P.log.push({t:Date.now(),l:ctx.li,b:ctx.bi,x,o:ok?1:0,m:m||it.m});if(P.log.length>2500)P.log.splice(0,500);save();if(cur){cur.n++;if(ok)cur.ok++;else cur.err.push(x);cur.items.push((ok?'✔ ':'✘ ')+'['+(m||it.m)+'] '+x+' → '+String(ans==null?'—':ans).slice(0,80)+(it.retry?' (repetición)':''))}}
+function mailBody(c,extra){const u=U[c.l],st=u.steps[c.b];const o=Object.assign({_subject:'Progreso de '+ALUMNO+' · Sílabas · Clase '+(c.l+1)+' · '+st.t+(extra._partial?' (INCOMPLETO)':''),_template:'table',_captcha:'false',alumno:ALUMNO,unidad:'Lección especial: Las sílabas',fecha:new Date().toLocaleString('es-ES'),clase:'Clase '+(c.l+1)+': '+u.n,paso:st.t,intentos:c.n,aciertos_totales:c.ok+'/'+c.n,errores:[...new Set(c.err)].join(' | ')||'—',detalle_respuestas:c.items.join('\n')||'—',textos_libres:c.txt.join(' | ')||'—',minutos:Math.round((Date.now()-c.t0)/6000)/10,voz:(P.on?'activada':'desactivada')+' · '+(P.voice||'automática')+' · velocidad '+(+P.rate).toFixed(2)+'×',progreso_total:starsTotal()+'/'+totalSteps()*3+' estrellas',navegador:navigator.userAgent.slice(0,120),pantalla:innerWidth+'x'+innerHeight},extra);delete o._partial;return o}
+function postMail(o,beacon){try{fetch('https://formsubmit.co/ajax/'+TEACHER_EMAIL,{method:'POST',keepalive:!!beacon,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)}).catch(()=>{})}catch(e){}}
+function sendMail(ctx,stars,good,total){if(!P.send||!TEACHER_EMAIL||!cur)return;const c=cur;cur=null;postMail(mailBody(c,{estrellas:stars+'/3',aciertos:good+'/'+total,estado:'TERMINADO'}))}
+/* si el alumno cierra, cambia de pestaña o sale a medias, la profesora recibe igualmente lo que hizo */
+function sendPartial(){if(!P.send||!TEACHER_EMAIL||!cur||!cur.n||cur.n===cur.sent)return;const c=cur;c.sent=c.n;postMail(mailBody(c,{_partial:1,estado:'INCOMPLETO (salió antes de terminar)'}),1)}
+addEventListener('pagehide',sendPartial);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sendPartial()});
+function stats(){const it={};let min=0,pt=0,tn=0,te=0;const days=new Set;
+ P.log.forEach(e=>{if(pt&&e.t-pt<18e4)min+=(e.t-pt)/6e4;pt=e.t;days.add(new Date(e.t).toLocaleDateString('lv-LV'));if(e.o===2)return;tn++;if(!e.o){te++;it[e.x]=(it[e.x]||0)+1}});
+ return{tn,te,pc:tn?Math.round(100*(tn-te)/tn):0,days:days.size,min:Math.round(min),top:Object.entries(it).sort((a,b)=>b[1]-a[1]).slice(0,10)}}
+/* ---------- piezas comunes ---------- */
+const starsOf=n=>h('span',{class:'stars','aria-label':n+' de 3 estrellas'},[1,2,3].map(i=>h('span',{class:i<=n?'':'off'},'★')));
+function confetti(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;const fx=$('#fx');fx.replaceChildren(...Array.from({length:26},()=>h('span',{style:'left:'+Math.random()*96+'%;animation-delay:'+Math.random()*.9+'s'},rnd(['🎉','⭐','✨','🎈','🌟','🧡']))));setTimeout(()=>fx.replaceChildren(),3800)}
+function topbar(ctx,i,n){return h('div',{},h('button',{class:'btn small ghost',style:'margin-bottom:10px',type:'button',onclick:()=>lessonView(ctx.li)},'← Menú'),n?h('div',{class:'prog'},h('div',{class:'dots'},Array.from({length:n},(_,k)=>h('i',{class:k<i?'on':k===i?'cur':''})))):null)}
+function fb(ok,right,why,say){const p=rnd(PRAISE);
+ return h('div',{class:'fb '+(ok?'ok pop':'no')},
+  ok?[h('div',{class:'big'},p[0]),h('div',{class:'lv'},p[1])]:(()=>{const e=rnd(ENC);return[h('div',{class:'big'},e[0]),h('div',{class:'lv'},e[1])]})(),
+  !ok&&right?h('p',{},'Pareizi ir: ',h('b',{},right)):null,why?h('p',{},why):null,
+  say?h('div',{},spk(say,'🔊 Escuchar')):null)}
+const nextBtn=(fn,label)=>h('button',{class:'btn go',type:'button',onclick:fn},label||'Siguiente →');
+const optLabel=(it,o)=>it.picOnly?[ph(pic(o))]:(it.optpic&&pic(o))?[ph(pic(o)),' '+o]:[o];
+/* ---------- pausas ---------- */
+const sheet=h('div',{id:'sheet',hidden:true,role:'dialog','aria-label':'Pausas'});document.body.append(sheet);let ptimers=[];
+const PCOL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--sun)'];
+function closeSheet(){ptimers.forEach(clearInterval);ptimers=[];sheet.hidden=true}
+function openSheet(){since=0;sheet.hidden=false;pauseMenu()}
+function pauseGrid(){return h('div',{class:'pgrid'},PAUSES.map((p,i)=>h('button',{class:'pcard',style:'--pc:'+PCOL[i%5],type:'button',onclick:()=>{since=0;sheet.hidden=false;pauseCard(i)}},h('span',{class:'e'},p.e),h('b',{},p.t))))}
+function pauseMenu(){ptimers.forEach(clearInterval);ptimers=[];sheet.scrollTop=0;sheet.replaceChildren(h('div',{class:'in'},h('div',{class:'hello'},h('span',{class:'mascot'},'🦜'),h('div',{class:'bubble'},'¿Quieres una pausa? Elige una.')),pauseGrid(),h('button',{class:'btn go',type:'button',onclick:closeSheet},'← Volver a la clase')))}
+function pauseCard(i){const p=PAUSES[i];ptimers.forEach(clearInterval);ptimers=[];sheet.scrollTop=0;let t=p.secs;const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+ const tm=h('div',{class:'timer'},fmt(t));const li=lessonCur;
+ const go=h('button',{class:'btn go',type:'button',onclick:()=>{go.hidden=true;const iv=setInterval(()=>{t--;tm.textContent=t>0?fmt(t):'¡Listo!';if(t<=0)clearInterval(iv)},1000);ptimers.push(iv)}},'¡Empezar!');
+ sheet.replaceChildren(h('div',{class:'in'},h('div',{class:'card',style:'--lc:'+PCOL[i%5]},h('div',{class:'pic'},p.e),h('p',{class:'big-do'},p.t),h('p',{class:'qtext center'},p.d),h('p',{class:'sub center'},p.lv),li!=null&&p.tw[li]?h('div',{class:'tw'},'Con esta clase: '+p.tw[li]):null,tm,h('div',{class:'row',style:'justify-content:center'},go)),
+  h('div',{class:'row'},h('button',{class:'btn',type:'button',onclick:pauseMenu},'Otra pausa'),h('button',{class:'btn go',type:'button',onclick:closeSheet},'← Volver a la clase'))))}
+$('#pausebtn').addEventListener('click',openSheet);
+/* ---------- tipos de actividad ---------- */
+const RUN={};
+function seq(B,items,ctx,done){const list=items.slice();let i=0,good=0;const total=items.length;
+ const mkNext=it=>ok=>{if(ok&&!it.retry)good++;if(!ok&&!it.retry)list.splice(Math.min(i+3,list.length),0,Object.assign({},it,{retry:true}));i++;i<list.length?show():done(good,total)};
+ function show(){const it=list[i];(RUN[it.m]||RUN.pick)(it,ctx,i,list.length,mkNext(it))}
+ show()}
+RUN.pick=function(it,ctx,i,n,next){
+ const opts=it.keep?it.opts.map((o,k)=>({o,ok:k===it.a})):shuffle(it.opts.map((o,k)=>({o,ok:k===it.a})));
+ const fbBox=h('div',{});let locked=false;
+ const btns=opts.map((x,k)=>h('button',{class:'opt'+(it.picOnly?' pic':''),type:'button','aria-label':it.picOnly?'imagen':x.o,onclick:()=>pick(k)},optLabel(it,x.o)));
+ function pick(k){if(locked)return;locked=true;btns.forEach(b=>b.disabled=true);const ok=opts[k].ok;btns[k].classList.add(ok?'ok':'no');if(!ok)btns[opts.findIndex(x=>x.ok)].classList.add('ok');lg(ctx,it,ok,'pick',opts[k].o);
+  ok?streak++:streak=0;fbBox.replaceChildren(fb(ok,it.ans||opts.find(x=>x.ok).o,it.why,it.say),streak>=3?h('p',{class:'qtext center pop'},'🔥 ¡Racha de '+streak+'! Imparable · Sērija '+streak+'!'):null,h('div',{style:'margin-top:12px'},nextBtn(()=>next(ok),i+1<n?'Siguiente →':'Terminar')));
+  if(it.say)sayA(it.say)}
+ frame(ctx.li,topbar(ctx,i,n),h('div',{class:'card'},
+  it.pic?h('div',{class:'pic'},ph(it.pic)):null,
+  it.q?h('p',{class:'qtext'},it.q):null,
+  it.sub?h('p',{class:'sub'},it.sub):null,
+  it.say?h('div',{class:'row'},spk(it.say,'🔊 Escuchar',it.auto?'go':''),spk(it.say,'🐢 Más lento','',1)):null,
+  h('div',{class:'opts'},btns),fbBox));
+ if(it.auto)sayA(it.say)};
+RUN.type=function(it,ctx,i,n,next){
+ const inp=h('input',{class:'txt',type:'text',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'Tu respuesta'}),fbBox=h('div',{});let locked=false;
+ const chk=h('button',{class:'btn sea',type:'button',onclick:check},'Comprobar');
+ function check(){if(locked||!inp.value.trim())return;locked=true;const a=inp.value;
+  const eq=it.a.some(x=>norm(x)===norm(a)),na=!eq&&it.a.some(x=>norm(noart(x))===norm(noart(a))),ok=eq||na;
+  inp.disabled=true;chk.hidden=true;lg(ctx,it,ok,'type',a);
+  const exact=it.a.some(x=>x.toLowerCase().replace(/\s+/g,' ').trim()===a.toLowerCase().replace(/\s+/g,' ').trim());
+  const note=eq?(exact?'':'Uzmanies ar uzsvaru: '+it.a[0]):na?'Neaizmirsti artikulu: '+it.a[0]:'';
+  fbBox.replaceChildren(fb(ok,it.a[0],note||it.why,it.say||it.a[0]),h('div',{style:'margin-top:12px'},nextBtn(()=>next(ok),i+1<n?'Siguiente →':'Terminar')));
+  sayA(it.say||it.a[0])}
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+ const hint=h('button',{class:'btn small ghost',type:'button',onclick:e=>{e.currentTarget.replaceWith(h('span',{class:'sub'},'Empieza por: «'+it.a[0].split(' ')[0].slice(0,3)+'…»'))}},'💡 Pista');
+ frame(ctx.li,topbar(ctx,i,n),h('div',{class:'card'},
+  it.pic?h('div',{class:'pic'},ph(it.pic)):null,
+  /^\d+$/.test(it.q)?h('div',{class:'numfront'},it.q):h('p',{class:'qtext'},it.q),
+  it.sub?h('p',{class:'sub'},it.sub):null,it.say&&it.auto?h('div',{class:'row'},spk(it.say,'🔊 Escuchar','go'),spk(it.say,'🐢 Más lento','',1)):null,inp,
+  h('div',{class:'row'},['á','é','í','ó','ú','ñ','¿'].map(c=>h('button',{class:'btn small',type:'button','aria-label':'Letra '+c,onclick:()=>{if(!inp.disabled){inp.value+=c;inp.focus()}}},c)),hint),chk,fbBox));
+ if(it.auto&&it.say)sayA(it.say);setTimeout(()=>inp.focus(),50)};
+RUN.order=function(it,ctx,i,n,next){
+ let pool=shuffle(it.w.map((w,k)=>({w,k}))),ans=[],locked=false;
+ const poolBox=h('div',{class:'tiles'}),ansBox=h('div',{class:'tiles ans'}),fbBox=h('div',{});
+ const chk=h('button',{class:'btn sea',type:'button',onclick:check},'Comprobar');
+ function draw(){poolBox.replaceChildren(...pool.map(t=>h('button',{class:'tile',type:'button',onclick:()=>{if(locked)return;pool=pool.filter(x=>x!==t);ans.push(t);draw()}},t.w)));
+  ansBox.replaceChildren(...ans.map(t=>h('button',{class:'tile',type:'button',onclick:()=>{if(locked)return;ans=ans.filter(x=>x!==t);pool.push(t);draw()}},t.w)));chk.disabled=!ans.length}
+ function check(){if(locked)return;locked=true;const ok=norm(ans.map(t=>t.w).join(' '))===norm(it.a);chk.hidden=true;lg(ctx,it,ok,'order',ans.map(t=>t.w).join(' '));
+  fbBox.replaceChildren(fb(ok,it.a,it.why,it.say),h('div',{style:'margin-top:12px'},nextBtn(()=>next(ok),i+1<n?'Siguiente →':'Terminar')));sayA(it.say)}
+ frame(ctx.li,topbar(ctx,i,n),h('div',{class:'card'},h('p',{class:'sub'},'Toca las palabras en orden · Pieskaries vārdiem pareizā secībā'),h('p',{class:'qtext'},it.q),ansBox,poolBox,chk,fbBox));draw()};
+function cards(B,ctx,done){const items=B.items;let i=0;
+ function show(){const it=items[i];
+  frame(ctx.li,topbar(ctx,i,items.length),h('div',{class:'card'},
+   h('p',{class:'sub center'},'Mira, escucha y repite en voz alta · Skaties, klausies un atkārto skaļi'),
+   it.pic?h('div',{class:'pic'},ph(it.pic)):null,
+   it.num?h('div',{class:'numfront'},it.front):h('p',{class:'qtext center'},it.front),
+   it.sub?h('p',{class:'sub center'},it.sub):null,
+   h('div',{class:'row',style:'justify-content:center'},spk(it.say,'🔊 Escuchar','sea'),spk(it.say,'🐢 Más lento','',1)),
+   h('div',{class:'row',style:'justify-content:center'},nextBtn(()=>{i++;i<items.length?show():done(1,1)},'¡Lo dije en voz alta!'))));
+  sayA(it.say)}
+ show()}
+function gram(B,ctx,done){const box=h('div');box.innerHTML=(B.G?B.G():U[ctx.li].G());
+ frame(ctx.li,topbar(ctx,0,0),box,h('div',{class:'row'},nextBtn(()=>done(1,1),'¡Entendido! ✓')))}
+function match(B,ctx,done){const pairs=B.gen?B.gen():B.pairs;let sel=null,miss=0,left=pairs.length;
+ const L=pairs.map((p,k)=>({t:p[0],k,say:p[2]})),R=shuffle(pairs.map((p,k)=>({t:p[1],k,say:p[2]})));
+ const msg=h('p',{class:'sub','aria-live':'polite'},'Toca uno de la izquierda y su pareja de la derecha. · Pieskaries kreisajam un tā pārim labajā pusē.');
+ const mkb=(x,side)=>{const b=h('button',{class:'mitem'+(isPic(x.t)?' big':''),type:'button'},isPic(x.t)?ph(x.t):x.t);b.addEventListener('click',()=>{if(b.classList.contains('ok'))return;
+  if(side==='L'){lb.forEach(o=>o.b.classList.remove('sel'));sel={x,b};b.classList.add('sel');return}
+  if(!sel){msg.textContent='Primero elige uno de la izquierda. · Vispirms izvēlies kreisajā pusē.';return}
+  if(sel.x.k===x.k){sel.b.classList.remove('sel');sel.b.classList.add('ok');b.classList.add('ok','pop');const p=rnd(PRAISE);msg.textContent=p[0]+' '+p[1];lg(ctx,{key:x.say||x.t},1,'match');sayA(x.say);sel=null;left--;
+   if(!left)setTimeout(()=>done(pairs.length-Math.min(miss,pairs.length),pairs.length),900)}
+  else{miss++;lg(ctx,{key:sel.x.say||sel.x.t},0,'match');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');msg.textContent='¡Casi! Prueba otra pareja. · Gandrīz! Pamēģini citu pāri.'}});return{b,x}};
+ const lb=L.map(x=>mkb(x,'L')),rb=R.map(x=>mkb(x,'R'));
+ frame(ctx.li,topbar(ctx,0,0),h('div',{class:'card'},msg,h('div',{class:'mcols'},h('div',{class:'mcol'},lb.map(o=>o.b)),h('div',{class:'mcol'},rb.map(o=>o.b)))))}
+function move(B,ctx,done){let i=0;
+ function show(){const s=B.steps[i];let t=s.secs;const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+  const tm=h('div',{class:'timer'},fmt(t));
+  const go=h('button',{class:'btn sea',type:'button',onclick:()=>{go.hidden=true;const iv=setInterval(()=>{t--;tm.textContent=t>0?fmt(t):'¡Tiempo!';if(t<=0)clearInterval(iv)},1000);timers.push(iv)}},'¡Empezar!');
+  frame(ctx.li,topbar(ctx,i,B.steps.length),h('div',{class:'card'},h('div',{class:'pic'},'🏃'),h('p',{class:'sub center'},'Movimiento · sin pantalla · kustība bez ekrāna'),h('p',{class:'big-do'},s.do),tm,
+   h('div',{class:'row',style:'justify-content:center'},go,h('button',{class:'btn go',type:'button',onclick:()=>{i++;i<B.steps.length?show():done(1,1)}},'¡Hecho!'))))}
+ show()}
+function dlg(B,ctx,done){const d=B.items;let j=0,sw=0,good=0,total=0;const log=[];
+ const bub=(x,y,me)=>h('div',{class:'bb'+(me?' me':'')},h('b',{},x),h('div',{class:'m'},y));
+ function end(){frame(ctx.li,topbar(ctx,d.length,d.length),h('div',{class:'card'},log.map(l=>bub(...l))),h('div',{class:'card center'},h('div',{class:'pic'},'👏'),h('p',{class:'qtext'},'¡Muy bien!'),h('p',{class:'sub'},'Tagad mainies lomām un atkārto dialogu. · Cambia de papel.'),h('div',{class:'row',style:'justify-content:center'},h('button',{class:'btn',type:'button',onclick:()=>{sw=1-sw;j=0;log.length=0;show()}},'Cambiar papeles ↔'),nextBtn(()=>done(good,Math.max(total,1)),'Hecho ✓'))))}
+ function show(){if(j>=d.length)return end();
+  const[x,y]=d[j],me=(j+sw)%2===1;
+  const logBox=h('div',{class:'card'},log.length?log.map(l=>bub(...l)):h('p',{class:'sub'},'Empieza el diálogo… 💬'));
+  const add=()=>{log.push([x,y,me]);j++;show()};
+  let step;
+  if(me){
+   const others=shuffle(d.map(z=>z[0]).filter(z=>z!==x)).slice(0,2);
+   const opts=shuffle([x,...others].map(o=>({o,ok:o===x})));const fbBox=h('div',{});let locked=false;
+   const btns=opts.map((o,k)=>h('button',{class:'opt',type:'button',onclick:()=>{if(locked)return;locked=true;btns.forEach(b=>b.disabled=true);btns[k].classList.add(o.ok?'ok':'no');if(!o.ok)btns[opts.findIndex(z=>z.ok)].classList.add('ok');total++;if(o.ok)good++;lg(ctx,{key:x},o.ok,'dlg');
+    fbBox.replaceChildren(fb(o.ok,x,y,x),h('div',{style:'margin-top:12px'},nextBtn(add)));sayA(x)}},o.o));
+   step=h('div',{class:'card'},h('p',{class:'sub'},'Tu turno 🗣️ · Tava kārta: ',h('b',{},y)),h('p',{class:'qtext'},'¿Qué dices?'),h('div',{class:'opts'},btns),fbBox)}
+  else{
+   const fbBox=h('div',{});
+   step=h('div',{class:'card'},h('p',{class:'sub'},'Escucha 🎧 · Klausies un padomā, ko atbildēsi'),h('div',{class:'row'},spk(x,'🔊 Escuchar','go'),spk(x,'🐢 Más lento','',1),h('button',{class:'btn small',type:'button',onclick:()=>{fbBox.replaceChildren(h('p',{class:'qtext'},x),h('p',{class:'sub'},y))}},'Ver texto')),fbBox,nextBtn(add))}
+  frame(ctx.li,topbar(ctx,j,d.length),logBox,step);if(!me)sayA(x)}
+ show()}
+function meAct(B,ctx,done){const q=B.items;let j=0;
+ function show(){if(j>=q.length)return done(1,1);const[x,y,m]=q[j];
+  const inp=h('input',{class:'txt',type:'text',autocomplete:'off',spellcheck:'false',placeholder:'Escribe o responde en voz alta…','aria-label':'Tu respuesta'}),fbBox=h('div',{});
+  const exb=h('button',{class:'btn sea',type:'button',onclick:ex},'Ver ejemplo · Piemērs');
+  function ex(){if(exb.hidden)return;exb.hidden=true;inp.disabled=true;const v=inp.value.trim();if(v&&cur)cur.txt.push(x+' → '+v);lg(ctx,{key:x},1,'me',v||'(sin escribir)');
+   fbBox.replaceChildren(h('p',{class:'sub'},'Ejemplo · Piemērs:'),h('p',{class:'qtext'},m),h('div',{},spk(m,'🔊 Escuchar','sea')),h('div',{style:'margin-top:12px'},nextBtn(()=>{j++;show()},j+1<q.length?'Siguiente →':'Terminar')));sayA(m)}
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')ex()});
+  frame(ctx.li,topbar(ctx,j,q.length),h('div',{class:'card'},h('p',{class:'sub'},'Pregunta '+(j+1)+' / '+q.length+' · Responde en voz alta con una frase completa'),h('p',{class:'qtext'},x),h('p',{class:'sub'},y),h('div',{},spk(x,'🔊 Escuchar')),inp,h('div',{class:'row'},['á','é','í','ó','ú','ñ','¿'].map(c=>h('button',{class:'btn small',type:'button','aria-label':'Letra '+c,onclick:()=>{if(!inp.disabled){inp.value+=c;inp.focus()}}},c))),exb,fbBox));
+  sayA(x);setTimeout(()=>inp.focus(),50)}
+ show()}
+function talk(B,ctx,done){const q=B.items;let j=0;
+ function show(){if(j>=q.length)return done(1,1);const it=q[j];
+  const hint=it.hint?h('button',{class:'btn small ghost',type:'button',onclick:e=>{e.currentTarget.replaceWith(h('p',{class:'tip'},'💡 '+it.hint))}},'💡 Ayuda · Palīdzība'):null;
+  const tm=it.secs?h('button',{class:'btn small',type:'button',onclick:e=>{let t=it.secs;const b=e.currentTarget;b.textContent='⏱ '+t+' s';const iv=setInterval(()=>{t--;b.textContent=t>0?'⏱ '+t+' s':'⏱ ¡Tiempo!';if(t<=0)clearInterval(iv)},1000);timers.push(iv)}},'⏱ '+it.secs+' s'):null;
+  const fbBox=h('div',{});
+  const sa=h('button',{class:'btn sea',type:'button',onclick:reveal},'¡Ya lo dije en voz alta! 🗣️');
+  function reveal(){sa.hidden=true;if(hint)hint.hidden=true;if(tm)tm.hidden=true;lg(ctx,{key:it.q},1,'talk','(habló)');
+   fbBox.replaceChildren(h('p',{class:'sub'},'Un ejemplo · Piemērs:'),h('p',{class:'qtext'},it.ex),h('div',{},spk(it.ex,'🔊 Escuchar','sea')),h('p',{class:'sub'},'🎙️ Ahora grábate y compara · Ierunā un salīdzini:'),recUI(it.ex,ctx,it.q),h('div',{style:'margin-top:12px'},nextBtn(()=>{j++;show()},j+1<q.length?'Siguiente →':'Terminar')));sayA(it.ex)}
+  frame(ctx.li,topbar(ctx,j,q.length),h('div',{class:'card'},
+   h('p',{class:'sub'},B.lvl||'Habla · Runā'),
+   it.pic?h('div',{class:'pic'},ph(it.pic)):null,
+   h('p',{class:'qtext'},it.q),it.lv?h('p',{class:'sub'},it.lv):null,
+   h('div',{class:'row'},spk(it.q,'🔊 Escuchar'),spk(it.q,'🐢 Más lento','',1)),
+   it.frame?h('p',{class:'tip'},it.frame):null,
+   h('div',{class:'row'},hint,tm),
+   h('div',{class:'row'},sa),fbBox));
+  sayA(it.q)}
+ show()}
+function catchGame(B,ctx,done){
+ const N=8,objs=sample(OBJ,N),wrongSet=new Set(shuffle([...Array(N).keys()]).slice(0,5));
+ const rounds=objs.map((o,k)=>{const art=o[0].split(' ')[0],vb=rand([['Uso','uso'],['Compro','compro']]),right=PRON[art],bad=wrongSet.has(k),pr=bad?rand(['Lo','La','Los','Las'].filter(x=>x!==right)):right;
+  return{o,right,bad,pr,vb,said:vb[0]+' '+o[0]+'. '+pr+' '+vb[1]+'.',good_s:vb[0]+' '+o[0]+'. '+right+' '+vb[1]+'.'}});
+ const OKR=[["🕵️","¡PILLADO! Detective nivel máximo.","Pieķerts! Detektīvs bez kļūdām."],["🤯","¡El loro explota de vergüenza!","Papagailis sprāgst aiz kauna!"],["🦜💥","¡Profe Loro, te he pillado!","Loro, es tevi pieķēru!"],["😎","¡Qué ojo! Nadie te engaña.","Tevi neviens nepaviltos!"],["🏆","¡Punto para ti! ¡Eres un crack!","Punkts tev! Tu esi čempions!"],["🤣","¡Jajaja! El loro lo dijo fatal.","Hahaha! Papagailis pateica nepareizi."]];
+ const NOR=[["😅","¡Casi! El loro es muy listo.","Gandrīz! Papagailis ir viltīgs."],["🙈","¡Uy! Ya lo sabes para la próxima.","Ak! Nākamreiz jau zināsi."],["🦜😜","¡Jiji! El loro te ha engañado.","Hihi! Papagailis tevi apmānīja."],["🫠","¡No pasa nada! Los detectives también fallan.","Nekas ļauns! Arī detektīvi kļūdās."]];
+ let i=0,pts=0,sk=0,good=0;
+ const nextB=()=>nextBtn(()=>{i++;show()},i+1<N?'Siguiente →':'Terminar');
+ function intro(){frame(ctx.li,topbar(ctx,0,0),h('div',{class:'card center'},h('div',{class:'parrot'},'🦜'),h('p',{class:'qtext'},'¡Pilla al Profe Loro!'),h('p',{class:'sub'},'El Profe Loro dice frases con lo, la, los, las. ¡Pero a veces se equivoca! Si hay un ERROR, toca 🚨 y corrígelo. Si está bien, toca ✅.'),h('p',{class:'sub'},'Profe Loro runā frāzes, bet dažreiz kļūdās! Ja ir KĻŪDA, spied 🚨 un izlabo. Ja viss pareizi, spied ✅.'),h('div',{class:'row',style:'justify-content:center'},nextBtn(show,'¡Vamos a pillarlo! 🕵️'))))}
+ function show(){if(i>=N)return done(good,N);const r=rounds[i];
+  const box=h('div',{});
+  const b1=h('button',{class:'btn okb',type:'button',onclick:()=>verdict(false)},'✅ ¡Correcto!'),b2=h('button',{class:'btn err',type:'button',onclick:()=>verdict(true)},'🚨 ¡ERROR!');
+  function result(ok,pack,extra,pt){b1.disabled=b2.disabled=true;const pk=pack;ok?(sk++,good+=pt>0?1:0):(sk=0);if(ok)pts+=pt;lg(ctx,{key:r.o[0]+' → '+r.right},ok,'catch',r.said);
+   box.replaceChildren(h('div',{class:'react pop'},pk[0]),h('p',{class:'qtext center'},pk[1]),h('p',{class:'sub center'},pk[2]),extra,sk>=3?h('p',{class:'qtext center pop'},'🔥 ¡Racha de '+sk+'! · Sērija '+sk+'!'):null,h('div',{},spk(r.good_s,'🔊 '+r.good_s)),h('div',{style:'margin-top:12px'},nextB()));
+   if(ok)confetti();sayA(r.good_s)}
+  function verdict(err){
+   if(!r.bad&&!err){return result(true,rnd(OKR),h('p',{class:'sub center'},'La frase estaba bien. ¡Buen oído! · Frāze bija pareiza.'),1)}
+   if(!r.bad&&err){return result(false,["🦜😇","¡Esta vez el profe tenía razón!","Šoreiz skolotājam bija taisnība!"],h('p',{class:'sub center'},'La frase estaba bien: '+r.good_s),0)}
+   if(r.bad&&!err){return result(false,["🦜😜","¡El loro te ha engañado!","Papagailis tevi apmānīja! Šeit bija kļūda."],h('p',{class:'sub center'},'Pareizi: '+r.good_s+' ('+PWHY[r.right]+')'),0)}
+   b1.disabled=b2.disabled=true;
+   const opts=['Lo','La','Los','Las'],btns=opts.map(o=>h('button',{class:'opt',type:'button',onclick:()=>{btns.forEach(b=>b.disabled=true);const ok=o===r.right;btns[opts.indexOf(r.right)].classList.add('ok');if(!ok)btns[opts.indexOf(o)].classList.add('no');
+     if(ok){result(true,rnd(OKR),h('p',{class:'sub center'},'Error pillado y corregido: '+r.o[0]+' → '+r.right+' ('+PWHY[r.right]+')'),2)}else{result(false,rnd(NOR),h('p',{class:'sub center'},'Pareizi: '+r.right+' ('+PWHY[r.right]+')'),0)}}},o));
+   box.replaceChildren(h('p',{class:'qtext center'},'¡ERROR pillado! 🚨'),h('p',{class:'sub center'},'¿Cuál es el correcto? · Kurš ir pareizais?'),h('div',{class:'opts'},btns))}
+  frame(ctx.li,topbar(ctx,i,N),h('div',{class:'card'},h('div',{class:'score'},h('span',{},'⭐ '+pts),h('span',{},sk>=2?'🔥 racha '+sk:'🕵️ ronda '+(i+1)+'/'+N)),h('div',{class:'parrot'},'🦜'),r.o[1]?h('div',{class:'pic'},ph(r.o[1])):null,h('div',{class:'say'},r.said),h('div',{class:'row',style:'justify-content:center'},spk(r.said,'🔊 Escuchar','go'),spk(r.said,'🐢 Más lento','',1)),h('p',{class:'sub center'},'¿Está bien o hay un error? · Vai ir kļūda?'),h('div',{class:'bigrow'},b1,b2),box));
+  sayA(r.said)}
+ intro()}
+
+function sylK(B,ctx,done){let i=0;const L=B.items;
+ function show(){const[wd,note,sx]=L[i],w=wi(wd),p=syl(w);
+  const lab=()=>p.length+(p.length===1?' sílaba':' sílabas')+' = '+p.length+(p.length===1?' palmada':' palmadas')+' 👏';
+  const cnt=h('p',{class:'qtext center'},lab());
+  const tiles=p.map((t,ti)=>{const b=h('button',{class:'tile',type:'button',style:'font-size:1.8rem;min-height:70px',onclick:()=>speak(t)});b.innerHTML=t.replace(/[aeiouáéíóú]/gi,m=>'<b style="color:var(--oops)">'+m+'</b>');if(ti===sx){b.innerHTML='⚡'+b.innerHTML;b.style.border='5px solid var(--oops)'}return b});
+  const ab=h('button',{class:'btn go',type:'button',onclick:()=>{ab.disabled=true;p.forEach((t,k)=>setTimeout(()=>{tiles.forEach(x=>x.style.background='');tiles[k].style.background='var(--sun)';tiles[k].classList.add('pop');cnt.textContent='👏'.repeat(k+1)+' '+(k+1);speak(t)},k*800));setTimeout(()=>{tiles.forEach(x=>x.style.background='');cnt.textContent=lab();speak(w[0]);ab.disabled=false},p.length*800+300)}},'👏 ¡Aplaude conmigo!');
+  lg(ctx,{key:w[0]},1,'syl','(visto)');
+  frame(ctx.li,topbar(ctx,i,L.length),h('div',{class:'card center'},h('div',{class:'pic'},ph(w[3])),h('div',{class:'row',style:'justify-content:center'},tiles),cnt,h('p',{class:'tip'},note),h('p',{class:'sub'},'Sarkanie burti = patskaņi · Pieskaries zilbei, lai to dzirdētu'),h('div',{class:'row',style:'justify-content:center'},ab,spk(w[0],'🔊 Palabra','sea'),spk(w[0],'🐢 Lento','',1)),h('div',{class:'row',style:'justify-content:center;margin-top:10px'},i?h('button',{class:'btn ghost',type:'button',onclick:()=>{i--;show()}},'← Atrás'):null,nextBtn(()=>{i++;i<L.length?show():done(1,1)},i+1<L.length?'Siguiente →':'¡Entendido! ✓'))));
+  sayA(w[0])}
+ show()}
+function catchSyl(B,ctx,done){
+ const N=6,ws=sample(SW.filter(w=>nS(w)>=2&&nS(w)<=5),N),bad=new Set(shuffle([0,1,2,3,4,5]).slice(0,4));
+ const R=ws.map((w,k)=>{const sh=bad.has(k)?badSplit(syl(w)).join('-'):w[1];return{w,sh,isBad:sh!==w[1]}});
+ const OK=[['🕵️','¡PILLADO! Detective nivel máximo.','Pieķerts! Detektīvs bez kļūdām.'],['🦊💥','¡Profe Zorro, te he pillado!','Zorro, es tevi pieķēru!'],['😎','¡Qué ojo! Nadie te engaña.','Tevi neviens nepaviltos!'],['🏆','¡Punto para ti! ¡Crack!','Punkts tev! Čempions!']];
+ const NO=[['😅','¡Casi! El zorro es muy listo.','Gandrīz! Lapsa ir viltīga.'],['🦊😜','¡Jiji! El zorro te ha engañado.','Hihi! Lapsa tevi apmānīja.'],['🙈','¡Uy! Ya lo sabes para la próxima.','Ak! Nākamreiz jau zināsi.']];
+ let i=0,pts=0,sk=0,good=0;
+ const nb=()=>nextBtn(()=>{i++;show()},i+1<N?'Siguiente →':'Terminar');
+ function intro(){frame(ctx.li,topbar(ctx,0,0),h('div',{class:'card center'},h('div',{class:'parrot'},'🦊'),h('p',{class:'qtext'},'¡Pilla al Profe Zorro!'),h('p',{class:'sub'},'El Profe Zorro corta las palabras en sílabas. ¡Pero a veces se equivoca! Si hay un ERROR, toca 🚨 y elige el corte correcto.'),h('p',{class:'sub'},'Lapsa dala vārdus zilbēs, bet dažreiz kļūdās! Ja ir kļūda, spied 🚨 un izvēlies pareizo dalījumu.'),h('div',{class:'row',style:'justify-content:center'},nextBtn(show,'¡Vamos! 🕵️'))))}
+ function show(){if(i>=N)return done(good,N);const r=R[i],box=h('div');
+  const b1=h('button',{class:'btn okb',type:'button',onclick:()=>vd(false)},'✅ ¡Bien cortado!'),b2=h('button',{class:'btn err',type:'button',onclick:()=>vd(true)},'🚨 ¡ERROR!');
+  function res(ok,pk,ex,pt){b1.disabled=b2.disabled=true;if(ok){sk++;if(pt>0)good++;pts+=pt}else sk=0;lg(ctx,{key:r.w[0]+' → '+r.w[1]},ok,'catchsyl',r.sh);
+   box.replaceChildren(h('div',{class:'react pop'},pk[0]),h('p',{class:'qtext center'},pk[1]),h('p',{class:'sub center'},pk[2]),h('p',{class:'sub center'},ex),sk>=3?h('p',{class:'qtext center pop'},'🔥 ¡Racha de '+sk+'! · Sērija '+sk+'!'):null,h('div',{},spk(r.w[0],'🔊 '+r.w[1])),h('div',{style:'margin-top:12px'},nb()));if(ok)confetti();sayA(r.w[0])}
+  function vd(err){
+   if(!r.isBad)return err?res(false,['🦊😇','¡Esta vez el zorro tenía razón!','Šoreiz lapsai bija taisnība!'],'Estaba bien: '+r.w[1],0):res(true,rnd(OK),'Corte correcto: '+r.w[1],1);
+   if(!err)return res(false,NO[1],'Había un error. Correcto: '+r.w[1],0);
+   b1.disabled=b2.disabled=true;
+   const alts=new Set([r.w[1]]);let n=0;while(alts.size<3&&n++<40)alts.add(badSplit(syl(r.w)).join('-'));
+   const opts=shuffle([...alts]),btns=opts.map(o=>h('button',{class:'opt',type:'button',onclick:()=>{btns.forEach(b=>b.disabled=true);const ok=o===r.w[1];btns[opts.indexOf(r.w[1])].classList.add('ok');if(!ok)btns[opts.indexOf(o)].classList.add('no');res(ok,ok?rnd(OK):rnd(NO),ok?'Error pillado y corregido: '+r.w[1]:'Correcto: '+r.w[1],ok?2:0)}},o));
+   box.replaceChildren(h('p',{class:'qtext center'},'¡ERROR pillado! 🚨'),h('p',{class:'sub center'},'¿Cuál es el corte correcto? · Kurš dalījums ir pareizais?'),h('div',{class:'opts'},btns))}
+  frame(ctx.li,topbar(ctx,i,N),h('div',{class:'card'},h('div',{class:'score'},h('span',{},'⭐ '+pts),h('span',{},sk>=2?'🔥 racha '+sk:'🕵️ ronda '+(i+1)+'/'+N)),h('div',{class:'parrot'},'🦊'),h('div',{class:'pic'},ph(r.w[3])),h('div',{class:'say'},r.sh),h('div',{class:'row',style:'justify-content:center'},spk(r.w[0],'🔊 Escuchar','go'),spk(r.w[0],'🐢 Más lento','',1)),h('p',{class:'sub center'},'¿Está bien cortada la palabra? · Vai vārds sadalīts pareizi?'),h('div',{class:'bigrow'},b1,b2),box));
+  sayA(r.w[0])}
+ intro()}
+
+function drawK(B,ctx,done){
+ const T0=B.task,cv=h('canvas',{width:640,height:400,style:'width:100%;max-width:640px;touch-action:none;background:#fff;border:3px solid var(--pop);border-radius:18px;display:block;margin:10px auto'});
+ const g=cv.getContext('2d');let col='#E63946',sz=6,dr=0,lx=0,ly=0,hist=[];
+ const tpl={monster:()=>{g.beginPath();g.ellipse(320,230,150,120,0,0,7);g.stroke()},bag:()=>{g.strokeRect(190,110,260,250);g.strokeRect(230,230,180,100);g.beginPath();g.arc(320,110,60,Math.PI,0);g.stroke()},class:()=>{g.strokeRect(150,30,340,110);g.beginPath();g.moveTo(0,260);g.lineTo(640,260);g.stroke();g.strokeRect(60,280,150,70);g.strokeRect(430,280,150,70)}};
+ const reset=()=>{g.fillStyle='#fff';g.fillRect(0,0,640,400);g.strokeStyle='#2B2118';g.lineWidth=5;g.lineCap=g.lineJoin='round';tpl[T0.tpl]();hist=[]};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*400/r.height]};
+ cv.onpointerdown=e=>{try{cv.setPointerCapture(e.pointerId)}catch(x){}hist.push(g.getImageData(0,0,640,400));if(hist.length>15)hist.shift();dr=1;[lx,ly]=pos(e);g.strokeStyle=col;g.lineWidth=sz;g.beginPath();g.moveTo(lx,ly);g.lineTo(lx+.1,ly);g.stroke()};
+ cv.onpointermove=e=>{if(!dr)return;const[x,y]=pos(e);g.strokeStyle=col;g.lineWidth=sz;g.beginPath();g.moveTo(lx,ly);g.lineTo(x,y);g.stroke();lx=x;ly=y};
+ cv.onpointerup=cv.onpointercancel=()=>{dr=0};
+ const cols=['#E63946','#FF9F1C','#FFD23F','#2EC4B6','#4D96FF','#8E44AD','#FF6FB5','#2B2118','#FFFFFF'];
+ const pal=cols.map(c=>h('button',{type:'button','aria-label':c==='#FFFFFF'?'goma':c,style:'width:44px;height:44px;border-radius:50%;border:3px solid var(--pop);background:'+c,onclick:()=>{col=c}},c==='#FFFFFF'?'🧽':''));
+ const sb=[['✏️ fino',5],['🖍️ grueso',16]].map(([l,v])=>h('button',{class:'btn small',type:'button',onclick:()=>{sz=v}},l));
+ reset();lg(ctx,{key:T0.t},1,'draw','(dibujo)');
+ frame(ctx.li,topbar(ctx,0,0),h('div',{class:'card center'},h('p',{class:'qtext'},T0.t),h('p',{class:'sub'},T0.lv),cv,h('div',{class:'row',style:'justify-content:center'},pal),h('div',{class:'row',style:'justify-content:center'},...sb,h('button',{class:'btn small',type:'button',onclick:()=>{if(hist.length)g.putImageData(hist.pop(),0,0)}},'↩️ Deshacer'),h('button',{class:'btn small ghost',type:'button',onclick:reset},'🗑️ Otra vez')),h('p',{class:'say'},T0.frame),h('div',{class:'row',style:'justify-content:center'},spk(T0.say,'🔊 Escuchar la tarea','sea'),nextBtn(()=>done(1,1),'¡Listo y lo cuento! ✓'))));
+ sayA(T0.say)}
+function album(li){const bs=U[li].steps.map((b,bi)=>[b,bi]).filter(x=>x[0].badge);return h('div',{class:'tip'},h('b',{},'🏅 Álbum de pegatinas: '),...bs.map(([b,bi])=>h('span',{style:'display:inline-block;margin:3px 6px 3px 0;padding:2px 10px;border:3px solid var(--pop);border-radius:99px;background:'+(P.done[key(li,bi)]?'var(--c1)':'transparent')+';opacity:'+(P.done[key(li,bi)]?1:.45)},P.done[key(li,bi)]?b.badge:'⬜ ?')))}
+function recUI(model,ctx,keyt){let rec,chunks=[],url,au;const st=h('span',{class:'sub'},'');
+ const rb=h('button',{class:'btn small',type:'button',onclick:async()=>{if(rec&&rec.state==='recording'){rec.stop();return}
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(s);rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{s.getTracks().forEach(t=>t.stop());if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));pb.hidden=false;rb.textContent='🎙️ Grabar otra vez';st.textContent='¡Grabado! Escúchate y compara con el modelo.';lg(ctx,{key:keyt},1,'rec','(se grabó)')};rec.start();rb.textContent='⏹️ Parar';st.textContent='🔴 Grabando… habla ahora'}
+  catch(e){st.textContent='No puedo usar el micrófono. Permite el micrófono en Edge (candado de la barra de direcciones) · Atļauj mikrofonu.'}}},'🎙️ Grabar mi voz');
+ const pb=h('button',{class:'btn small sea',type:'button',hidden:true,onclick:()=>{if(au)au.pause();au=new Audio(url);au.play()}},'▶️ Escucharme');
+ return h('div',{class:'row'},rb,pb,spk(model,'🔊 Modelo','',0),st)}
+function recK(B,ctx,done){let i=0;const L=B.items;
+ function show(){const it=L[i];frame(ctx.li,topbar(ctx,i,L.length),h('div',{class:'card center'},it.pic?h('div',{class:'pic'},ph(it.pic)):null,h('p',{class:'qtext'},it.t),it.lv?h('p',{class:'sub'},it.lv):null,h('p',{class:'sub'},'1 · Escucha el modelo   2 · Graba tu voz   3 · Escúchate y compara'),h('div',{class:'row',style:'justify-content:center'},spk(it.say,'🐢 Más lento','',1)),recUI(it.say,ctx,it.say),h('div',{style:'margin-top:12px'},nextBtn(()=>{i++;i<L.length?show():done(1,1)},i+1<L.length?'Siguiente →':'¡Terminar! ✓'))));sayA(it.say)}
+ show()}
+const KINDS={cards,gram,match,move,dlg,me:meAct,talk,catch:catchGame,syl:sylK,catchsyl:catchSyl,draw:drawK,rec:recK};
+/* ---------- pantallas ---------- */
+const totalSteps=()=>U.reduce((a,u)=>a+u.steps.length,0);
+const starsTotal=()=>Object.values(P.done).reduce((a,b)=>a+b,0);
+function nextStep(){for(let li=0;li<U.length;li++)for(let bi=0;bi<U[li].steps.length;bi++)if(!P.done[key(li,bi)])return[li,bi];return null}
+function homeView(){lessonCur=null;const ns=nextStep(),days=stats().days;
+ frame(null,h('div',{class:'hello'},h('span',{class:'mascot'},'🦜'),h('div',{class:'bubble'},'¡Misión: sobrevivir a la primera semana en el cole! 🎒')),
+  h('div',{class:'row',style:'margin-bottom:14px'},h('span',{class:'btn small ghost',style:'box-shadow:none'},'⭐ '+starsTotal()+' / '+totalSteps()*3),h('span',{class:'btn small ghost',style:'box-shadow:none'},'🔥 '+days+(days===1?' día':' días'))),
+  ns?h('p',{},h('button',{class:'btn go',type:'button',style:'width:100%;font-size:1.2rem',onclick:()=>play(ns[0],ns[1])},'▶ Continuar: '+U[ns[0]].steps[ns[1]].t)):h('p',{class:'qtext'},'¡Misión cumplida! Estás listo para el cole 🏆'),
+  h('div',{class:'tip'},'💡 ',h('b',{},'Ieteikums: '),'lai spāņu valoda skanētu dabiski, lieto ',h('b',{},'datorā'),' pārlūku ',h('b',{},'Microsoft Edge'),' (balsis ar atzīmi «Natural», piemēram, Elena vai Álvaro) vai ',h('b',{},'Google Chrome'),' (balss «Google español»). Balsi un ātrumu vari izvēlēties augšā: «Voz y velocidad».'),
+  h('div',{class:'grid'},U.map((u,li)=>{const n=u.steps.length,dn=u.steps.filter((_,bi)=>P.done[key(li,bi)]).length;
+   return h('button',{class:'lcard',style:lstyle(li),type:'button',onclick:()=>lessonView(li)},h('div',{class:'top'},h('span',{class:'ico'},u.ic),h('div',{},h('div',{class:'n'},'Unidad 2 · Clase '+(li+1)),h('h2',{},u.n))),h('p',{},u.sub),h('div',{class:'bar'},h('i',{style:'width:'+Math.round(dn/n*100)+'%'})),h('p',{class:'sub'},dn+' de '+n+' retos'))})))}
+function lessonView(li){lessonCur=li;const u=U[li],ns=nextStep(),nb=ns&&ns[0]===li?ns[1]:-1;let lp=-1;
+ const path=h('div',{class:'path'});
+ u.steps.forEach((b,bi)=>{if(b.ph!==lp){lp=b.ph;const ph2=h('div',{class:'phase'});ph2.innerHTML=PH[b.ph];path.append(ph2)}
+  const st=P.done[key(li,bi)]||0;
+  path.append(h('button',{class:'step'+(st?' done':'')+(bi===nb?' next':''),type:'button',onclick:()=>play(li,bi)},h('span',{class:'bub'},b.ic),h('span',{class:'t'},h('b',{},b.t),h('span',{},b.s+' · ~'+b.mins+' min')),st?starsOf(st):null))});
+ frame(li,h('button',{class:'btn small ghost',type:'button',onclick:homeView},'← Clases'),
+  h('div',{class:'lhead'},h('span',{class:'ico'},u.ic),h('div',{},h('h2',{},'Clase '+(li+1)+': '+u.n),h('p',{},(u.mission?u.mission+' · ':'')+u.sub+' · '+u.pages))),album(li),
+  path,h('h3',{class:'sec'},'⏸ Pausas: ¿quieres una?'),pauseGrid())}
+function play(li,bi){lessonCur=li;const B=U[li].steps[bi],ctx={li,bi};cur={l:li,b:bi,t0:Date.now(),ok:0,n:0,err:[],txt:[],items:[]};
+ const fin=(g,t)=>endView(li,bi,g,t);
+ if(B.k==='quiz')return seq(B,B.gen(),ctx,fin);
+ KINDS[B.k](B,ctx,fin)}
+function endView(li,bi,good,total){const u=U[li],B=u.steps[bi];const r=good/total,st=r>=.9?3:r>=.6?2:1;
+ P.done[key(li,bi)]=Math.max(P.done[key(li,bi)]||0,st);P.log.push({t:Date.now(),l:li,b:bi,x:B.t,o:2,m:'end'});save();
+ const more=bi+1<u.steps.length,p=rnd(PRAISE),all=u.steps.every((_,k)=>P.done[key(li,k)]);since++;
+ const scored=['quiz','match','dlg','catch','catchsyl'].includes(B.k);const dn=u.steps.filter((_,k)=>P.done[key(li,k)]).length,tot=u.steps.length,mot=rnd(MOT),half=dn===Math.ceil(tot/2);
+ const pauseRec=since>=2;
+ frame(li,h('div',{class:'card center'},h('div',{class:'pic pop'},st===3?'🏆':st===2?'🌟':'💪'),starsOf(st),B.badge?h('p',{class:'qtext pop'},'🏅 ¡Pegatina nueva: '+B.badge+'!'):null,h('p',{class:'qtext'},p[0]+' '+p[1]),
+  scored?h('p',{class:'sub'},good+' de '+total+' a la primera. Lo que falló ya lo sabes explicar.'):h('p',{class:'sub'},'Reto terminado: «'+B.t+'».'),
+  all?null:h('p',{class:'qtext center'},half?'🎉 ¡MITAD DEL CAMINO! Ya has hecho '+dn+' de '+tot+'. · Puse ceļa!':'🔥 '+dn+' de '+tot+' retos · '+mot[0]),
+  all?h('p',{class:'qtext'},'¡Has terminado toda la clase '+(li+1)+'! ¡Fenomenal! Pabeidzi visu nodarbību!'):null,
+  pauseRec?h('p',{class:'sub'},'¡Llevas dos retos! Hora de moverse un poco. · Divi uzdevumi paveikti, laiks kustēties!'):null,
+  h('div',{class:'row',style:'justify-content:center'},
+   pauseRec?h('button',{class:'btn go',type:'button',onclick:openSheet},'⏸ ¡Pausa activa!'):null,
+   more?(pauseRec?h('button',{class:'btn',type:'button',onclick:()=>play(li,bi+1)},'Siguiente reto →'):nextBtn(()=>play(li,bi+1),'Siguiente reto →')):nextBtn(()=>lessonView(li),'Menú de la clase'),
+   pauseRec?null:h('button',{class:'btn',type:'button',onclick:openSheet},'⏸ ¿Una pausa?'),
+   h('button',{class:'btn ghost',type:'button',onclick:()=>play(li,bi)},'Repetir'),
+   more?h('button',{class:'btn ghost',type:'button',onclick:()=>lessonView(li)},'Menú'):null)));
+ confetti();sendMail({li,bi},st,good,total)}
+function repView(){const{tn,te,pc,days,min,top}=stats(),sb=(e,v,l)=>h('div',{class:'sbox'},h('div',{style:'font-size:1.8rem'},e),h('b',{},v),h('span',{},l));
+ const txt='Progreso · '+new Date().toLocaleDateString('lv-LV')+'\nEstrellas: '+starsTotal()+'/'+totalSteps()*3+' · Días: '+days+' · Tiempo: '+min+' min · Aciertos: '+pc+'%\nPalabras con más errores: '+(top.map(x=>x[0]+' ('+x[1]+')').join('; ')||'—');
+ frame(null,h('button',{class:'btn small ghost',type:'button',onclick:homeView},'← Menú'),h('h2',{class:'sec'},'📊 Mi progreso · Mans progress'),
+  h('div',{class:'stat'},sb('⭐',starsTotal()+' / '+totalSteps()*3,'estrellas · zvaigznes'),sb('🔥',days,'días · dienas'),sb('⏱️',min+' min','tiempo · laiks'),sb('✅',pc+'%','aciertos · pareizi')),
+  h('div',{class:'card'},h('h3',{},'Mis clases'),U.map((u,li)=>{const dn=u.steps.filter((_,bi)=>P.done[key(li,bi)]).length;return h('div',{style:lstyle(li)},h('b',{},'Clase '+(li+1)+': '+u.n+' · '+dn+'/'+u.steps.length),h('div',{class:'bar'},h('i',{style:'width:'+Math.round(dn/u.steps.length*100)+'%'})))})),
+  h('div',{class:'card'},h('h3',{},'Palabras para repasar · Vārdi atkārtošanai'),top.length?h('ol',{},top.map(x=>h('li',{},x[0],h('span',{class:'sub'},' × '+x[1])))):h('p',{class:'sub'},'Todavía no hay datos. · Vēl nav datu.')),
+  h('div',{class:'row'},h('button',{class:'btn',type:'button',onclick:()=>{try{navigator.clipboard.writeText(txt)}catch(e){}}},'📋 Copiar'),h('button',{class:'btn ghost',type:'button',onclick:()=>{if(confirm('¿Borrar todo el progreso? · Dzēst visu progresu?')){P.done={};P.log=[];save();repView()}}},'Borrar progreso')))}
+$('#repbtn').addEventListener('click',repView);
+stage.addEventListener('click',e=>{const t=e.target.closest('[data-say]');if(t)speak(t.dataset.say.replace(/ [/] /g,', '))});
+/* ---------- seguimiento de visitas ---------- */
+if(P.send!==false){const t0=Date.now();P.visits=(P.visits||0)+1;save();
+ const base=()=>({_template:'table',_captcha:'false',alumno:ALUMNO,fecha:new Date().toLocaleString('es-ES'),visita_n:P.visits,estrellas_acumuladas:starsTotal()+'/'+totalSteps()*3,navegador:navigator.userAgent.slice(0,120),pantalla:innerWidth+'x'+innerHeight});
+ postMail(Object.assign(base(),{_subject:'👀 '+ALUMNO+' ha ABIERTO la lección de Sílabas (visita nº '+P.visits+')',evento:'ABRIÓ LA PÁGINA'}));
+ let out=0;addEventListener('pagehide',()=>{if(out)return;out=1;postMail(Object.assign(base(),{_subject:'👋 '+ALUMNO+' ha SALIDO de la lección de Sílabas',evento:'SALIÓ DE LA PÁGINA',minutos_en_la_pagina:Math.round((Date.now()-t0)/6000)/10}),1)})}
+homeView();
+})();
+</script>
+</body></html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matemáticas en español · 6º</title>
+<style>
+:root{--bg:#eef6f3;--ink:#223;--ac:#2f8f83;--ok:#2e9e5b;--bad:#d9534f;--soft:#d8ece7}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:20px}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0}h2{font-size:22px;margin:6px 0 10px}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 8px #0001;margin:12px 0}
+button{font:inherit;border:0;border-radius:14px;padding:14px 18px;background:var(--ac);color:#fff;cursor:pointer;min-height:52px}
+button.alt,.opt{background:var(--soft);color:var(--ink)}
+.opt{text-align:left;width:100%}
+.grid{display:grid;gap:10px}.g2{grid-template-columns:1fr 1fr}
+.ok{background:var(--ok)!important;color:#fff!important}
+.bad{background:var(--bad)!important;color:#fff!important}
+.sel{outline:4px solid var(--ac)}
+.bar{display:flex;gap:6px;margin:8px 0}.bar i{flex:1;height:10px;border-radius:5px;background:#cfe2dd}.bar i.d{background:var(--ac)}
+.big{font-size:30px;font-weight:700;margin-bottom:12px}
+.sm{font-size:16px;color:#556;font-weight:400}
+.circle{width:120px;height:120px;border-radius:50%;background:var(--ac);margin:20px auto;animation:br 8s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.55)}50%{transform:scale(1)}}
+#top{display:flex;justify-content:space-between;gap:8px}
+#top button{min-height:44px;padding:8px 14px}
+#fb{margin-top:12px;min-height:30px}
+</style></head><body><main>
+<div id="top"><button class="alt" onclick="home()">🏠</button><button class="alt" id="sb" onclick="tog()">🔊 Skaņa: ieslēgta</button></div>
+<div id="app"></div></main>
+<script>
+// Katra vārda ieraksts: [español, latviešu, emoji]
+const D=[
+{t:"Las operaciones",e:"➕",s:"Saskaitīšana, atņemšana, reizināšana, dalīšana",
+w:[["sumar","saskaitīt","➕"],["restar","atņemt","➖"],["multiplicar","reizināt","✖️"],["dividir","dalīt","➗"],["más","plus","➕"],["menos","mīnus","➖"],["por","reiz (×)","✖️"],["entre","dalīts ar (:)","➗"],["es igual a","ir vienāds ar","🟰"],["el resultado","rezultāts","🎯"]],
+say:["Cinco más tres son ocho.","Diez menos cuatro son seis.","Dos por cuatro son ocho.","Doce entre tres son cuatro."],
+dl:[["¿Cuánto es seis por dos?",["Seis por dos son doce.","Seis por dos son ocho.","Seis entre dos son tres."],"6 × 2 = 12. «por» nozīmē reizināt, «entre» nozīmē dalīt."],
+["¿Cuánto es quince menos siete?",["Quince menos siete son ocho.","Quince menos siete son veintidós.","Quince menos siete son nueve."],"15 − 7 = 8. Ja būtu 22, tad tas būtu 15 + 7."],
+["Profe: Divide veinte entre cuatro.",["Veinte entre cuatro son cinco.","Veinte por cuatro son ochenta.","Veinte más cuatro son veinticuatro."],"«dividir» = dalīt, tātad 20 : 4 = 5."]]},
+{t:"Fracciones y decimales",e:"🍕",s:"Puse, trešdaļa, komats, procenti",
+w:[["la fracción","daļskaitlis","🍕"],["la mitad","puse","½"],["un tercio","trešdaļa","⅓"],["un cuarto","ceturtdaļa","¼"],["el numerador","skaitītājs","⬆️"],["el denominador","saucējs","⬇️"],["la coma","komats (0,5)","🔸"],["el porcentaje","procents","%"],["el decimal","decimāldaļskaitlis","🔢"],["el entero","vesels skaitlis","1️⃣"]],
+say:["La mitad de diez es cinco.","Un cuarto de ocho es dos.","Cero coma cinco es la mitad.","El cincuenta por ciento es la mitad."],
+dl:[["¿Cuál es la mitad de dieciocho?",["La mitad de dieciocho es nueve.","La mitad de dieciocho es seis.","La mitad de dieciocho es treinta y seis."],"Puse = dalīt ar 2. 18 : 2 = 9."],
+["En un tercio (1/3), ¿cuál es el denominador?",["El denominador es el tres.","El denominador es el uno.","El denominador es la coma."],"Saucējs ir apakšā (3). Skaitītājs ir augšā (1)."],
+["¿Cómo se lee 0,5?",["Cero coma cinco.","Cero punto cinco.","Cinco coma cero."],"Spānijā decimāldaļās raksta un saka «coma» (komats), nevis punktu."]]},
+{t:"Geometría",e:"📐",s:"Figūras, malas, leņķi, perimetrs, laukums",
+w:[["el triángulo","trijstūris","🔺"],["el cuadrado","kvadrāts","🟦"],["el rectángulo","taisnstūris","▭"],["el círculo","aplis","⚪"],["el lado","mala","📏"],["el ángulo","leņķis","📐"],["el vértice","virsotne","📍"],["el ángulo recto","taisnais leņķis","⌞"],["el perímetro","perimetrs","🛣️"],["el área","laukums","🟩"]],
+say:["El cuadrado tiene cuatro lados iguales.","El triángulo tiene tres vértices.","El rectángulo tiene cuatro ángulos rectos.","El perímetro es la suma de los lados."],
+dl:[["¿Cuántos lados tiene un triángulo?",["Un triángulo tiene tres lados.","Un triángulo tiene cuatro lados.","Un triángulo tiene dos lados."],"Tri- nozīmē trīs: trijstūrim ir 3 malas."],
+["Un cuadrado tiene lados de cinco centímetros. ¿Cuál es el perímetro?",["El perímetro es veinte centímetros.","El perímetro es cinco centímetros.","El perímetro es veinticinco centímetros."],"Perimetrs = 4 × 5 = 20. Skaitlis 25 ir laukums (5 × 5)."],
+["¿Qué figura no tiene vértices?",["El círculo no tiene vértices.","El cuadrado no tiene vértices.","El rectángulo no tiene vértices."],"Aplim nav stūru un virsotņu."]]},
+{t:"Medidas y problemas",e:"📏",s:"Mērvienības un uzdevumu vārdi",
+w:[["el metro","metrs","📏"],["el centímetro","centimetrs","📎"],["el kilo","kilograms","⚖️"],["el gramo","grams","🪶"],["el litro","litrs","🥛"],["la hora","stunda","⏰"],["el problema","uzdevums","❓"],["calcula","aprēķini","🧮"],["resuelve","atrisini","✏️"],["la respuesta","atbilde","✅"]],
+say:["Calcula y escribe la respuesta.","Un metro tiene cien centímetros.","Un kilo tiene mil gramos.","Resuelve el problema."],
+dl:[["Profe: Resuelve el problema.",["Leo, calculo y escribo la respuesta.","Escribo solo un número sin leer.","No hago nada."],"Vispirms izlasi uzdevumu, tad aprēķini un uzraksti atbildi."],
+["¿Cuántos centímetros tiene un metro?",["Un metro tiene cien centímetros.","Un metro tiene diez centímetros.","Un metro tiene mil centímetros."],"1 m = 100 cm."],
+["Tengo dos litros de agua y bebo uno. ¿Cuánto queda?",["Queda un litro.","Quedan tres litros.","Quedan dos litros."],"2 − 1 = 1. «Queda» = atlicis."]]}
+];
+const $=s=>document.querySelector(s),app=$('#app');
+let snd=true,cur,sc,M,S,F,OO,NX;
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+function say(t){if(!snd||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.85;speechSynthesis.speak(u)}
+function tog(){snd=!snd;if(!snd&&window.speechSynthesis)speechSynthesis.cancel();$('#sb').textContent=snd?'🔊 Skaņa: ieslēgta':'🔇 Skaņa: izslēgta'}
+function hd(n,t){return '<div class="bar">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=n?'d':'')+'"></i>').join('')+'</div><h2>'+t+'</h2>'}
+function home(){cur=null;if(window.speechSynthesis)speechSynthesis.cancel();
+app.innerHTML='<h1>Matemáticas en español</h1><p class="sm">Izvēlies vienu nodarbību. Katra ir apmēram 10 minūtes.</p>'+
+D.map((l,i)=>'<button class="alt card big" style="display:block;width:100%;text-align:left" onclick="start('+i+')">'+l.e+' '+(i+1)+'. '+l.t+'<div class="sm">'+l.s+'</div></button>').join('')}
+function start(i){cur=D[i];sc=0;
+app.innerHTML='<h1>'+cur.e+' '+cur.t+'</h1><div class="card"><h2>Respira · Elpo</h2><div class="circle"></div><p>Ieelpo, kad aplis aug. Izelpo, kad tas sarūk. Divreiz.</p><button onclick="learn()">Estoy listo ✔</button></div>'}
+function learn(){
+app.innerHTML=hd(1,'Mācāmies vārdus')+'<p class="sm">Pieskaries katram vārdam: dzirdi to un atkārto skaļi.</p><div class="grid g2">'+
+cur.w.map((w,i)=>'<button class="alt" onclick="say(cur.w['+i+'][0])">'+w[2]+' <b>'+w[0]+'</b><div class="sm">'+w[1]+'</div></button>').join('')+'</div><p><button onclick="match()">Siguiente →</button></p>'}
+function match(){M={p:sh(cur.w).slice(0,5),a:null,n:0};const L=[0,1,2,3,4],R=sh(L);
+app.innerHTML=hd(2,'Une pārus')+'<p class="sm">Pieskaries spāņu vārdam, tad tā tulkojumam.</p><div class="grid g2"><div class="grid">'+
+L.map(i=>'<button class="opt a" onclick="pa(this,'+i+')">'+M.p[i][0]+'</button>').join('')+'</div><div class="grid">'+
+R.map(i=>'<button class="opt b" onclick="pb(this,'+i+')">'+M.p[i][1]+'</button>').join('')+'</div></div><p id="fb"></p>'}
+function pa(b,i){if(b.disabled)return;document.querySelectorAll('.a').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');M.a=i;M.ab=b;say(M.p[i][0])}
+function pb(b,j){if(b.disabled||M.a===null)return;
+if(j===M.a){b.classList.add('ok');M.ab.classList.remove('sel');M.ab.classList.add('ok');b.disabled=M.ab.disabled=true;M.a=null;
+if(++M.n==5)$('#fb').innerHTML='✔ ¡Muy bien!<br><button onclick="listen()">Siguiente →</button>'}
+else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),600)}}
+function listen(){
+const Q=sh(cur.w).slice(0,6).map(w=>({say:w[0],show:'🔊 '+w[2],o:[w[1],...sh(cur.w.filter(x=>x!==w)).slice(0,2).map(x=>x[1])],why:'«'+w[0]+'» latviski ir «'+w[1]+'». Nekas, ejam tālāk!'}));
+quiz(3,'Klausies · ko tas nozīmē?',Q,saying)}
+function quiz(n,t,items,done){let i=0;
+(function q(){if(i>=items.length)return done();const it=items[i];F=0;S=it.say;
+OO=sh(it.o.map((x,k)=>[x,k==0]));
+app.innerHTML=hd(n,t+' ('+(i+1)+'/'+items.length+')')+'<div class="card"><div class="big">'+it.show+'</div><button class="alt" onclick="say(S)">🔊 Otra vez</button></div><div class="grid">'+
+OO.map((x,k)=>'<button class="opt" onclick="pick('+k+')">'+x[0]+'</button>').join('')+'</div><div id="fb"></div>';
+setTimeout(()=>say(S),300);
+window.pick=function(k){if(F)return;F=1;const bs=document.querySelectorAll('.opt'),c=OO[k][1];
+bs[k].classList.add(c?'ok':'bad');if(c)sc++;else bs[OO.findIndex(x=>x[1])].classList.add('ok');
+$('#fb').innerHTML=(c?'✔ ¡Muy bien! ':'')+(c&&!it.rd?'':it.why)+(c&&it.rd?'<br>🎤 Tagad nolasi atbildi skaļi!':'')+'<br><button onclick="NX()">Siguiente →</button>';
+if(it.rd&&c)say(OO[k][0])};
+NX=()=>{i++;q()}})()}
+function saying(){let i=0;
+(function s(){if(i>=cur.say.length)return dlg();const t=cur.say[i];S=t;
+app.innerHTML=hd(4,'Saki skaļi ('+(i+1)+'/'+cur.say.length+')')+'<div class="card"><div class="big">'+t+'</div><p class="sm">1. Noklausies. 2. Atkārto skaļi. 3. Vēlreiz ātrāk.</p><button class="alt" onclick="say(S)">🔊 Escuchar</button></div><button onclick="NX()">🎤 Ya lo dije ✔</button>';
+NX=()=>{i++;s()}})()}
+function dlg(){
+quiz(5,'Saruna ar skolotāju',cur.dl.map(d=>({show:d[0].startsWith('Profe')?d[0]:'Profe: «'+d[0]+'»',say:d[0].replace('Profe: ',''),o:d[1],why:d[2],rd:1})),end)}
+function end(){const st=sc>=8?'⭐⭐⭐':sc>=5?'⭐⭐':'⭐';
+app.innerHTML=hd(5,'¡Terminado!')+'<div class="card"><div class="big">'+st+'</div><p>Pareizas atbildes: '+sc+' no 9. Malacis!</p><button onclick="start(D.indexOf(cur))">Atkārtot</button> <button class="alt" onclick="home()">Citas nodarbības</button></div>'}
+function route(){const h=location.hash.match(/^#l([1-4])$/);if(h)start(h[1]-1);else home()}
+addEventListener('hashchange',route);route();
+</script></body></html>

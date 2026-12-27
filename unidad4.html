@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unidad 4 · La tilde</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&family=Fredoka:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FFF6E3;--line:#EADFC4;--sf:#FFFEF8;--ink:#2B2A33;--mu:#6A6657;--ln:#DCCFAE;--pop:#2B2A33;--sun:#F2B705;--c1:#1B998B;--s1:#D7F1EC;--c2:#7B5CD6;--s2:#E6DEFA;--c3:#F2603C;--s3:#FFDFD3;--c4:#F2B705;--s4:#FFF0B8;--okb:#D6F2E3;--ok:#0F7B5F;--nb:#FFE0D4;--no:#B5391B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1B2825;--line:#273733;--sf:#25352F;--ink:#F6F1E3;--mu:#B8C2B4;--ln:#3A4D47;--pop:#0C1311;--s1:#1E4A45;--s2:#3A3068;--s3:#653427;--s4:#5C4A12;--okb:#1C4A3B;--ok:#6EE7B7;--nb:#5A2B20;--no:#FFA58A}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1B2825;--line:#273733;--sf:#25352F;--ink:#F6F1E3;--mu:#B8C2B4;--ln:#3A4D47;--pop:#0C1311;--s1:#1E4A45;--s2:#3A3068;--s3:#653427;--s4:#5C4A12;--okb:#1C4A3B;--ok:#6EE7B7;--nb:#5A2B20;--no:#FFA58A}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 35px),var(--bg);color:var(--ink);font:400 18px/1.45 Lexend,system-ui,sans-serif;padding:0 16px 40px}
+body::before{content:"";position:fixed;left:7px;top:0;bottom:0;width:3px;background:#F2603C66;pointer-events:none}
+.wrap{max-width:820px;margin:0 auto}
+h1,h2,h3,.word{font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;font-weight:700;margin:0;line-height:1.1}
+h1{font-size:2.1rem}h2{font-size:1.45rem}
+.hl{background:linear-gradient(transparent 58%,var(--sun) 58%);padding:0 .1em}
+button,a.btn{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px solid var(--c2);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:8px 18px;border-radius:14px;border:3px solid var(--pop);background:var(--sf);font-weight:700;box-shadow:4px 4px 0 var(--pop);text-decoration:none}
+.btn:active:not([disabled]){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--pop)}
+.btn.go{background:var(--sun);color:#2B2A33}
+.btn.sea{background:var(--c1);color:#fff}
+.btn.small{min-height:44px;padding:4px 14px;font-size:.95rem}
+.btn.ghost{box-shadow:none;border-color:var(--ln);background:transparent}
+.btn[disabled]{opacity:.45;cursor:default}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0;flex-wrap:wrap}
+.top h1{flex:1;min-width:200px}
+.top h1 small{display:block;font:700 .75rem Lexend,sans-serif;color:var(--c3);letter-spacing:.1em;text-transform:uppercase}
+.logo{font-size:2.6rem;display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.logo{animation:none}}
+.t2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0 8px}
+.cnt{margin-left:auto;font-weight:700;color:var(--mu)}
+.bar{height:16px;background:var(--sf);border:3px solid var(--pop);border-radius:6px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--lc,var(--c1)) 0 10px,transparent 10px 14px);transition:width .4s}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.lc{text-align:left;background:var(--ls);border:3px solid var(--pop);border-radius:18px;padding:14px;display:flex;gap:14px;align-items:center;box-shadow:6px 6px 0 var(--pop);width:100%}
+.lc:nth-child(odd){transform:rotate(-.6deg)}.lc:nth-child(even){transform:rotate(.6deg)}
+.lc:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--pop)}
+.lc .ico{width:66px;height:66px;border-radius:50%;background:var(--lc);border:3px solid var(--pop);display:grid;place-items:center;font-size:2.3rem;flex:none;color:#fff}
+.lc .n{font-size:.78rem;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.lc h2{font-size:1.3rem}
+.lc p{margin:2px 0 0;font-size:.95rem}
+.card{background:var(--sf);border:3px solid var(--pop);border-radius:18px;padding:18px;margin:12px 0;box-shadow:6px 6px 0 var(--pop)}
+.center{text-align:center}
+.em{font-size:4.2rem;line-height:1.1;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;align-items:center;min-height:96px}
+.em svg{width:92px;height:92px}
+.chip svg{width:1.8rem;height:1.8rem;vertical-align:middle}
+.cap{margin:0 0 4px;color:var(--mu);font-weight:700}
+.word{font-size:2.8rem;margin:.2rem 0;color:var(--ink)}
+.qt{font-weight:700;font-size:1.15rem;margin:.4rem 0 0}
+.mu{color:var(--mu);margin:.2rem 0}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0}
+.opt{min-height:62px;font-size:1.15rem}
+.opt.good{background:var(--okb);border-color:var(--ok)}
+.opt.bad{background:var(--nb);border-color:var(--no)}
+.fb{border-radius:14px;padding:12px 14px;margin:8px 0;border:3px solid}
+.fb.yes{background:var(--okb);border-color:var(--ok)}.fb.no{background:var(--nb);border-color:var(--no)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.chip{padding:.4rem .8rem;border:3px solid var(--pop);background:var(--sf);border-radius:14px;font-weight:700;box-shadow:3px 3px 0 var(--pop)}
+.chip span{font-size:1.4rem}
+.chip.on{background:var(--sun);color:#2B2A33}
+.rule{display:grid;gap:12px;margin:10px 0}
+.rule>div{border:3px solid var(--pop);border-radius:14px;padding:10px 14px}
+.r1{background:var(--s1)}.r2{background:var(--s4)}
+.ex{font-weight:700;letter-spacing:.02em}
+.ov{position:fixed;inset:0;background:rgba(10,14,12,.65);display:grid;place-items:center;padding:16px;z-index:9}
+.ov>div{background:var(--sf);border:3px solid var(--pop);border-radius:18px;padding:18px;max-width:560px;max-height:90vh;overflow:auto}
+.stars{font-size:2rem}
+</style></head>
+<body><div class="wrap" id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$("#app");
+let snd=true;
+const sh=a=>[...a].sort(()=>Math.random()-.5),pick=(a,n)=>sh(a).slice(0,n);
+const plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const AC={a:"á",e:"é",i:"í",o:"ó",u:"ú"};
+const acc=s=>{let k=s.search(/[aeo]/);if(k<0)k=Math.max(s.lastIndexOf("i"),s.lastIndexOf("u"));return s.slice(0,k)+AC[s[k]]+s.slice(k+1)};
+const SV={
+goma:`<g transform="rotate(-20 50 52)"><rect x="14" y="36" width="72" height="32" rx="7" fill="#fff" stroke="currentColor" stroke-width="5"/><rect x="14" y="36" width="38" height="32" rx="7" fill="#FF8FB1" stroke="currentColor" stroke-width="5"/></g><circle cx="22" cy="84" r="3" fill="#FF8FB1"/><circle cx="34" cy="90" r="2.5" fill="#FF8FB1"/><circle cx="46" cy="86" r="2" fill="#FF8FB1"/>`,
+pizarra:`<rect x="8" y="16" width="84" height="58" rx="5" fill="#2F6B4F" stroke="#B7791F" stroke-width="7"/><path d="M22 34h34M22 46h46M22 58h24" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M26 84h48" stroke="#B7791F" stroke-width="6" stroke-linecap="round"/><rect x="58" y="78" width="10" height="5" fill="#fff"/>`,
+estuche:`<path d="M30 42V24l6-10 6 10v18M50 42V20l6-10 6 10v22M70 42V28l6-10 6 10v14" fill="#FFC933" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><rect x="8" y="42" width="84" height="40" rx="14" fill="#F2603C" stroke="currentColor" stroke-width="5"/><path d="M16 62h68" stroke="#fff" stroke-width="4" stroke-dasharray="6 5"/>`,
+sacapuntas:`<g transform="rotate(-35 58 40)"><rect x="46" y="30" width="46" height="14" fill="#FFC933" stroke="currentColor" stroke-width="4"/><path d="M46 30L28 37L46 44Z" fill="#E0A458" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M28 37l-5 0" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g><path d="M18 40c-6-8 2-16 10-10" fill="none" stroke="#C98A4B" stroke-width="4" stroke-linecap="round"/><path d="M12 62h44l8 24H12z" fill="#1B998B" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="30" cy="74" r="7" fill="#fff" stroke="currentColor" stroke-width="3"/>`,
+pegamento:`<rect x="34" y="12" width="32" height="26" rx="5" fill="#fff" stroke="currentColor" stroke-width="5"/><rect x="26" y="38" width="48" height="52" rx="8" fill="#7B5CD6" stroke="currentColor" stroke-width="5"/><rect x="34" y="52" width="32" height="22" rx="4" fill="#FFC933" stroke="currentColor" stroke-width="3"/>`,
+pupitre:`<path d="M12 34h76l-10 18H22z" fill="#E0A458" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M30 52v36M70 52v36M30 74h40" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="38" y="18" width="24" height="14" rx="3" fill="#FF8FB1" stroke="currentColor" stroke-width="3"/>`,
+compas:`<circle cx="50" cy="14" r="7" fill="#FFC933" stroke="currentColor" stroke-width="4"/><path d="M50 21L26 84M50 21L74 78" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M26 84l-2 8" stroke="#8A8A99" stroke-width="5" stroke-linecap="round"/><path d="M74 78l5-14 6 6z" fill="#F2603C" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M34 62h32" stroke="currentColor" stroke-width="4"/>`};
+const pic=w=>w.em.startsWith("svg:")?`<svg viewBox="0 0 100 100" role="img" aria-label="${w.es}">${SV[w.em.slice(4)]}</svg>`:w.em;
+const W=a=>a.map(x=>{const p=x.split("|");return{es:p[0],lv:p[1],sy:p[2].split("-"),st:+p[3],em:p[4],ar:p[5]||"",tl:/[áéíóú]/.test(p[0])}});
+const P=W(["mochila|mugursoma|mo-chi-la|1|🎒|una","cuaderno|burtnīca|cua-der-no|1|📓|un","libro|grāmata|li-bro|0|📘|un","goma|dzēšgumija|go-ma|0|svg:goma|una","regla|lineāls|re-gla|0|📏|una","silla|krēsls|si-lla|0|🪑|una","puerta|durvis|puer-ta|0|🚪|una","ventana|logs|ven-ta-na|1|🪟|una","pizarra|tāfele|pi-za-rra|1|svg:pizarra|una","estuche|penālis|es-tu-che|1|svg:estuche|un","tijeras|šķēres|ti-je-ras|1|✂️|unas","sacapuntas|asināmais|sa-ca-pun-tas|2|svg:sacapuntas|un","examen|eksāmens|e-xa-men|1|📝|un","escuela|skola|es-cue-la|1|🏫|una","profesora|skolotāja|pro-fe-so-ra|2|👩‍🏫|una","deberes|mājasdarbs|de-be-res|1|📚✏️|unos","colores|krāsas|co-lo-res|1|🎨|unos","alumnos|skolēni|a-lum-nos|1|🧒👧|unos","pegamento|līme|pe-ga-men-to|2|svg:pegamento|un","hoja|lapa|ho-ja|0|📄|una","pupitre|sols|pu-pi-tre|1|svg:pupitre|un","lunes|pirmdiena|lu-nes|0|📅"]);
+const T=W(["lección|stunda, nodarbība|lec-ción|1|📖|una","balón|bumba|ba-lón|1|⚽|un","ratón|datorpele|ra-tón|1|🖱️|un","autobús|autobuss|au-to-bús|2|🚌|un","compás|cirkulis|com-pás|1|svg:compas|un","inglés|angļu valoda|in-glés|1|🇬🇧","francés|franču valoda|fran-cés|1|🇫🇷","canción|dziesma|can-ción|1|🎵|una","atención|uzmanība|a-ten-ción|2|⚠️","educación|izglītība|e-du-ca-ción|3|🎓","televisión|televīzija|te-le-vi-sión|3|📺|una","adiós|uz redzēšanos|a-diós|1|👋","pantalón|bikses|pan-ta-lón|2|👖"]);
+const ALL=[...P,...T],MIX=n=>sh([...pick(P,Math.ceil(n/2)),...pick(T,Math.floor(n/2))]);
+const caps=w=>w.sy.map((s,i)=>i==w.st?s.toUpperCase():s).join("-");
+const sp=w=>{const p=w.sy.map(plain),L=p.length-1,j=k=>p.map((s,i)=>i==k?acc(s):s).join("");return[...new Set(w.tl?[p.join(""),j(0)]:[j(w.st),j(L>w.st?L:0)])].filter(x=>x!==w.es)};
+const endn=w=>{const c=w.es.slice(-1);return/[aeiou]/.test(c)?"patskani":"burtu "+c};
+const why=w=>w.tl?`„${w.es}” beidzas ar ${endn(w)}, un skaļā zilbe ir PĒDĒJĀ (${caps(w)}) → vajag tildi uz tās: ${w.es}`:`„${w.es}” beidzas ar ${endn(w)}, un skaļā zilbe ir otrā no beigām (${caps(w)}) → tilde nav vajadzīga.`;
+const Qsyl=w=>({w,say:w.es,em:pic(w),cap:w.lv,p:"¿Qué sílaba suena más FUERTE? ⚡",sub:"Klausies un pieskaries skaļajai zilbei!",o:w.sy.map(plain),a:w.st,why:"Skaļā zilbe: "+caps(w)});
+const Qyn=w=>({w,say:w.es,em:pic(w),cap:w.lv,txt:plain(w.es),p:"¿Lleva tilde? ´",sub:"Vai šim vārdam vajag tildi? Klausies, kur ir skaļā zilbe.",o:["✅ Sí, lleva tilde","❌ No lleva tilde"],a:w.tl?0:1,why:why(w)});
+const Qsp=w=>{const o=sh([w.es,...sp(w)]);return{w,say:w.es,em:pic(w),cap:w.lv,p:"¿Cómo se escribe? ✍️",sub:"Klausies un izvēlies pareizo rakstību.",o,a:o.indexOf(w.es),why:why(w)}};
+const Qzo=w=>{const bad=Math.random()<.5,f=bad?pick(sp(w),1)[0]:w.es,q={w,say:w.es,em:pic(w),cap:w.lv,txt:f,p:"🦊 ¿Todo bien con la tilde?",sub:"Profe Zorro uzrakstīja vārdu. Klausies: vai ir kļūda?",o:["✅ Todo bien","🚨 ¡Error!"],a:bad?1:0,why:bad?`Kļūda! Pareizi: ${w.es}. ${why(w)}`:why(w)};if(bad)q.fu={...Qsp(w),em:pic(w),cap:w.lv,p:"¿Cuál es la forma correcta? ✍️",sub:"Izvēlies pareizo variantu."};return q};
+const Qpos=w=>({w,say:w.es,em:pic(w),cap:w.lv,txt:caps(w),p:"La sílaba fuerte está…",sub:"Lielie burti = skaļā zilbe. Kur tā atrodas?",o:["otrā no beigām","pēdējā"],a:w.tl?1:0,why:`${caps(w)}: skaļā zilbe ir ${w.tl?"pēdējā, un vārdam ir tilde ´":"otrā no beigām, un tildes nav"}.`});
+const Qrule=()=>{const r=["Ja skaļā zilbe ir PĒDĒJĀ (vārds beidzas ar patskani, n vai s), raksta tildi ´","Tilde vienmēr ir uz pirmās zilbes","Tilde ir tikai vārdiem ar burtu n"],o=sh(r);return{em:"🤔",p:"¿Qué has descubierto?",sub:"Ko tu pamanīji? Izvēlies likumu.",o,a:o.indexOf(r[0]),why:"Tieši tā! Tu pats atklāji likumu. 🎉"}};
+const Qmv=w=>({mv:1,w,say:w.es,em:pic(w),cap:w.lv});
+const Qsay=w=>({sayit:1,w,em:pic(w),cap:w.lv,txt:`En mi cole hay ${w.ar} ${w.es}.`,say:`En mi cole hay ${w.ar} ${w.es}.`,p:"¡Dilo en voz alta! 🎤",sub:"Pasaki teikumu skaļi spāniski."});
+const Qstory=c=>{const l=c.map(w=>w.ar+" "+w.es),t=`En mi cole hay ${l.slice(0,-1).join(", ")} y ${l[l.length-1]}.`;return{sayit:1,em:c.map(pic).join(""),txt:t,say:t,p:"¡Tu historia! 🌟",sub:"Izlasi visu savu stāstu skaļi. Skaļās zilbes ir tavas!",story:1}};
+const PR=["¡Muy bien!","¡Genial!","¡Perfecto!","¡Campeón!","¡Fantástico!"];
+const RULE=`<h3>⚡ Tildes likums</h3><div class="rule"><div class="r1"><b>✅ Bez tildes</b><p>Vārds beidzas ar <b>patskani, n vai s</b> un skaļā zilbe ir <b>otrā no beigām</b>.</p><p class="ex">mo-CHI-la · cua-DER-no · e-XA-men · LU-nes</p></div><div class="r2"><b>´ Ar tildi</b><p>Vārds beidzas ar <b>patskani, n vai s</b>, bet skaļā zilbe ir <b>pēdējā</b>. Tad uz tās raksti tildi!</p><p class="ex">ra-TÓN · lec-CIÓN · au-to-BÚS · com-PÁS</p></div></div>`;
+const get=()=>{try{return JSON.parse(localStorage.getItem("tilde4")||"{}")}catch(e){return{}}};
+const put=(i,s)=>{try{const o=get();o[i]=Math.max(o[i]||0,s);localStorage.setItem("tilde4",JSON.stringify(o))}catch(e){}};
+function say(t){if(!snd)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[¡¿]/g,""));u.lang="es-ES";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const ov=()=>{const o=document.createElement("div");o.className="ov";o.innerHTML=`<div>${RULE}<button class="btn go" id="cl">OK 👍</button></div>`;document.body.append(o);$("#cl").onclick=()=>o.remove()};
+const go=h=>{app.innerHTML=h;const m=$("#mn");if(m)m.onclick=hub;const r=$("#rl");if(r)r.onclick=ov;const s=$("#sd");if(s)s.onclick=()=>{snd=!snd;s.textContent=snd?"🔊":"🔇"};scrollTo(0,0)};
+const tp=(li,i,n)=>`<div class="t2"><button class="btn small" id="mn">← Izvēlne</button><button class="btn small ghost" id="rl">📌 Likums</button><button class="btn small ghost" id="sd">${snd?"🔊":"🔇"}</button><span class="cnt">${n?Math.min(i+1,n)+" / "+n:""}</span></div><div class="bar" style="--lc:var(--c${li%4+1})"><i style="width:${n?i/n*100:0}%"></i></div>`;
+const LES=[
+{ic:"⚡",t:"Skaļā zilbe",s:"La sílaba fuerte",info:"Katram vārdam ir viena zilbe, ko saki <b>skaļāk</b>. Klausies un pieskaries skaļajai zilbei!",q:()=>pick(ALL,6).map(Qsyl)},
+{ic:"🔍",t:"Atklāj likumu",s:"Descubre la regla",info:"Skaļā zilbe ir rakstīta <b>LIELIEM BURTIEM</b>. Skaties uzmanīgi, kur tā atrodas, un atklāj likumu pats!",q:()=>[...MIX(6).map(Qpos),Qrule()]},
+{ic:"✅",t:"Bez tildes",s:"Sin tilde",info:RULE,q:()=>pick(P,7).map(Qsp)},
+{ic:"✍️",t:"Ar tildi",s:"Con tilde",info:RULE,q:()=>pick(T,8).map(Qsp)},
+{ic:"🎯",t:"Tilde vai nē?",s:"¿Tilde o no?",info:"Ātra spēle! Klausies vārdu un izlem: vai vajag tildi?",q:()=>MIX(8).map(Qyn)},
+{ic:"🕵️",t:"Pilla al Profe Zorro",s:"Atrodi lapsas kļūdas",info:"Profe Zorro raksta vārdus, bet dažreiz aizmirst tildi vai pieliek to nepareizi. Atrodi kļūdas! 🚨",q:()=>MIX(6).map(Qzo)},
+{ic:"🏃",t:"Plaudē un dauzi",s:"Aplaude y pisa",info:"Kustību nodarbība! 👏 Plaudē katru zilbi un 🦶 dauzi ar kāju skaļo zilbi.",q:()=>MIX(5).map(Qmv)},
+{ic:"👂",t:"Dzirdi un raksti",s:"Escucha y escribe",info:"Klausies vārdu un izvēlies, kā to pareizi rakstīt.",q:()=>MIX(8).map(Qsp)},
+{ic:"🎒",t:"Mans maisiņš",s:"Mi mochila",custom:"bag"},
+{ic:"🏆",t:"Čempionu izaicinājums",s:"El gran reto",custom:"lvl"}];
+function run(li,qs,info){
+const L=LES[li],Q=[...qs];let i=0,ok=0,n=0,started=!info;
+const fin=()=>{const r=n?ok/n:1,s=r>=.85?3:r>=.6?2:1;put(li,s);go(tp(li,Q.length,Q.length)+`<div class="card center"><div class="em">${["🥉","🥈","🥇"][s-1]}</div><h2>${ok} no ${n}</h2><p class="stars">${"⭐".repeat(s)}</p><p>${s==3?"¡Campeón! Tu esi tildes meistars!":s==2?"¡Muy bien! Vēl mazliet un būs zelts!":"Labi sākums! Pamēģini vēlreiz, un būs labāk."}</p><div class="row" style="justify-content:center"><button class="btn go" id="rp">🔁 Vēlreiz</button><button class="btn sea" id="mn2">Izvēlne ▶</button></div></div>`);$("#rp").onclick=()=>start(li);$("#mn2").onclick=hub};
+const show=()=>{
+if(!started){go(tp(li,0,0)+`<div class="card center"><div class="em">${L.ic}</div><h2>${L.t}</h2><p class="mu">${L.s} · 5 min</p><div style="text-align:left;margin:10px 0">${info}</div><button class="btn go" id="st">¡Vamos! ▶</button></div>`);$("#st").onclick=()=>{started=true;show()};return}
+if(i>=Q.length)return fin();
+const q=Q[i],nav=`<div class="row"><button class="btn ghost small" id="bk" ${i?"":"disabled"}>◀ Atpakaļ</button><button class="btn ghost small" id="sk">Izlaist ▶</button></div>`;
+const bindNav=()=>{$("#bk").onclick=()=>{i--;show()};$("#sk").onclick=()=>{i++;show()}};
+if(q.mv||q.sayit){
+const mv=!!q.mv;
+go(tp(li,i,Q.length)+`<div class="card center"><div class="em">${q.em}</div>${q.cap?`<p class="cap">${q.cap}</p>`:""}<p class="word" id="wd">${mv?plain(q.w.es):q.txt}</p><p class="qt">${mv?"👏 Plaudē katru zilbi · 🦶 dauzi ar kāju skaļo zilbi!":q.p}</p><p class="mu">${mv?"Pasaki vārdu skaļi. Tad nospied „Rādīt”, lai pārbaudītu.":q.sub}</p><div class="row" style="justify-content:center"><button class="btn small" id="pl">🔊 Klausies</button>${mv?`<button class="btn small" id="sw">👀 Rādīt zilbes</button>`:""}</div></div><div class="row"><button class="btn go" id="dn">✅ ${mv?"Izdarīju!":"Pateicu skaļi!"}</button></div>`+nav);
+$("#pl").onclick=()=>say(q.say);if(mv){$("#sw").onclick=()=>{$("#wd").textContent=caps(q.w);$("#pl").insertAdjacentHTML("afterend",`<p class="mu" style="width:100%">${q.w.sy.length} zilbes (${q.w.sy.length} plaukšķi). ${q.w.tl?"Skaļā zilbe ir pēdējā, tāpēc ir tilde ´.":"Skaļā zilbe ir otrā no beigām, tāpēc tildes nav."}</p>`)}}
+$("#dn").onclick=()=>{ok++;n++;i++;show()};bindNav();say(q.say);return}
+go(tp(li,i,Q.length)+`<div class="card center"><div class="em">${q.em}</div>${q.cap?`<p class="cap">${q.cap}</p>`:""}${q.txt?`<p class="word">${q.txt}</p>`:""}<p class="qt">${q.p}</p><p class="mu">${q.sub}</p>${q.say?`<button class="btn small" id="pl">🔊 Klausies</button>`:""}</div><div class="opts">${q.o.map((x,k)=>`<button class="btn opt" data-k="${k}">${x}</button>`).join("")}</div><div id="fb"></div>`+nav);
+bindNav();if(q.say){$("#pl").onclick=()=>say(q.say);say(q.say)}
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+const good=+b.dataset.k==q.a;n++;if(good)ok++;
+document.querySelectorAll(".opt").forEach((c,j)=>{c.disabled=true;if(j==q.a)c.classList.add("good")});if(!good)b.classList.add("bad");
+$("#fb").innerHTML=`<div class="fb ${good?"yes":"no"}"><b>${good?PR[i%PR.length]:"Gandrīz! 🙂"}</b> ${q.why}</div><button class="btn go" id="nx">Tālāk ▶</button>`;
+if(q.w)say(q.w.es);
+$("#nx").onclick=()=>{if(good&&q.fu)Q.splice(i+1,0,q.fu);i++;show()}})};
+show()}
+function bag(li){let ch=[];const O=ALL.filter(w=>w.ar);
+const draw=()=>{go(tp(li,0,0)+`<div class="card"><h2>🎒 Izvēlies 4 lietas savai klasei</h2><p class="mu">Tu pats izlem! Pieskaries 4 attēliem. Tad sakārtosim teikumus un pasakīsi tos skaļi.</p><div class="chips">${O.map((w,k)=>`<button class="chip ${ch.includes(w)?"on":""}" data-k="${k}"><span>${pic(w)}</span> ${w.es}</button>`).join("")}</div><button class="btn go" id="gb" ${ch.length==4?"":"disabled"}>Sākt (${ch.length}/4)</button></div>`);
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const w=O[+c.dataset.k],j=ch.indexOf(w);if(j>=0)ch.splice(j,1);else if(ch.length<4){ch.push(w);say(w.es)}draw()});
+$("#gb").onclick=()=>run(li,[...ch.flatMap(w=>[Qsyl(w),Qsay(w)]),Qstory(ch)])};
+draw()}
+function lvl(li){go(tp(li,0,0)+`<div class="card center"><div class="em">🏆</div><h2>Izvēlies savu līmeni</h2><p class="mu">Tu pats izlem, cik grūti būs!</p><div class="row" style="justify-content:center;flex-direction:column"><button class="btn sea" data-l="1">⭐ Viegli · skaļā zilbe un tilde jā/nē</button><button class="btn go" data-l="2">⭐⭐ Vidēji · rakstība un Zorro</button><button class="btn" data-l="3">⭐⭐⭐ Čempions · 12 jautājumi</button></div></div>`);
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const l=+b.dataset.l,m=n=>pick(ALL,n);run(li,sh(l==1?[...m(4).map(Qsyl),...m(4).map(Qyn)]:l==2?[...m(3).map(Qyn),...m(4).map(Qsp),...m(3).map(Qzo)]:[...m(2).map(Qyn),...m(5).map(Qsp),...m(5).map(Qzo)]))})}
+function start(i){const L=LES[i];L.custom=="bag"?bag(i):L.custom=="lvl"?lvl(i):run(i,L.q(),L.info)}
+function hub(){const d=get();
+go(`<header class="top"><span class="logo">🦊</span><h1><small>Unidad 4</small>La <span class="hl">tilde</span> ´</h1><button class="btn small ghost" id="sd">${snd?"🔊":"🔇"}</button><a class="btn small ghost" href="index.html">← Sākums</a></header><div class="card"><p style="margin:0"><b>10 mini nodarbības</b> · katra ~5 minūtes. <b>Tu izvēlies pats!</b> Sāc ar jebkuru vai nospied 🎲.</p></div><div class="row"><button class="btn go" id="rd">🎲 Izvēlies man</button><button class="btn" id="rl">📌 Likums</button></div><div class="grid">${LES.map((l,i)=>`<button class="lc" data-i="${i}" style="--lc:var(--c${i%4+1});--ls:var(--s${i%4+1})"><span class="ico">${l.ic}</span><span><span class="n">${i+1}. nodarbība · 5 min</span><h2>${l.t}</h2><p>${l.s} ${d[i]?"· "+"⭐".repeat(d[i]):""}</p></span></button>`).join("")}</div>`);
+document.querySelectorAll(".lc").forEach(b=>b.onclick=()=>start(+b.dataset.i));
+$("#rd").onclick=()=>{const u=LES.map((_,i)=>i).filter(i=>!d[i]);start(pick(u.length?u:LES.map((_,i)=>i),1)[0])}}
+const deep=()=>{const x=/^#l(\d+)$/.exec(location.hash);if(x&&+x[1]>=1&&+x[1]<=LES.length){start(+x[1]-1);return 1}};
+addEventListener("hashchange",()=>{deep()||hub()});
+if(!deep())hub();
+</script></body></html>
